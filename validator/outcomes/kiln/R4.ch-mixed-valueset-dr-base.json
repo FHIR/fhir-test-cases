@@ -1,0 +1,60 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [
+    {
+      "severity": "information",
+      "code": "code-invalid",
+      "details": {
+        "text": "None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://snomed.info/sct#371532007)"
+      },
+      "diagnostics": "[5,5] binding-preferred",
+      "expression": [
+        "DocumentReference.type"
+      ]
+    },
+    {
+      "severity": "information",
+      "code": "not-found",
+      "details": {
+        "text": "The definition for the Code System with URI 'http://snomed.info/sct' doesn't provide any codes so the code cannot be validated"
+      },
+      "diagnostics": "[6,9] codesystem-not-present",
+      "expression": [
+        "DocumentReference.type.coding[0]"
+      ]
+    },
+    {
+      "severity": "information",
+      "code": "not-found",
+      "details": {
+        "text": "The definition for the Code System with URI 'http://snomed.info/sct' doesn't provide any codes so the code cannot be validated"
+      },
+      "diagnostics": "[13,9] codesystem-not-present",
+      "expression": [
+        "DocumentReference.category[0].coding[0]"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "structure",
+      "details": {
+        "text": "Stated Attachment Size 19 does not match actual attachment size 17"
+      },
+      "diagnostics": "[20,9] attachment-size",
+      "expression": [
+        "DocumentReference.content[0].attachment"
+      ]
+    },
+    {
+      "severity": "information",
+      "code": "not-found",
+      "details": {
+        "text": "Could not confirm that the codes provided are from the required value set http://hl7.org/fhir/ValueSet/mimetypes|4.0.1 because there is no terminology service"
+      },
+      "diagnostics": "[21,7] binding-unknown",
+      "expression": [
+        "DocumentReference.content[0].attachment.contentType"
+      ]
+    }
+  ]
+}

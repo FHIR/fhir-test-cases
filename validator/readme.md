@@ -36,6 +36,7 @@ The expected outcome of each validation step (base, profile, matchetype, logical
 * ```java``` - the validator maintained as part of HAPI Core (outcomes/java)
 * ```firely-sdk-current``` and ```firely-sdk-wip``` - the Firely SDK, current release and work in progress (outcomes/firely-sdk-current, outcomes/firely-sdk-wip)
 * ```brianpos``` - Brian Postlethwaite's .NET validator (outcomes/brianpos)
+* ```kiln``` - [Kiln](https://github.com/Huckcity/kiln), a validator written in Rust (outcomes/kiln). Entries are only present where Kiln's verdict matches java's
 
 If there's no entry for a validator, the test doesn't apply to it, and whether it supports the functionality isn't known.
 

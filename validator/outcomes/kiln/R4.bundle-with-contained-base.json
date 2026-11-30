@@ -1,0 +1,93 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [
+    {
+      "severity": "error",
+      "code": "invalid",
+      "details": {
+        "text": "The fullUrl 'http://example.org/MessageHeader/LabelerCodeRequestMessage' looks like a RESTful server URL, so it must end with the correct type and id (/MessageHeader/SampleLabelerCodeRequestMessage)"
+      },
+      "diagnostics": "[7,5] bundle-fullurl-id",
+      "expression": [
+        "Bundle.entry[0]"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "invalid",
+      "details": {
+        "text": "Hyperlink '#Organization_SampleLabelerOrganization' at 'div/p/a' for 'See above (Organization/SampleLabelerOrganization)' does not resolve"
+      },
+      "diagnostics": "[14,19] xhtml-link",
+      "expression": [
+        "Bundle.entry[0].resource/*MessageHeader/SampleLabelerCodeRequestMessage*/.text.div"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "code-invalid",
+      "details": {
+        "text": "Wrong Display Name 'NDC labeler code request' for http://loinc.org#51726-8. Valid display is one of 4 choices: 'FDA product label NDC labeler code request' (en-US), 'FDA product label NDC labeler code request' (en-US), 'Solicitud de código de etiquetado NDC: Etiqueta de producto de la FDA:-:-:Narrativo:' (es-MX) or 'FDA label NDC labeler code request' (en-US) (for the language(s) '--')"
+      },
+      "diagnostics": "[19,23] tx-display",
+      "expression": [
+        "Bundle.entry[0].resource/*MessageHeader/SampleLabelerCodeRequestMessage*/.event.ofType(Coding).display"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "structure",
+      "details": {
+        "text": "Invalid Resource target type. Found OrganizationAffiliation, but expected one of (Organization)"
+      },
+      "diagnostics": "[44,30] ref-target-type",
+      "expression": [
+        "Bundle.entry[1].resource/*Organization/SampleLabelerOrganization*/.contained[0]/*OrganizationAffiliation/SampleLabelerUSAgentAffiliation*/.organization"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "code-invalid",
+      "details": {
+        "text": "Wrong Display Name 'Foreign Facility's United States Agent' for http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C73330. Valid display is 'UNITED STATES AGENT' (for the language(s) '--')"
+      },
+      "diagnostics": "[56,33] tx-display",
+      "expression": [
+        "Bundle.entry[1].resource/*Organization/SampleLabelerOrganization*/.contained[0]/*OrganizationAffiliation/SampleLabelerUSAgentAffiliation*/.code[0].coding[0].display"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "informational",
+      "details": {
+        "text": "A definition for CodeSystem 'http://example.org/fhir/us/spl/CodeSystem/codesystem-organizationTypes' could not be found, so the code cannot be validated"
+      },
+      "diagnostics": "[75,32] tx-code",
+      "expression": [
+        "Bundle.entry[1].resource/*Organization/SampleLabelerOrganization*/.contained[1]/*Organization/usagent*/.type[0].coding[0].system"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "structure",
+      "details": {
+        "text": "Invalid Resource target type. Found HealthcareService, but expected one of (Organization)"
+      },
+      "diagnostics": "[96,28] ref-target-type",
+      "expression": [
+        "Bundle.entry[1].resource/*Organization/SampleLabelerOrganization*/.contained[2]/*HealthcareService/SampleLabelerBusinessOperation*/.providedBy"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "informational",
+      "details": {
+        "text": "A definition for CodeSystem 'http://example.org/fhir/us/spl/CodeSystem/codesystem-organizationTypes' could not be found, so the code cannot be validated"
+      },
+      "diagnostics": "[137,28] tx-code",
+      "expression": [
+        "Bundle.entry[1].resource/*Organization/SampleLabelerOrganization*/.type[0].coding[0].system"
+      ]
+    }
+  ]
+}

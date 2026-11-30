@@ -1,0 +1,27 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [
+    {
+      "severity": "error",
+      "code": "invalid",
+      "details": {
+        "text": "Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      "diagnostics": "[9,2] bundle-fullurl-missing",
+      "expression": [
+        "Bundle.entry[0]"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "invalid",
+      "details": {
+        "text": "Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided"
+      },
+      "diagnostics": "[13,9] coding-no-system",
+      "expression": [
+        "Bundle.entry[0].resource/*MessageHeader/someMsg*/.event.ofType(Coding)"
+      ]
+    }
+  ]
+}
