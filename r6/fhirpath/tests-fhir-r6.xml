@@ -2034,6 +2034,9 @@ Any text enclosed within is ignored
       <test name="htmlTest02" testing="htmlChecks" mode="html" inputfile="parameters-example-html.xml"><expression>%resource.parameter.where(name='goodHtml').value.htmlChecks()</expression><output type="boolean">true</output></test>
       <test name="htmlTest03" testing="htmlChecks" mode="html" inputfile="parameters-example-html.xml"><expression>%resource.parameter.where(name='badHtml').value.htmlChecks()</expression><output type="boolean">false</output></test>
       <test name="htmlTest04" testing="htmlChecks" mode="html" inputfile="parameters-example-html.xml"><expression>%resource.parameter.where(name='notString').value.htmlChecks().empty()</expression><output type="boolean">true</output></test>
+      <test name="htmlTest05" testing="htmlChecks" mode="html" inputfile="bundle-html-p-nesting.xml" description="inline content inside a p is allowed"><expression>Bundle.entry.resource.where(id='p-inline').text.div.htmlChecks()</expression><output type="boolean">true</output></test>
+      <test name="htmlTest06" testing="htmlChecks" mode="html" inputfile="bundle-html-p-nesting.xml" description="a p cannot contain a p"><expression>Bundle.entry.resource.where(id='p-nested-p').text.div.htmlChecks()</expression><output type="boolean">false</output></test>
+      <test name="htmlTest07" testing="htmlChecks" mode="html" inputfile="bundle-html-p-nesting.xml" description="a p cannot contain a table"><expression>Bundle.entry.resource.where(id='p-table').text.div.htmlChecks()</expression><output type="boolean">false</output></test>
 	</group>
 
 	<group name="isSemanticChecks" mode="semantic">
