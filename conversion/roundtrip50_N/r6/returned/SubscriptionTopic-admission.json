@@ -1,0 +1,30 @@
+{
+  "resourceType" : "SubscriptionTopic",
+  "id" : "admission",
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+    "valueCode" : "fhir"
+  }],
+  "url" : "http://example.org/FHIR/SubscriptionTopic/admission",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:uuid:915c2040-b0a8-4935-adf8-94d6e1a74052"
+  }],
+  "title" : "admission",
+  "status" : "active",
+  "publisher" : "HL7 International / FHIR Infrastructure",
+  "contact" : [{
+    "telecom" : [{
+      "system" : "url",
+      "value" : "http://www.hl7.org/Special/committees/fiwg"
+    }]
+  }],
+  "description" : "Example admission topic",
+  "trigger" : [{
+    "description" : "Encounter resource moving to state 'in-progress' or event matching HL7v2 ADT^A01",
+    "resource" : "http://hl7.org/fhir/StructureDefinition/Encounter",
+    "supportedInteraction" : ["create",
+    "update"],
+    "fhirPathCriteria" : "(%previous.id.empty() or (%previous.status != 'in-progress')) and (%current.status = 'in-progress')"
+  }]
+}

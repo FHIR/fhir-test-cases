@@ -1,0 +1,31 @@
+{
+  "resourceType" : "SubscriptionTopic",
+  "id" : "example",
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+    "valueCode" : "fhir"
+  }],
+  "url" : "http://example.org/FHIR/SubscriptionTopic/example",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:uuid:1caa02ba-051b-4602-8856-65921748ae76"
+  }],
+  "version" : "1.0.0-beta.1",
+  "title" : "example",
+  "status" : "draft",
+  "date" : "2019-01-01",
+  "publisher" : "HL7 International / FHIR Infrastructure",
+  "contact" : [{
+    "telecom" : [{
+      "system" : "url",
+      "value" : "http://www.hl7.org/Special/committees/fiwg"
+    }]
+  }],
+  "description" : "Example topic for completed encounters",
+  "resourceTrigger" : [{
+    "description" : "An Encounter has been completed",
+    "resource" : "http://hl7.org/fhir/StructureDefinition/Encounter",
+    "supportedInteraction" : ["update"],
+    "fhirPathCriteria" : "(%previous.empty() | (%previous.status != 'completed')) and (%current.status = 'completed')"
+  }]
+}
