@@ -1,0 +1,49 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [
+    {
+      "severity": "error",
+      "code": "structure",
+      "details": {
+        "text": "Stated Attachment Size 190 does not match actual attachment size 189"
+      },
+      "diagnostics": "[123,20] attachment-size",
+      "expression": [
+        "DocumentReference.content[0].attachment"
+      ]
+    },
+    {
+      "severity": "information",
+      "code": "not-found",
+      "details": {
+        "text": "Could not confirm that the codes provided are from the required value set http://hl7.org/fhir/ValueSet/mimetypes|5.0.0 because there is no terminology service"
+      },
+      "diagnostics": "[124,23] binding-unknown",
+      "expression": [
+        "DocumentReference.content[0].attachment.contentType"
+      ]
+    },
+    {
+      "severity": "information",
+      "code": "not-found",
+      "details": {
+        "text": "Could not confirm that the codes provided are from the required value set http://hl7.org/fhir/ValueSet/all-languages|5.0.0 because there is no terminology service"
+      },
+      "diagnostics": "[126,20] binding-unknown",
+      "expression": [
+        "DocumentReference.content[0].attachment.language"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "not-found",
+      "details": {
+        "text": "A definition for CodeSystem 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode' could not be found, so the code cannot be validated"
+      },
+      "diagnostics": "[135,20] codesystem-unknown",
+      "expression": [
+        "DocumentReference.content[0].profile[0].value.ofType(Coding).system"
+      ]
+    }
+  ]
+}

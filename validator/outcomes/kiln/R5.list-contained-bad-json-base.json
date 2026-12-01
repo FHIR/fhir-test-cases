@@ -1,0 +1,49 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [
+    {
+      "severity": "error",
+      "code": "business-rule",
+      "details": {
+        "text": "The contained resource 'pat2' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource"
+      },
+      "diagnostics": "[5,5] contained-unreferenced",
+      "expression": [
+        "List.contained[0]/*Patient/pat2*/"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "structure",
+      "details": {
+        "text": "This property must be an Array, not a object"
+      },
+      "diagnostics": "[12,14] json-array-required",
+      "expression": [
+        "List.subject"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "structure",
+      "details": {
+        "text": "No contained resource found for the reference '#pat'"
+      },
+      "diagnostics": "[12,14] ref-contained-missing",
+      "expression": [
+        "List.subject[0]"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "invariant",
+      "details": {
+        "text": "Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http://hl7.org/fhir/StructureDefinition/Reference)"
+      },
+      "diagnostics": "[12,14] invariant",
+      "expression": [
+        "List.subject[0]"
+      ]
+    }
+  ]
+}

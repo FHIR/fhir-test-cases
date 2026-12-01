@@ -1,0 +1,27 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [
+    {
+      "severity": "warning",
+      "code": "business-rule",
+      "details": {
+        "text": "UCUM Codes that contain human readable annotations like {hg} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked"
+      },
+      "diagnostics": "[36,3] ucum-annotation",
+      "expression": [
+        "Observation.component[0].value.ofType(Quantity)"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "code-invalid",
+      "details": {
+        "text": "Error processing unit 'fmm[Hg]': 'fmm[Hg]' is not a valid UCUM unit"
+      },
+      "diagnostics": "[55,4] ucum-invalid",
+      "expression": [
+        "Observation.component[1].value.ofType(Quantity).code"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [
+    {
+      "severity": "warning",
+      "code": "code-invalid",
+      "details": {
+        "text": "None of the codings provided are in the value set 'Subject type' (http://hl7.org/fhir/ValueSet/subject-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = Location)"
+      },
+      "diagnostics": "[8,30] binding-extensible",
+      "expression": [
+        "Measure.subject.ofType(CodeableConcept)"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "invalid",
+      "details": {
+        "text": "Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided"
+      },
+      "diagnostics": "[10,7] coding-no-system",
+      "expression": [
+        "Measure.subject.ofType(CodeableConcept).coding[0]"
+      ]
+    },
+    {
+      "severity": "information",
+      "code": "not-found",
+      "details": {
+        "text": "The definition for the Code System with URI 'http://snomed.info/sct' doesn't provide any codes so the code cannot be validated"
+      },
+      "diagnostics": "[44,11] codesystem-not-present",
+      "expression": [
+        "Measure.useContext[0].value.ofType(CodeableConcept).coding[0]"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "code-invalid",
+      "details": {
+        "text": "None of the codings provided are in the value set 'MeasureScoring' (http://hl7.org/fhir/ValueSet/measure-scoring|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = continuous-variable)"
+      },
+      "diagnostics": "[54,15] binding-extensible",
+      "expression": [
+        "Measure.scoring"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "invalid",
+      "details": {
+        "text": "Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided"
+      },
+      "diagnostics": "[56,7] coding-no-system",
+      "expression": [
+        "Measure.scoring.coding[0]"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "invariant",
+      "details": {
+        "text": "Constraint failed: exp-1: 'An expression or a reference must be provided' (defined in http://hl7.org/fhir/StructureDefinition/Expression)"
+      },
+      "diagnostics": "[74,24] invariant",
+      "expression": [
+        "Measure.group[0].population[0].criteria"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "structure",
+      "details": {
+        "text": "Expression.language: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Expression|4.0.1)"
+      },
+      "diagnostics": "[74,24] cardinality-min",
+      "expression": [
+        "Measure.group[0].population[0].criteria"
+      ]
+    }
+  ]
+}

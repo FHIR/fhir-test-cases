@@ -1,0 +1,49 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [
+    {
+      "severity": "error",
+      "code": "structure",
+      "details": {
+        "text": "Extension http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-doNotPerformReason is not a modifier extension, but is used as a modifierExtension"
+      },
+      "diagnostics": "[5,5] extension-not-modifier",
+      "expression": [
+        "DeviceRequest.modifierExtension[0]"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "not-found",
+      "details": {
+        "text": "ValueSet 'http://hl7.org/fhir/us/qicore/ValueSet/qicore-negation-reason' not found"
+      },
+      "diagnostics": "[7,32] valueset-not-found",
+      "expression": [
+        "DeviceRequest.modifierExtension[0].value.ofType(CodeableConcept)"
+      ]
+    },
+    {
+      "severity": "information",
+      "code": "not-found",
+      "details": {
+        "text": "The definition for the Code System with URI 'http://snomed.info/sct' doesn't provide any codes so the code cannot be validated"
+      },
+      "diagnostics": "[9,11] codesystem-not-present",
+      "expression": [
+        "DeviceRequest.modifierExtension[0].value.ofType(CodeableConcept).coding[0]"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "structure",
+      "details": {
+        "text": "The extension http://hl7.org/fhir/5.0/StructureDefinition/extension-DeviceRequest.doNotPerform could not be found so is not allowed here"
+      },
+      "diagnostics": "[19,5] extension-unknown",
+      "expression": [
+        "DeviceRequest.extension[0]"
+      ]
+    }
+  ]
+}

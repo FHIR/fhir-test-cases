@@ -1,0 +1,71 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [
+    {
+      "severity": "warning",
+      "code": "code-invalid",
+      "details": {
+        "text": "None of the codings provided are in the value set 'Subject type' (http://hl7.org/fhir/ValueSet/subject-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = Location1#Location)"
+      },
+      "diagnostics": "[9,30] binding-extensible",
+      "expression": [
+        "Measure.subject.ofType(CodeableConcept)"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "invalid",
+      "details": {
+        "text": "Coding.system must be an absolute reference, not a local reference"
+      },
+      "diagnostics": "[12,20] coding-system-absolute",
+      "expression": [
+        "Measure.subject.ofType(CodeableConcept).coding[0].system"
+      ]
+    },
+    {
+      "severity": "information",
+      "code": "not-found",
+      "details": {
+        "text": "The definition for the Code System with URI 'http://snomed.info/sct' doesn't provide any codes so the code cannot be validated"
+      },
+      "diagnostics": "[28,11] codesystem-not-present",
+      "expression": [
+        "Measure.useContext[0].value.ofType(CodeableConcept).coding[0]"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "code-invalid",
+      "details": {
+        "text": "None of the codings provided are in the value set 'MeasureType' (http://hl7.org/fhir/ValueSet/measure-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://hl7.org/fhir/ValueSet/measure-type#structure)"
+      },
+      "diagnostics": "[64,5] binding-extensible",
+      "expression": [
+        "Measure.type[0]"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "invalid",
+      "details": {
+        "text": "The Coding references a value set, not a code system ('http://hl7.org/fhir/ValueSet/measure-type')"
+      },
+      "diagnostics": "[67,22] coding-system-is-valueset",
+      "expression": [
+        "Measure.type[0].coding[0].system"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "code-invalid",
+      "details": {
+        "text": "The code provided (text/plain) is not in the value set 'ExpressionLanguage' (http://hl7.org/fhir/ValueSet/expression-language|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)"
+      },
+      "diagnostics": "[89,26] binding-extensible",
+      "expression": [
+        "Measure.group[0].population[0].criteria.language"
+      ]
+    }
+  ]
+}
