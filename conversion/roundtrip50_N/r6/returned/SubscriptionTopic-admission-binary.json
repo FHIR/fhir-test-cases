@@ -24,6 +24,30 @@
     "description" : "Admission being created or updated into an `in-progress` state",
     "resource" : "http://hl7.org/fhir/StructureDefinition/Basic",
     "supportedInteraction" : ["create",
-    "update"]
+    "update"],
+    "event" : {
+      "coding" : [{
+        "system" : "http://terminology.hl7.org/CodeSystem/v2-0003",
+        "code" : "A01",
+        "display" : "ADT/ACK - Admit/visit notification"
+      }]
+    },
+    "canFilterBy" : [{
+      "description" : "Matching based on the Patient. Input is expected to be a search `reference` and match against a reference to the patient.",
+      "resource" : "Binary",
+      "filterParameter" : "admission-patient",
+      "filterDefinition" : "http://example.org/SearchParameters/Binary/admission-patient"
+    },
+    {
+      "description" : "Matching based on the Patient Group. Input is expected to be a search `reference` and match against a reference to a group the patient has membership in.",
+      "resource" : "Basic",
+      "filterParameter" : "admission-patient-group",
+      "filterDefinition" : "http://example.org/SearchParameters/Binary/admission-patient-group"
+    }],
+    "notificationShape" : [{
+      "resource" : "Binary",
+      "include" : ["Binary:admission-patient",
+      "Binary:admission-patient-group"]
+    }]
   }]
 }

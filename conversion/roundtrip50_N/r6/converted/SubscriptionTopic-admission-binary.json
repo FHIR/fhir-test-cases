@@ -21,6 +21,69 @@
   }],
   "description" : "Example admission topic using a Binary resource",
   "resourceTrigger" : [{
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-SubscriptionTopic.trigger.event",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://terminology.hl7.org/CodeSystem/v2-0003",
+          "code" : "A01",
+          "display" : "ADT/ACK - Admit/visit notification"
+        }]
+      }
+    },
+    {
+      "extension" : [{
+        "url" : "description",
+        "valueMarkdown" : "Matching based on the Patient. Input is expected to be a search `reference` and match against a reference to the patient."
+      },
+      {
+        "url" : "resource",
+        "valueUri" : "Binary"
+      },
+      {
+        "url" : "filterParameter",
+        "valueString" : "admission-patient"
+      },
+      {
+        "url" : "filterDefinition",
+        "valueUri" : "http://example.org/SearchParameters/Binary/admission-patient"
+      }],
+      "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-SubscriptionTopic.trigger.canFilterBy"
+    },
+    {
+      "extension" : [{
+        "url" : "description",
+        "valueMarkdown" : "Matching based on the Patient Group. Input is expected to be a search `reference` and match against a reference to a group the patient has membership in."
+      },
+      {
+        "url" : "resource",
+        "valueUri" : "Basic"
+      },
+      {
+        "url" : "filterParameter",
+        "valueString" : "admission-patient-group"
+      },
+      {
+        "url" : "filterDefinition",
+        "valueUri" : "http://example.org/SearchParameters/Binary/admission-patient-group"
+      }],
+      "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-SubscriptionTopic.trigger.canFilterBy"
+    },
+    {
+      "extension" : [{
+        "url" : "resource",
+        "valueUri" : "Binary"
+      },
+      {
+        "url" : "include",
+        "valueString" : "Binary:admission-patient"
+      },
+      {
+        "url" : "include",
+        "valueString" : "Binary:admission-patient-group"
+      }],
+      "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-SubscriptionTopic.trigger.notificationShape"
+    }],
     "description" : "Admission being created or updated into an `in-progress` state",
     "resource" : "http://hl7.org/fhir/StructureDefinition/Basic",
     "supportedInteraction" : ["create",

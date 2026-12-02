@@ -19,6 +19,13 @@
     "description" : "An Encounter has been completed",
     "resource" : "http://hl7.org/fhir/StructureDefinition/Encounter",
     "supportedInteraction" : ["update"],
+    "queryCriteria" : {
+      "previous" : "status:not=completed",
+      "resultForCreate" : "test-passes",
+      "current" : "status=completed",
+      "resultForDelete" : "test-fails",
+      "requireBoth" : true
+    },
     "fhirPathCriteria" : "(%previous.empty() | (%previous.status != 'completed')) and (%current.status = 'completed')"
   }],
   "canFilterBy" : [{
