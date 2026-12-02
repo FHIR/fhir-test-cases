@@ -718,6 +718,7 @@ Any text enclosed within is ignored
 		<test name="testWhere2" testing="where" inputfile="patient-example.xml"><expression>Patient.name.where(given = 'Jim').count() = 1</expression><output type="boolean">true</output></test>
 		<test name="testWhere3" testing="where" inputfile="patient-example.xml"><expression>Patient.name.where(given = 'X').count() = 0</expression><output type="boolean">true</output></test>
 		<test name="testWhere4" testing="where" inputfile="patient-example.xml"><expression>Patient.name.where($this.given = 'Jim').count() = 1</expression><output type="boolean">true</output></test>
+		<test name="testWhere5" testing="where" description="where(resolve() is X) on a Reference that has no target profiles" inputfile="patient-example.xml"><expression>Patient.extension.value.ofType(Reference).where(resolve() is Patient).empty()</expression><output type="boolean">true</output></test>
 	</group>
 
 	<group name="testSelect">
@@ -901,6 +902,7 @@ Any text enclosed within is ignored
 		<test name="testSubstring16" testing="substring" inputfile="patient-example.xml"><expression>'abcdefg'.substring(3, 0) = ''</expression><output type="boolean">true</output></test>
 		<test name="testSubstring17" testing="substring" inputfile="patient-example.xml"><expression>'abcdefg'.substring(3, {}) = 'defg'</expression><output type="boolean">true</output></test>
 		<test name="testSubstring18" testing="substring" inputfile="patient-example.xml"><expression>'abcdefg'.substring(0, {}) = 'abcdefg'</expression><output type="boolean">true</output></test>
+		<test name="testSubstring19" testing="substring" description="a FHIR type that specialises integer (positiveInt) is a System.Integer" inputfile="appointment-examplereq.json"><expression>'abcdefghijklmnopqrstuvwxyz'.substring(Appointment.minutesDuration)</expression><output type="string">pqrstuvwxyz</output></test>
 	</group>
 
 	<group name="testStartsWith">
@@ -1733,6 +1735,7 @@ Any text enclosed within is ignored
 		<test name="testExtension1" testing="extension" inputfile="patient-example.xml"><expression>Patient.birthDate.extension('http://hl7.org/fhir/StructureDefinition/patient-birthTime').exists()</expression><output type="boolean">true</output></test>
 		<test name="testExtension2" testing="extension" inputfile="patient-example.xml"><expression>Patient.birthDate.extension(%`ext-patient-birthTime`).exists()</expression><output type="boolean">true</output></test>
 		<test name="testExtension3" testing="extension" inputfile="patient-example.xml"><expression>Patient.birthDate.extension('http://hl7.org/fhir/StructureDefinition/patient-birthTime1').empty()</expression><output type="boolean">true</output></test>
+		<test name="testExtension4" testing="extension" description="the url is not a constant, so which extension is not known, but the result is still extensions" inputfile="patient-example.xml"><expression>Patient.birthDate.extension('http://hl7.org/fhir/StructureDefinition/' + 'patient-birthTime').value.toString()</expression><output type="string">1974-12-25T14:35:45-05:00</output></test>
 	</group>
 
 	<group name="testType">

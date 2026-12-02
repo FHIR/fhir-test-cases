@@ -58,7 +58,6 @@
     " * 'debug': produce debug output - leave this to false when committing",
     " * 'txLog': the name a file to produce a log of interactions with the txserver",
     " * 'crumb-trail': produce a record of the validations that occurred",
-    " * 'close-up': a hack - the test runner writes out the manifest and stops (used by the last test, zzz)",
     "",
     "Additional validation steps. Each has its own expected outcomes (see below):",
     " * 'profile': in addition to performing validation against the specification, validate against a particular profile. Properties:",
@@ -91,6 +90,7 @@
   "suites": [
     {
       "name": "api",
+      "description": "Validation of the resources that define a server's API: CapabilityStatements (including deprecated extensions) and SearchParameters (expressions, types, bases, composites, and version specific bases)",
       "suites": [
         {
           "version": "4.0",
@@ -176,32 +176,8 @@
       ]
     },
     {
-      "name": "base",
-      "suites": [
-        {
-          "version": "4.0",
-          "tests": [
-            {
-              "name": "params-resource",
-              "file": "params-resource.json",
-              "java": "java/R4.params-resource-base.json"
-            },
-            {
-              "name": "patient-hs-1",
-              "file": "patient-hs-1.json",
-              "java": "java/R4.patient-hs-1-base.json"
-            },
-            {
-              "name": "patient-id-extensions",
-              "file": "patient-id-extensions.json",
-              "java": "java/R4.patient-id-extensions-base.json"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "bundle",
+      "description": "The rules for bundles: the different bundle types (document, message, transaction, search set, collection), entry ids and fullUrls, resolving references between entries, duplicate entries, profiles on the resources in a bundle, the -bundle parameter, and reporting the location of issues inside a bundle",
       "suites": [
         {
           "version": "3.0",
@@ -1318,6 +1294,7 @@
     },
     {
       "name": "dsig",
+      "description": "Digital signatures: checking signatures on bundles and other resources, in JSON and XML, including the R6 (pre-adopted) signature method",
       "suites": [
         {
           "version": "4.0",
@@ -1395,6 +1372,11 @@
               "file": "signatures/example-r6-xml.xml",
               "description": "DigSig signature checking using R6 method (pre-adopt)",
               "java": "java/R4.sig-example-r6-xml-base.json"
+            },
+            {
+              "name": "sig-bundle.json",
+              "file": "signatures/sig-bundle.json",
+              "java": "java/R4.sig-bundle.json-base.json"
             }
           ]
         }
@@ -1402,6 +1384,7 @@
     },
     {
       "name": "extensions",
+      "description": "Extensions: simple and complex extensions and their URLs, extension contexts, primitive extensions, version restrictions on where extensions can be used, standards status, deprecation, and slicing/reslicing extensions",
       "suites": [
         {
           "version": "3.0",
@@ -2158,6 +2141,7 @@
     },
     {
       "name": "general",
+      "description": "Basic validation against the base specification, and tests that haven't been allocated to a more specific suite yet. A mix: primitive types and base64/Attachment content, ConceptMap mapping validation, and a range of reported issues",
       "suites": [
         {
           "version": "1.4",
@@ -2854,6 +2838,21 @@
                 "issue-2889"
               ],
               "java": "java/R4.parameters-no-name-base.json"
+            },
+            {
+              "name": "params-resource",
+              "file": "params-resource.json",
+              "java": "java/R4.params-resource-base.json"
+            },
+            {
+              "name": "patient-hs-1",
+              "file": "patient-hs-1.json",
+              "java": "java/R4.patient-hs-1-base.json"
+            },
+            {
+              "name": "patient-id-extensions",
+              "file": "patient-id-extensions.json",
+              "java": "java/R4.patient-id-extensions-base.json"
             }
           ]
         },
@@ -3745,12 +3744,6 @@
                 "issue-2889"
               ],
               "java": "java/R5.parameters-no-name-base.json"
-            },
-            {
-              "name": "zzz",
-              "file": "zzz.json",
-              "description": "hack for close ups",
-              "close-up": true
             }
           ]
         }
@@ -3758,6 +3751,7 @@
     },
     {
       "name": "invariants",
+      "description": "FHIRPath invariants: evaluating the invariants in the base specification and in profiles, including %context, %resource and %rootResource, the document functions, and conformsTo()",
       "suites": [
         {
           "version": "4.0",
@@ -3921,6 +3915,7 @@
     },
     {
       "name": "logical",
+      "description": "Validating instances of logical models, including XML namespaces and JSON property keys",
       "suites": [
         {
           "version": "4.0",
@@ -4006,6 +4001,7 @@
     },
     {
       "name": "matchetype",
+      "description": "Matchetypes: comparing the validated content against a matchetype - singletons, lists, optional, counted and sorted content, patterns, and extensions",
       "suites": [
         {
           "version": "4.0",
@@ -4389,6 +4385,7 @@
     },
     {
       "name": "measure",
+      "description": "Measures and MeasureReports: checking a MeasureReport against its Measure (groups, populations, subject lists, scoring types), and checking Measures and their Libraries",
       "suites": [
         {
           "version": "4.0",
@@ -4813,6 +4810,7 @@
     },
     {
       "name": "package-versioning",
+      "description": "Loading packages with nested dependencies on different versions of the same package, and validating against the right version of their content",
       "suites": [
         {
           "version": "4.0",
@@ -4979,6 +4977,7 @@
     },
     {
       "name": "profile",
+      "description": "Validating instances against profiles: slicing and discriminators, fixed and pattern values, cardinality, type and target profiles, bindings (including additional bindings and use contexts), aggregation, contentReferenceProfile, and profiles that refer to each other",
       "suites": [
         {
           "version": "3.0",
@@ -8505,6 +8504,7 @@
     },
     {
       "name": "questionnaire",
+      "description": "Questionnaires and QuestionnaireResponses: checking a response against its questionnaire - item types, answer options and value sets, min/max and required, enableWhen (including SDC expressions and launch contexts), nesting, and SDC targetConstraint and answerConstraint",
       "suites": [
         {
           "version": "3.0",
@@ -9882,6 +9882,7 @@
     },
     {
       "name": "references",
+      "description": "References: resolving references (relative, absolute, logical, conditional, versioned, to contained resources and to bundle entries), checking their targets against the allowed types and profiles, and the reference validation policies",
       "suites": [
         {
           "version": "3.0",
@@ -10207,6 +10208,7 @@
     },
     {
       "name": "scoring",
+      "description": "Scoring an instance against a scoring profile",
       "suites": [
         {
           "version": "4.0",
@@ -10232,6 +10234,7 @@
     },
     {
       "name": "sd",
+      "description": "Validating StructureDefinitions themselves: the rules for profiles, extensions, logical models and specializations - root elements, slicing, cardinality and value ranges, bindings, invariants, contentReferenceProfile, obligations, and canonical targets",
       "suites": [
         {
           "version": "3.0",
@@ -10776,6 +10779,7 @@
     },
     {
       "name": "security",
+      "description": "The security checks (when they are turned on): suspicious content in strings and narrative, and security tags",
       "suites": [
         {
           "version": "4.0",
@@ -10827,11 +10831,6 @@
               "java": "java/R4.pat-security-bad-string2-base.json",
               "firely-sdk-current": "firely-sdk-current/R4.pat-security-bad-string2-base.json",
               "firely-sdk-wip": "firely-sdk-wip/R4.pat-security-bad-string2-base.json"
-            },
-            {
-              "name": "sig-bundle.json",
-              "file": "signatures/sig-bundle.json",
-              "java": "java/R4.sig-bundle.json-base.json"
             }
           ]
         },
@@ -11887,6 +11886,7 @@
     },
     {
       "name": "tx",
+      "description": "Terminology: validating codes against code systems and value sets (bindings, displays, versions, supplements, filters, inactive codes, specific editions), and validating CodeSystems, ValueSets, ConceptMaps and NamingSystems themselves. Most of these depend on the terminology server",
       "suites": [
         {
           "version": "3.0",
@@ -12784,6 +12784,7 @@
     },
     {
       "name": "tx-advanced",
+      "description": "Value set parameters: value sets that take parameters, and binding validation using them",
       "suites": [
         {
           "version": "4.0",
@@ -13702,6 +13703,7 @@
     },
     {
       "name": "v2",
+      "description": "Validating V2 content (segments, structures, data types, messages) using the V2 logical models. Note that this is not a supported way to deal with v2 at this time",
       "suites": [
         {
           "version": "5.0",
@@ -13788,6 +13790,7 @@
     },
     {
       "name": "versions",
+      "description": "Content that states explicitly which version of FHIR it is",
       "suites": [
         {
           "version": "4.0",
@@ -13815,6 +13818,7 @@
     },
     {
       "name": "xhtml",
+      "description": "Narrative and markdown: the rules for xhtml (allowed elements and attributes, namespaces, entities and XXE, active content such as javascript: links, images), narrative language and source control, and html in markdown",
       "suites": [
         {
           "version": "4.0",
@@ -14087,6 +14091,7 @@
     },
     {
       "name": "xver",
+      "description": "Cross-version extensions: using elements from other versions of FHIR as extensions, and the code systems and value sets that come with them",
       "suites": [
         {
           "version": "4.0",
