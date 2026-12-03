@@ -599,6 +599,31 @@ Any text enclosed within is ignored
 		<test name="testBooleanLiteralToString" testing="toString" inputfile="patient-example.xml"><expression>true.toString()</expression><output type="string">true</output></test>
 		<test name="testQuantityLiteralWkToString" testing="toString" inputfile="patient-example.xml"><expression>1 'wk'.toString()</expression><output type="string">1 'wk'</output></test>
 		<test name="testQuantityLiteralWeekToString" testing="toString" inputfile="patient-example.xml"><expression>1 week.toString()</expression><output type="string">1 week</output></test>
+		<test name="testStringDateTimeConvertsToDate" testing="convertsToDate" description="a string with a time is a dateTime, not a date: it is not converted" inputfile="patient-example.xml"><expression>'2015-02-04T14:34'.convertsToDate()</expression><output type="boolean">false</output></test>
+		<test name="testStringBadDayConvertsToDate" testing="convertsToDate" description="the string must be a real date" inputfile="patient-example.xml"><expression>'2015-02-30'.convertsToDate()</expression><output type="boolean">false</output></test>
+		<test name="testStringLeapDayConvertsToDate" testing="convertsToDate" inputfile="patient-example.xml"><expression>'2016-02-29'.convertsToDate()</expression><output type="boolean">true</output></test>
+		<test name="testStringBadMonthConvertsToDate" testing="convertsToDate" inputfile="patient-example.xml"><expression>'2015-13'.convertsToDate()</expression><output type="boolean">false</output></test>
+		<test name="testStringNotADateConvertsToDate" testing="convertsToDate" inputfile="patient-example.xml"><expression>'not-a-date'.convertsToDate()</expression><output type="boolean">false</output></test>
+		<test name="testDateTimeLiteralConvertsToDate" testing="convertsToDate" description="a DateTime converts to a Date" inputfile="patient-example.xml"><expression>@2015-02-04T14:34:28Z.convertsToDate()</expression><output type="boolean">true</output></test>
+		<test name="testDateLiteralConvertsToDate" testing="convertsToDate" inputfile="patient-example.xml"><expression>@2015-02.convertsToDate()</expression><output type="boolean">true</output></test>
+		<test name="testIntegerConvertsToDate" testing="convertsToDate" inputfile="patient-example.xml"><expression>1.convertsToDate()</expression><output type="boolean">false</output></test>
+		<test name="testDateConvertsToDate" testing="convertsToDate" inputfile="patient-example.xml"><expression>Patient.birthDate.convertsToDate()</expression><output type="boolean">true</output></test>
+		<test name="testDateTimeConvertsToDate" testing="convertsToDate" inputfile="patient-example.xml"><expression>Patient.birthDate.extension('http://hl7.org/fhir/StructureDefinition/patient-birthTime').value.convertsToDate()</expression><output type="boolean">true</output></test>
+		<test name="testStringYearToDate" testing="toDate" inputfile="patient-example.xml"><expression>'2015'.toDate()</expression><output type="date">@2015</output></test>
+		<test name="testStringMonthToDate" testing="toDate" inputfile="patient-example.xml"><expression>'2015-02'.toDate()</expression><output type="date">@2015-02</output></test>
+		<test name="testStringDayToDate" testing="toDate" inputfile="patient-example.xml"><expression>'2015-02-04'.toDate()</expression><output type="date">@2015-02-04</output></test>
+		<test name="testStringDayToDateEquals" testing="toDate" inputfile="patient-example.xml"><expression>'2015-02-04'.toDate() = @2015-02-04</expression><output type="boolean">true</output></test>
+		<test name="testStringDateTimeToDate" testing="toDate" description="a string with a time is not converted" inputfile="patient-example.xml"><expression>'2015-02-04T14:34'.toDate()</expression></test>
+		<test name="testStringBadDayToDate" testing="toDate" inputfile="patient-example.xml"><expression>'2015-02-30'.toDate()</expression></test>
+		<test name="testStringNotADateToDate" testing="toDate" inputfile="patient-example.xml"><expression>'not-a-date'.toDate()</expression></test>
+		<test name="testIntegerToDate" testing="toDate" inputfile="patient-example.xml"><expression>1.toDate()</expression></test>
+		<test name="testDateLiteralToDate" testing="toDate" inputfile="patient-example.xml"><expression>@2015-02-04.toDate()</expression><output type="date">@2015-02-04</output></test>
+		<test name="testDateTimeLiteralToDate" testing="toDate" description="the date part of the DateTime, as written: the timezone is not applied" inputfile="patient-example.xml"><expression>@2024-01-15T23:30:00-05:00.toDate()</expression><output type="date">@2024-01-15</output></test>
+		<test name="testPartialDateTimeLiteralToDate" testing="toDate" inputfile="patient-example.xml"><expression>@2015-02T.toDate()</expression><output type="date">@2015-02</output></test>
+		<test name="testEmptyToDate" testing="toDate" inputfile="patient-example.xml"><expression>{}.toDate()</expression></test>
+		<test name="testCollectionToDate" testing="toDate" description="toDate on more than one item is an error" inputfile="patient-example.xml"><expression invalid="execution">('2015' | '2016').toDate()</expression></test>
+		<test name="testDateToDate" testing="toDate" inputfile="patient-example.xml"><expression>Patient.birthDate.toDate()</expression><output type="date">@1974-12-25</output></test>
+		<test name="testDateTimeToDate" testing="toDate" description="the timezone (-05:00) is not applied" inputfile="patient-example.xml"><expression>Patient.birthDate.extension('http://hl7.org/fhir/StructureDefinition/patient-birthTime').value.toDate()</expression><output type="date">@1974-12-25</output></test>
 	</group>
 
 	<group name="testExists">
@@ -747,6 +772,20 @@ Any text enclosed within is ignored
 		<test name="testIndexer1" testing="[]" inputfile="patient-example.xml"><expression>Patient.name[0].given = 'Peter' | 'James'</expression><output type="boolean">true</output></test>
 		<test name="testIndexer2" testing="[]" inputfile="patient-example.xml"><expression>Patient.name[1].given = 'Jim'</expression><output type="boolean">true</output></test>
 		<test name="testIndexer3" testing="[]" description="a negative index is out of range, so the result is empty" inputfile="patient-example.xml"><expression>Patient.name[-1]</expression></test>
+		<test name="testIndexerLeading1" testing="[]" description="a leading indexer without a type prefix: the = applies to the whole path" inputfile="patient-example.xml"><expression>name[0].given = 'Peter' | 'James'</expression><output type="boolean">true</output></test>
+		<test name="testIndexerLeading2" testing="[]" inputfile="patient-example.xml"><expression>name[1].given = 'Jim'</expression><output type="boolean">true</output></test>
+		<test name="testIndexerLeading3" testing="[]" inputfile="patient-example.xml"><expression>name[0].family = 'Windsor'</expression><output type="boolean">false</output></test>
+		<test name="testIndexerLeading4" testing="[]" inputfile="patient-example.xml"><expression>name[2].family = 'Windsor'</expression><output type="boolean">true</output></test>
+		<test name="testIndexerLeading5" testing="[]" inputfile="patient-example.xml"><expression>name[0].exists() and false</expression><output type="boolean">false</output></test>
+		<test name="testIndexerLeading6" testing="[]" description="the union is inside the brackets, so it applies to both indexed names" inputfile="patient-example.xml"><expression>(name[0] | name[1]).count()</expression><output type="integer">2</output></test>
+		<test name="testIndexerLeading7" testing="[]" description="an operator straight after the indexer" inputfile="patient-example.xml"><expression>name[0] = name[0]</expression><output type="boolean">true</output></test>
+		<test name="testIndexerLeading8" testing="[]" inputfile="patient-example.xml"><expression>name[0] = name[1]</expression><output type="boolean">false</output></test>
+		<test name="testIndexerLeading9" testing="[]" inputfile="patient-example.xml"><expression>name[0] is HumanName</expression><output type="boolean">true</output></test>
+		<test name="testIndexerLeading10" testing="[]" description="several operators after a leading indexer, with precedence" inputfile="patient-example.xml"><expression>name[1].given.count() + 1 = 2</expression><output type="boolean">true</output></test>
+		<test name="testIndexerLeading11" testing="[]" inputfile="patient-example.xml"><expression>name[0].family + ', ' + name[0].given.first()</expression><output type="string">Chalmers, Peter</output></test>
+		<test name="testIndexerLeading12" testing="[]" description="an indexer on the leading name and on a later one" inputfile="patient-example.xml"><expression>name[0].given[1] = 'James'</expression><output type="boolean">true</output></test>
+		<test name="testIndexerLeading13" testing="[]" description="an expression in the index" inputfile="patient-example.xml"><expression>name[0 + 1].given = 'Jim'</expression><output type="boolean">true</output></test>
+		<test name="testIndexerLeading14" testing="[]" description="a leading indexer inside a function parameter" inputfile="patient-example.xml"><expression>Patient.name.where(given[0] = 'Jim').use</expression><output type="code">usual</output></test>
 	</group>
 
 	<group name="testSingle">
@@ -1116,6 +1155,64 @@ Any text enclosed within is ignored
 		<test name="testEquality38" testing="=" description="dateTimes with minute precision" inputfile="patient-example.xml"><expression>@2015-02-04T10:00 = @2015-02-04T11:00</expression><output type="boolean">false</output></test>
 		<test name="testEquality39" testing="=" description="dateTimes with different precision" inputfile="patient-example.xml"><expression>@2015-02-04T10:00:00 = @2015-02-04T10:00</expression></test>
 		<test name="testEquality40" testing="=" description="dateTimes with minute precision and an offset" inputfile="patient-example.xml"><expression>@2015-02-04T10:00-05:00 = @2015-02-04T10:00-05:00</expression><output type="boolean">true</output></test>
+		<test name="testEqualityNegativeZero1" testing="=" description="a negative zero equals zero" inputfile="patient-example.xml"><expression>'-0.0'.toDecimal() = 0</expression><output type="boolean">true</output></test>
+		<test name="testEqualityNegativeZero2" testing="=" inputfile="patient-example.xml"><expression>'-0.0'.toDecimal() = 0.0</expression><output type="boolean">true</output></test>
+		<test name="testEqualityNegativeZero3" testing="=" inputfile="patient-example.xml"><expression>'-0.00'.toDecimal() = '0.0'.toDecimal()</expression><output type="boolean">true</output></test>
+		<test name="testEqualityNegativeZero4" testing="!=" inputfile="patient-example.xml"><expression>'-0.0'.toDecimal() != 0</expression><output type="boolean">false</output></test>
+		<test name="testEqualityNegativeZero5" testing="=" inputfile="patient-example.xml"><expression>'-0'.toInteger() = 0</expression><output type="boolean">true</output></test>
+		<test name="testEqualityIntegerLeadingZeros" testing="=" description="toInteger gives the number, not the text" inputfile="patient-example.xml"><expression>'007'.toInteger() = 7</expression><output type="boolean">true</output></test>
+	</group>
+
+	<group name="testComplexEquality" description="equality and equivalence of complex values, and the functions that use them (union, distinct, in, intersect, exclude, subsetOf). See patient-equality.json for how the names differ">
+		<test name="testComplexEquality1" testing="=" description="the left has fewer children than the right: not equal (#2843)" inputfile="patient-equality.json"><expression>Patient.name[0] = Patient.name[1]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality2" testing="=" description="the right has fewer children than the left: not equal" inputfile="patient-equality.json"><expression>Patient.name[1] = Patient.name[0]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality3" testing="!=" inputfile="patient-equality.json"><expression>Patient.name[0] != Patient.name[1]</expression><output type="boolean">true</output></test>
+		<test name="testComplexEquality4" testing="!=" inputfile="patient-equality.json"><expression>Patient.name[1] != Patient.name[0]</expression><output type="boolean">true</output></test>
+		<test name="testComplexEquality5" testing="=" description="the same children and values" inputfile="patient-equality.json"><expression>Patient.name[1] = Patient.name[2]</expression><output type="boolean">true</output></test>
+		<test name="testComplexEquality6" testing="!=" inputfile="patient-equality.json"><expression>Patient.name[1] != Patient.name[2]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality7" testing="=" description="the order of different children in the instance does not matter" inputfile="patient-equality.json"><expression>Patient.name[1] = Patient.name[5]</expression><output type="boolean">true</output></test>
+		<test name="testComplexEquality8" testing="=" description="the order of the repeats of a child does matter" inputfile="patient-equality.json"><expression>Patient.name[3] = Patient.name[4]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality9" testing="=" description="fewer repeats of a child" inputfile="patient-equality.json"><expression>Patient.name[1] = Patient.name[3]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality10" testing="=" description="more repeats of a child" inputfile="patient-equality.json"><expression>Patient.name[3] = Patient.name[1]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality11" testing="=" description="a nested child is missing on the left" inputfile="patient-equality.json"><expression>Patient.name[6] = Patient.name[7]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality12" testing="=" description="a nested child is missing on the right" inputfile="patient-equality.json"><expression>Patient.name[7] = Patient.name[6]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality13" testing="=" description="a complex child is missing on the left" inputfile="patient-equality.json"><expression>Patient.name[1] = Patient.name[6]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality14" testing="=" description="a complex child is missing on the right" inputfile="patient-equality.json"><expression>Patient.name[6] = Patient.name[1]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality15" testing="=" description="an extension is a child" inputfile="patient-equality.json"><expression>Patient.name[1] = Patient.name[10]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality16" testing="=" description="an extension is a child" inputfile="patient-equality.json"><expression>Patient.name[10] = Patient.name[1]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality17" testing="=" description="an element id is part of the content, so the names are not equal" inputfile="patient-equality.json"><expression>Patient.name[1] = Patient.name[9]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality18" testing="=" description="an element id is part of the content, so the names are not equal" inputfile="patient-equality.json"><expression>Patient.name[9] = Patient.name[1]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality19" testing="=" description="an extension on a primitive child is part of the child, so the names are not equal" inputfile="patient-equality.json"><expression>Patient.name[1] = Patient.name[8]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality20" testing="=" description="an extension on a primitive child is part of the child, so the names are not equal" inputfile="patient-equality.json"><expression>Patient.name[8] = Patient.name[1]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality21" testing="=" description="extension values of different types" inputfile="patient-equality.json"><expression>Patient.name[10] = Patient.name[11]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality22" testing="=" description="string values differ in case" inputfile="patient-equality.json"><expression>Patient.name[1] = Patient.name[12]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality23" testing="=" description="a difference deep in a child" inputfile="patient-equality.json"><expression>Patient.contact[0] = Patient.contact[1]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality24" testing="=" description="a difference deep in a child" inputfile="patient-equality.json"><expression>Patient.contact[1] = Patient.contact[0]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality25" testing="=" inputfile="patient-equality.json"><expression>Patient.contact[0] = Patient.contact[0]</expression><output type="boolean">true</output></test>
+		<test name="testComplexEquality26" testing="=" description="a whole resource" inputfile="patient-equality.json"><expression>Patient = %resource</expression><output type="boolean">true</output></test>
+		<test name="testComplexEquality27" testing="|" description="union only drops items that are equal" inputfile="patient-equality.json"><expression>(Patient.name[0] | Patient.name[1]).count()</expression><output type="integer">2</output></test>
+		<test name="testComplexEquality28" testing="|" inputfile="patient-equality.json"><expression>(Patient.name[1] | Patient.name[0]).count()</expression><output type="integer">2</output></test>
+		<test name="testComplexEquality29" testing="|" inputfile="patient-equality.json"><expression>(Patient.name[1] | Patient.name[2] | Patient.name[5]).count()</expression><output type="integer">1</output></test>
+		<test name="testComplexEquality30" testing="distinct" description="name[1], name[2] and name[5] are the same" inputfile="patient-equality.json"><expression>Patient.name.take(8).distinct().count()</expression><output type="integer">6</output></test>
+		<test name="testComplexEquality31" testing="distinct" inputfile="patient-equality.json"><expression>Patient.name[1].combine(Patient.name[0]).distinct().count()</expression><output type="integer">2</output></test>
+		<test name="testComplexEquality32" testing="distinct" inputfile="patient-equality.json"><expression>Patient.name[0].combine(Patient.name[1]).distinct().count()</expression><output type="integer">2</output></test>
+		<test name="testComplexEquality33" testing="isDistinct" inputfile="patient-equality.json"><expression>Patient.name[1].combine(Patient.name[0]).isDistinct()</expression><output type="boolean">true</output></test>
+		<test name="testComplexEquality34" testing="isDistinct" inputfile="patient-equality.json"><expression>Patient.name[0].combine(Patient.name[1]).isDistinct()</expression><output type="boolean">true</output></test>
+		<test name="testComplexEquality35" testing="isDistinct" inputfile="patient-equality.json"><expression>Patient.name[1].combine(Patient.name[2]).isDistinct()</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality36" testing="in" inputfile="patient-equality.json"><expression>Patient.name[0] in Patient.name.skip(1)</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality37" testing="contains" inputfile="patient-equality.json"><expression>Patient.name.skip(1) contains Patient.name[0]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality38" testing="in" inputfile="patient-equality.json"><expression>Patient.name[1] in Patient.name.skip(4)</expression><output type="boolean">true</output></test>
+		<test name="testComplexEquality39" testing="intersect" inputfile="patient-equality.json"><expression>Patient.name.take(2).intersect(Patient.name[1]).count()</expression><output type="integer">1</output></test>
+		<test name="testComplexEquality40" testing="intersect" inputfile="patient-equality.json"><expression>Patient.name.take(2).intersect(Patient.name[0]).count()</expression><output type="integer">1</output></test>
+		<test name="testComplexEquality41" testing="exclude" inputfile="patient-equality.json"><expression>Patient.name.take(2).exclude(Patient.name[0]).count()</expression><output type="integer">1</output></test>
+		<test name="testComplexEquality42" testing="exclude" inputfile="patient-equality.json"><expression>Patient.name.take(2).exclude(Patient.name[1]).count()</expression><output type="integer">1</output></test>
+		<test name="testComplexEquality43" testing="subsetOf" inputfile="patient-equality.json"><expression>Patient.name[0].subsetOf(Patient.name.skip(1))</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality44" testing="supersetOf" inputfile="patient-equality.json"><expression>Patient.name.skip(1).supersetOf(Patient.name[0])</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality45" testing="~" description="equivalence of complex values: string values are compared ignoring case" inputfile="patient-equality.json"><expression>Patient.name[1] ~ Patient.name[12]</expression><output type="boolean">true</output></test>
+		<test name="testComplexEquality46" testing="~" inputfile="patient-equality.json"><expression>Patient.name[0] ~ Patient.name[1]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality47" testing="~" inputfile="patient-equality.json"><expression>Patient.name[1] ~ Patient.name[0]</expression><output type="boolean">false</output></test>
+		<test name="testComplexEquality48" testing="!~" inputfile="patient-equality.json"><expression>Patient.name[1] !~ Patient.name[0]</expression><output type="boolean">true</output></test>
+		<test name="testComplexEquality49" testing="~" inputfile="patient-equality.json"><expression>Patient.name[6] ~ Patient.name[7]</expression><output type="boolean">false</output></test>
 	</group>
 
 	<group name="testNEquality">
@@ -1592,6 +1689,24 @@ Any text enclosed within is ignored
 		<test name="testMinus9" testing="-" description="a dateTime with minute precision minus a calendar duration" inputfile="patient-example.xml"><expression>@2015-02-04T10:00Z - 1 day = @2015-02-03T10:00Z</expression><output type="boolean">true</output></test>
 	</group>
 
+	<group name="testPolarityOperand" description="a negative operand of another operator: the polarity applies to the operand only">
+		<test name="testPolarityOperand1" testing="polarity" inputfile="patient-example.xml"><expression>5 * -2 = -10</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand2" testing="polarity" inputfile="patient-example.xml"><expression>-2 * -3 = 6</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand3" testing="polarity" inputfile="patient-example.xml"><expression>1 - -1 = 2</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand4" testing="polarity" inputfile="patient-example.xml"><expression>1 + -1 = 0</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand5" testing="polarity" inputfile="patient-example.xml"><expression>2 * -3 + 1 = -5</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand6" testing="polarity" inputfile="patient-example.xml"><expression>2 - -2 * 3 = 8</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand7" testing="polarity" inputfile="patient-example.xml"><expression>6 / -2 = -3</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand8" testing="polarity" inputfile="patient-example.xml"><expression>10 div -3 = -3</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand9" testing="polarity" inputfile="patient-example.xml"><expression>10 mod -3 = 1</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand10" testing="polarity" inputfile="patient-example.xml"><expression>-10 div 3 = -3</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand11" testing="polarity" inputfile="patient-example.xml"><expression>-10 mod 3 = -1</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand12" testing="polarity" inputfile="patient-example.xml"><expression>3 &gt; -1</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand13" testing="polarity" inputfile="patient-example.xml"><expression>(5 * -2).toString()</expression><output type="string">-10</output></test>
+		<test name="testPolarityOperand14" testing="polarity" description="the polarity of a path" inputfile="patient-example.xml"><expression>1 + -Patient.name.given.count() = -4</expression><output type="boolean">true</output></test>
+		<test name="testPolarityOperand15" testing="polarity" inputfile="patient-example.xml"><expression>2.5 * -2 = -5.0</expression><output type="boolean">true</output></test>
+	</group>
+
 	<group name="testMultiply">
 		<test name="testMultiply1" testing="*" inputfile="patient-example.xml"><expression>1 * 1 = 1</expression><output type="boolean">true</output></test>
 		<test name="testMultiply2" testing="*" inputfile="patient-example.xml"><expression>1 * 0 = 0</expression><output type="boolean">true</output></test>
@@ -1625,6 +1740,15 @@ Any text enclosed within is ignored
 		<test name="testDivEmpty2" testing="div" inputfile="patient-example.xml"><expression>{} div 1</expression></test>
 		<test name="testDivEmpty3" testing="div" inputfile="patient-example.xml"><expression>{} div {}</expression></test>
 		<test name="testDiv7" testing="div" description="div by a decimal zero is empty, also when the dividend is zero" inputfile="patient-example.xml"><expression>0 div 0.0</expression></test>
+		<test name="testDiv8" testing="div" description="the spec example: the quotient is truncated (7.857...), not rounded to the precision of the operands" inputfile="patient-example.xml"><expression>5.5 div 0.7 = 7</expression><output type="boolean">true</output></test>
+		<test name="testDiv9" testing="div" description="truncation is toward zero" inputfile="patient-example.xml"><expression>-5.5 div 0.7 = -7</expression><output type="boolean">true</output></test>
+		<test name="testDiv10" testing="div" description="truncation is toward zero" inputfile="patient-example.xml"><expression>5.5 div -0.7 = -7</expression><output type="boolean">true</output></test>
+		<test name="testDiv11" testing="div" inputfile="patient-example.xml"><expression>0.75 div 0.5 = 1</expression><output type="boolean">true</output></test>
+		<test name="testDiv12" testing="div" description="2.9 / 1 rounded to the precision of 1 would be 3" inputfile="patient-example.xml"><expression>2.9 div 1 = 2</expression><output type="boolean">true</output></test>
+		<test name="testDiv13" testing="div" inputfile="patient-example.xml"><expression>1.0 div 1 = 1</expression><output type="boolean">true</output></test>
+		<test name="testDiv14" testing="div" inputfile="patient-example.xml"><expression>14.0 div 1 = 14</expression><output type="boolean">true</output></test>
+		<test name="testDiv15" testing="div" inputfile="patient-example.xml"><expression>1.5 div 0.5 = 3</expression><output type="boolean">true</output></test>
+		<test name="testDiv16" testing="div" inputfile="patient-example.xml"><expression>7 div 2.0 = 3</expression><output type="boolean">true</output></test>
 	</group>
 
 	<group name="testMod">
@@ -1640,6 +1764,20 @@ Any text enclosed within is ignored
 		<test name="testMod7" testing="mod" description="a decimal mod by zero is empty" inputfile="patient-example.xml"><expression>5.5 mod 0</expression></test>
 		<test name="testMod8" testing="mod" description="a mod by a decimal zero is empty" inputfile="patient-example.xml"><expression>5 mod 0.0</expression></test>
 		<test name="testMod9" testing="mod" description="mod by zero is empty, also when the dividend is zero" inputfile="patient-example.xml"><expression>0.0 mod 0</expression></test>
+		<test name="testMod10" testing="mod" description="the spec example: the remainder of the truncated division" inputfile="patient-example.xml"><expression>5.5 mod 0.7 = 0.6</expression><output type="boolean">true</output></test>
+		<test name="testMod11" testing="mod" description="the remainder has the sign of the dividend" inputfile="patient-example.xml"><expression>-5.5 mod 0.7 = -0.6</expression><output type="boolean">true</output></test>
+		<test name="testMod12" testing="mod" description="the remainder has the sign of the dividend" inputfile="patient-example.xml"><expression>5.5 mod -0.7 = 0.6</expression><output type="boolean">true</output></test>
+		<test name="testMod13" testing="mod" inputfile="patient-example.xml"><expression>0.75 mod 0.5 = 0.25</expression><output type="boolean">true</output></test>
+		<test name="testMod14" testing="mod" inputfile="patient-example.xml"><expression>2.9 mod 1 = 0.9</expression><output type="boolean">true</output></test>
+		<test name="testMod15" testing="mod" inputfile="patient-example.xml"><expression>2.50 mod 1 = 0.5</expression><output type="boolean">true</output></test>
+		<test name="testMod16" testing="mod" description="a whole number written with a decimal point: the remainder is zero" inputfile="patient-example.xml"><expression>1.0 mod 1 = 0</expression><output type="boolean">true</output></test>
+		<test name="testMod17" testing="mod" inputfile="patient-example.xml"><expression>1.0 mod 1 = 0.0</expression><output type="boolean">true</output></test>
+		<test name="testMod18" testing="mod" inputfile="patient-example.xml"><expression>14.0 mod 1 = 0</expression><output type="boolean">true</output></test>
+		<test name="testMod19" testing="mod" inputfile="patient-example.xml"><expression>1.5 mod 0.5 = 0</expression><output type="boolean">true</output></test>
+		<test name="testMod20" testing="mod" inputfile="patient-example.xml"><expression>-1.0 mod 1 = 0</expression><output type="boolean">true</output></test>
+		<test name="testMod21" testing="mod" inputfile="patient-example.xml"><expression>1 mod 1.0 = 0</expression><output type="boolean">true</output></test>
+		<test name="testMod22" testing="mod" inputfile="patient-example.xml"><expression>1.0 mod 1 ~ 0</expression><output type="boolean">true</output></test>
+		<test name="testMod23" testing="mod" description="the usual whole number check" inputfile="patient-example.xml"><expression>(2.00 mod 1 = 0) and (2.5 mod 1 = 0).not()</expression><output type="boolean">true</output></test>
 	</group>
 
 	<group name="testRound">
