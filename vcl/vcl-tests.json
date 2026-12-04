@@ -1,14 +1,16 @@
 {
-  "description": "Test cases for VCL (ValueSet Compose Language) parsers: each is an expression, and the ValueSet.compose it is, or error (it is not valid VCL). See readme.md for the rules",
+  "description": "Test cases for VCL (ValueSet Compose Language) parsers: each is an expression, and the ValueSet.compose it is, or error (it is not valid VCL). implicitUrls: implicit value set URLs, and the VCL each is, or error (it isn't validly percent-encoded). See readme.md for the rules",
   "spec": "https://build.fhir.org/ig/FHIR/ig-guidance/en/vcl.html",
   "cases": [
     {
       "name": "code",
       "description": "a single code (no system)",
       "vcl": "B",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "concept": [
               {
                 "code": "B"
@@ -19,12 +21,46 @@
       }
     },
     {
-      "name": "code-quoted",
-      "description": "a quoted code: the same code",
-      "vcl": "\"B\"",
+      "name": "code-no-system",
+      "description": "a code with no system, and no default system: a compose can't hold it",
+      "vcl": "B",
+      "error": true
+    },
+    {
+      "name": "filter-no-system",
+      "description": "a filter with no system, and no default system",
+      "vcl": "p=x",
+      "error": true
+    },
+    {
+      "name": "star-no-system",
+      "description": "* with no system, and no default system",
+      "vcl": "*",
+      "error": true
+    },
+    {
+      "name": "vs-no-system",
+      "description": "a value set needs no system",
+      "vcl": "^http://example.org/fhir/ValueSet/x",
       "compose": {
         "include": [
           {
+            "valueSet": [
+              "http://example.org/fhir/ValueSet/x"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "code-quoted",
+      "description": "a quoted code: the same code",
+      "vcl": "\"B\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "concept": [
               {
                 "code": "B"
@@ -38,9 +74,11 @@
       "name": "code-quoted-dot",
       "description": "a code with a character outside a simple code, quoted",
       "vcl": "\"B.123\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "concept": [
               {
                 "code": "B.123"
@@ -54,9 +92,11 @@
       "name": "code-quoted-escapes",
       "description": "in a quoted value, \\\" is \" and \\\\ is \\",
       "vcl": "\"a\\\"b\\\\c\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "concept": [
               {
                 "code": "a\"b\\c"
@@ -76,6 +116,12 @@
       "name": "code-quoted-unterminated",
       "description": "a quoted value needs its closing \"",
       "vcl": "\"abc",
+      "error": true
+    },
+    {
+      "name": "code-quoted-empty",
+      "description": "an empty quoted code",
+      "vcl": "\"\"",
       "error": true
     },
     {
@@ -99,9 +145,11 @@
       "name": "code-dash-not-minus",
       "description": "the lexer takes the longest match: A-B is one code, not A minus B",
       "vcl": "A-B",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "concept": [
               {
                 "code": "A-B"
@@ -372,6 +420,68 @@
       }
     },
     {
+      "name": "uri-ends-at-brace",
+      "description": "a URI at the end of a filter list ends at the '}'",
+      "vcl": "{q=1, p^http://x/vs}.c",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "filter": [
+              {
+                "property": "c",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "http://fhir.org/VCL?v1=%28http%3A%2F%2Fexample.org%2Ffhir%2FCodeSystem%2Fvcl%29%28q%3D1%2Cp%5Ehttp%3A%2F%2Fx%2Fvs%29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "version-ends-at-brace",
+      "description": "a version at the end of a filter list ends at the '}'",
+      "vcl": "{q=1, p^http://x/vs|1.0}.c",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "filter": [
+              {
+                "property": "c",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "http://fhir.org/VCL?v1=%28http%3A%2F%2Fexample.org%2Ffhir%2FCodeSystem%2Fvcl%29%28q%3D1%2Cp%5Ehttp%3A%2F%2Fx%2Fvs%7C1.0%29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "uri-stray-brace",
+      "description": "a '}' after a URI is not part of it",
+      "vcl": "p^http://x/vs}",
+      "error": true
+    },
+    {
       "name": "uri-no-scheme",
       "description": "a URI needs a scheme",
       "vcl": "(//example.org/cs)a",
@@ -381,9 +491,11 @@
       "name": "or",
       "description": "a union of codes, in the same (no) system: one include",
       "vcl": "A;B",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "concept": [
               {
                 "code": "A"
@@ -400,9 +512,11 @@
       "name": "or-bracketed",
       "description": "the same, in brackets",
       "vcl": "(A;B)",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "concept": [
               {
                 "code": "A"
@@ -439,9 +553,11 @@
       "name": "or-spec-statuses",
       "description": "from the spec: four codes",
       "vcl": "(in-progress;aborted;completed;entered-in-error)",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "concept": [
               {
                 "code": "in-progress"
@@ -635,9 +751,11 @@
       "name": "and-filters-spaced",
       "description": "from the spec: with spaces, and a quoted value",
       "vcl": "prop1 = B , prop2 = \"C\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "filter": [
               {
                 "property": "prop1",
@@ -786,6 +904,39 @@
             ],
             "valueSet": [
               "http://fhir.org/VCL?v1=%28http%3A%2F%2Fexample.org%2Fother%29x"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-implicit-no-system",
+      "description": "a union in an intersection is an implicit value set: the scope of another part of the intersection isn't its system, so it has none",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)male,(concept<<male;concept<<female)",
+      "error": true
+    },
+    {
+      "name": "default-system-version",
+      "description": "a default system with a version",
+      "vcl": "male;(http://example.org/other)x",
+      "system": "http://hl7.org/fhir/administrative-gender|5.0.0",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "version": "5.0.0",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          },
+          {
+            "system": "http://example.org/other",
+            "concept": [
+              {
+                "code": "x"
+              }
             ]
           }
         ]
@@ -1132,6 +1283,7 @@
       "name": "scope-not-sideways",
       "description": "a system applies to its own sub-expression only: female has none",
       "vcl": "(http://hl7.org/fhir/administrative-gender)male;female",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
@@ -1143,6 +1295,7 @@
             ]
           },
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "concept": [
               {
                 "code": "female"
@@ -1151,6 +1304,12 @@
           }
         ]
       }
+    },
+    {
+      "name": "scope-not-sideways-no-system",
+      "description": "a scope applies to the one sub-expression after it: with no default system, the second code has no system",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)male;female",
+      "error": true
     },
     {
       "name": "vs",
@@ -1308,9 +1467,11 @@
       "name": "filter-regex-escaped",
       "description": "a regex with an escaped \\",
       "vcl": "code/\"A[0-9]*\\\\.9\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "filter": [
               {
                 "property": "code",
@@ -1351,9 +1512,11 @@
       "name": "filter-in-uri",
       "description": "^ in a value set",
       "vcl": "has_ingredient^http://acme.com/VS/controlled",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "filter": [
               {
                 "property": "has_ingredient",
@@ -1470,9 +1633,11 @@
       "name": "filter-exists",
       "description": "? exists",
       "vcl": "ingredient?true",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "filter": [
               {
                 "property": "ingredient",
@@ -1488,9 +1653,11 @@
       "name": "filter-exists-false",
       "description": "? exists, false",
       "vcl": "ingredient?false",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "filter": [
               {
                 "property": "ingredient",
@@ -1512,9 +1679,11 @@
       "name": "filter-quoted-value",
       "description": "a quoted value",
       "vcl": "concept<<\"_ActNoImmunizationReason\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
       "compose": {
         "include": [
           {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
             "filter": [
               {
                 "property": "concept",
@@ -1525,6 +1694,18 @@
           }
         ]
       }
+    },
+    {
+      "name": "filter-quoted-value-empty",
+      "description": "an empty quoted value",
+      "vcl": "p=\"\"",
+      "error": true
+    },
+    {
+      "name": "filter-quoted-property-empty",
+      "description": "an empty quoted property",
+      "vcl": "\"\"=x",
+      "error": true
     },
     {
       "name": "of-code",
@@ -1635,6 +1816,80 @@
       }
     },
     {
+      "name": "of-uri",
+      "description": "of, with a URI: the URI ends before ' .'",
+      "vcl": "(http://t)(http://a/vs .p)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://t",
+            "filter": [
+              {
+                "property": "p",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "http://a/vs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "of-uri-version",
+      "description": "of, with a URI and a version: the version ends before ' .'",
+      "vcl": "(http://t)(http://a/vs|2.0 .p)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://t",
+            "filter": [
+              {
+                "property": "p",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "http://a/vs|2.0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "of-uri-implicit",
+      "description": "of, with a URI, in an implicit value set: written with a space before the '.', so that it parses back",
+      "vcl": "(http://s)x,(http://t)(http://a/vs .p)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://s",
+            "concept": [
+              {
+                "code": "x"
+              }
+            ],
+            "valueSet": [
+              "http://fhir.org/VCL?v1=%28http%3A%2F%2Ft%29http%3A%2F%2Fa%2Fvs%20.p"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "name": "implicit-encoding-unicode",
       "description": "a non-ASCII character is percent-encoded as UTF-8",
       "vcl": "(http://hl7.org/fhir/administrative-gender)(male,\"männlich\")",
@@ -1673,6 +1928,68 @@
           }
         ]
       }
+    }
+  ],
+  "implicitUrls": [
+    {
+      "name": "implicit-url-percent-alone",
+      "description": "'%' with nothing after it",
+      "url": "http://fhir.org/VCL?v1=a%",
+      "error": true
+    },
+    {
+      "name": "implicit-url-percent-one-digit",
+      "description": "'%' with one hex digit",
+      "url": "http://fhir.org/VCL?v1=a%2",
+      "error": true
+    },
+    {
+      "name": "implicit-url-percent-not-hex",
+      "description": "'%' and two characters that aren't hex digits",
+      "url": "http://fhir.org/VCL?v1=%zz",
+      "error": true
+    },
+    {
+      "name": "implicit-url-percent-minus",
+      "description": "'%' and a sign: not a hex digit",
+      "url": "http://fhir.org/VCL?v1=%-1",
+      "error": true
+    },
+    {
+      "name": "implicit-url-percent-plus",
+      "description": "'%' and a sign: not a hex digit",
+      "url": "http://fhir.org/VCL?v1=a%+Fb",
+      "error": true
+    },
+    {
+      "name": "implicit-url-bad-utf8",
+      "description": "bytes that aren't UTF-8 (the start of a two byte character, on its own)",
+      "url": "http://fhir.org/VCL?v1=%C3",
+      "error": true
+    },
+    {
+      "name": "implicit-url-utf8",
+      "description": "a character outside the BMP, percent-encoded",
+      "url": "http://fhir.org/VCL?v1=%22%F0%9F%98%80%22",
+      "vcl": "\"😀\""
+    },
+    {
+      "name": "implicit-url-literal-non-bmp",
+      "description": "a character outside the BMP, not percent-encoded",
+      "url": "http://fhir.org/VCL?v1=%22😀%22",
+      "vcl": "\"😀\""
+    },
+    {
+      "name": "implicit-url-plus",
+      "description": "'+' is a plus, not a space",
+      "url": "http://fhir.org/VCL?v1=a+b",
+      "vcl": "a+b"
+    },
+    {
+      "name": "implicit-url-reserved",
+      "description": "reserved characters, percent-encoded",
+      "url": "http://fhir.org/VCL?v1=%28http%3A%2F%2Floinc.org%29%28a%3Bb%29",
+      "vcl": "(http://loinc.org)(a;b)"
     }
   ]
 }
