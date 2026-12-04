@@ -510,6 +510,8 @@ Any text enclosed within is ignored
 		<test name="testIntegerLiteralIsSystemInteger" testing="is" inputfile="patient-example.xml"><expression>1.is(System.Integer)</expression><output type="boolean">true</output></test>
 		<test name="testStringLiteralConvertsToInteger" testing="convertsToInteger" inputfile="patient-example.xml"><expression>'1'.convertsToInteger()</expression><output type="boolean">true</output></test>
 		<test name="testStringLiteralConvertsToIntegerFalse" testing="convertsToInteger" inputfile="patient-example.xml"><expression>'a'.convertsToInteger().not()</expression><output type="boolean">true</output></test>
+		<test name="testStringLiteralConvertsToIntegerTooSmall" testing="convertsToInteger" inputfile="patient-example.xml"><expression>'-9999999999'.convertsToInteger()</expression><output type="boolean">false</output></test>
+		<test name="testStringLiteralConvertsToIntegerMin" testing="convertsToInteger" inputfile="patient-example.xml"><expression>'-2147483648'.convertsToInteger()</expression><output type="boolean">true</output></test>
 		<test name="testStringDecimalConvertsToIntegerFalse" testing="convertsToInteger" inputfile="patient-example.xml"><expression>'1.0'.convertsToInteger().not()</expression><output type="boolean">true</output></test>
 		<test name="testStringLiteralIsNotInteger" testing="is" inputfile="patient-example.xml"><expression>'1'.is(Integer).not()</expression><output type="boolean">true</output></test>
 		<test name="testBooleanLiteralConvertsToInteger" testing="convertsToInteger" inputfile="patient-example.xml"><expression>true.convertsToInteger()</expression><output type="boolean">true</output></test>
@@ -1707,6 +1709,15 @@ Any text enclosed within is ignored
 		<test name="testPolarityOperand15" testing="polarity" inputfile="patient-example.xml"><expression>2.5 * -2 = -5.0</expression><output type="boolean">true</output></test>
 	</group>
 
+	<group name="testPolarityLeading" description="a negative first operand: the polarity applies to that operand only, not to the operators after it">
+		<test name="testPolarityLeading1" testing="polarity" inputfile="patient-example.xml"><expression>-1 + 2 = 1</expression><output type="boolean">true</output></test>
+		<test name="testPolarityLeading2" testing="polarity" inputfile="patient-example.xml"><expression>-5 + 10 &gt; 0</expression><output type="boolean">true</output></test>
+		<test name="testPolarityLeading3" testing="polarity" inputfile="patient-example.xml"><expression>-2 + 3 * 4 = 10</expression><output type="boolean">true</output></test>
+		<test name="testPolarityLeading4" testing="polarity" inputfile="patient-example.xml"><expression>-1 + 2 = 1 and true</expression><output type="boolean">true</output></test>
+		<test name="testPolarityLeading5" testing="polarity" description="the polarity of a path" inputfile="patient-example.xml"><expression>-Patient.name.given.count() + 5 = 0</expression><output type="boolean">true</output></test>
+		<test name="testPolarityLeading6" testing="polarity" inputfile="patient-example.xml"><expression>-(1 + 2) = -3</expression><output type="boolean">true</output></test>
+	</group>
+
 	<group name="testMultiply">
 		<test name="testMultiply1" testing="*" inputfile="patient-example.xml"><expression>1 * 1 = 1</expression><output type="boolean">true</output></test>
 		<test name="testMultiply2" testing="*" inputfile="patient-example.xml"><expression>1 * 0 = 0</expression><output type="boolean">true</output></test>
@@ -1736,6 +1747,8 @@ Any text enclosed within is ignored
 		<test name="testDiv4" testing="div" inputfile="patient-example.xml"><expression>2.2 div 1.8 = 1</expression><output type="boolean">true</output></test>
 		<test name="testDiv5" testing="div" inputfile="patient-example.xml"><expression>5 div 0</expression></test>
 		<test name="testDiv6" testing="div" inputfile="patient-example.xml"><expression>-5.5 div 2 = -2</expression><output type="boolean">true</output></test>
+		<test name="testDiv7" testing="div" description="the one integer quotient that doesn't fit in an Integer: empty" inputfile="patient-example.xml"><expression>(-2147483647 - 1) div -1</expression></test>
+		<test name="testDiv8" testing="div" inputfile="patient-example.xml"><expression>(-2147483647 - 1) div 1 = -2147483647 - 1</expression><output type="boolean">true</output></test>
 		<test name="testDivEmpty1" testing="div" inputfile="patient-example.xml"><expression>1 div {}</expression></test>
 		<test name="testDivEmpty2" testing="div" inputfile="patient-example.xml"><expression>{} div 1</expression></test>
 		<test name="testDivEmpty3" testing="div" inputfile="patient-example.xml"><expression>{} div {}</expression></test>

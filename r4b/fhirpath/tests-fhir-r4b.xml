@@ -365,6 +365,8 @@ Any text enclosed within is ignored
 		<test name="testIntegerLiteralIsSystemInteger" inputfile="patient-example.xml"><expression>1.is(System.Integer)</expression><output type="boolean">true</output></test>
 		<test name="testStringLiteralConvertsToInteger" inputfile="patient-example.xml"><expression>'1'.convertsToInteger()</expression><output type="boolean">true</output></test>
 		<test name="testStringLiteralConvertsToIntegerFalse" inputfile="patient-example.xml"><expression>'a'.convertsToInteger().not()</expression><output type="boolean">true</output></test>
+		<test name="testStringLiteralConvertsToIntegerTooSmall" inputfile="patient-example.xml"><expression>'-9999999999'.convertsToInteger()</expression><output type="boolean">false</output></test>
+		<test name="testStringLiteralConvertsToIntegerMin" inputfile="patient-example.xml"><expression>'-2147483648'.convertsToInteger()</expression><output type="boolean">true</output></test>
 		<test name="testStringDecimalConvertsToIntegerFalse" inputfile="patient-example.xml"><expression>'1.0'.convertsToInteger().not()</expression><output type="boolean">true</output></test>
 		<test name="testStringLiteralIsNotInteger" inputfile="patient-example.xml"><expression>'1'.is(Integer).not()</expression><output type="boolean">true</output></test>
 		<test name="testBooleanLiteralConvertsToInteger" inputfile="patient-example.xml"><expression>true.convertsToInteger()</expression><output type="boolean">true</output></test>
@@ -1476,6 +1478,15 @@ Any text enclosed within is ignored
 		<test name="testPolarityOperand15" inputfile="patient-example.xml"><expression>2.5 * -2 = -5.0</expression><output type="boolean">true</output></test>
 	</group>
 
+	<group name="testPolarityLeading" description="a negative first operand: the polarity applies to that operand only, not to the operators after it">
+		<test name="testPolarityLeading1" inputfile="patient-example.xml"><expression>-1 + 2 = 1</expression><output type="boolean">true</output></test>
+		<test name="testPolarityLeading2" inputfile="patient-example.xml"><expression>-5 + 10 &gt; 0</expression><output type="boolean">true</output></test>
+		<test name="testPolarityLeading3" inputfile="patient-example.xml"><expression>-2 + 3 * 4 = 10</expression><output type="boolean">true</output></test>
+		<test name="testPolarityLeading4" inputfile="patient-example.xml"><expression>-1 + 2 = 1 and true</expression><output type="boolean">true</output></test>
+		<test name="testPolarityLeading5" description="the polarity of a path" inputfile="patient-example.xml"><expression>-Patient.name.given.count() + 5 = 0</expression><output type="boolean">true</output></test>
+		<test name="testPolarityLeading6" inputfile="patient-example.xml"><expression>-(1 + 2) = -3</expression><output type="boolean">true</output></test>
+	</group>
+
 	<group name="testMultiply">
 		<test name="testMultiply1" inputfile="patient-example.xml"><expression>1 * 1 = 1</expression><output type="boolean">true</output></test>
 		<test name="testMultiply2" inputfile="patient-example.xml"><expression>1 * 0 = 0</expression><output type="boolean">true</output></test>
@@ -1499,6 +1510,8 @@ Any text enclosed within is ignored
 		<test name="testDiv4" inputfile="patient-example.xml"><expression>2.2 div 1.8 = 1</expression><output type="boolean">true</output></test>
 		<test name="testDiv5" inputfile="patient-example.xml"><expression>5 div 0</expression></test>
 		<test name="testDiv6" description="div by a decimal zero is empty, also when the dividend is zero" inputfile="patient-example.xml"><expression>0 div 0.0</expression></test>
+		<test name="testDiv7" description="the one integer quotient that doesn't fit in an Integer: empty" inputfile="patient-example.xml"><expression>(-2147483647 - 1) div -1</expression></test>
+		<test name="testDiv8" inputfile="patient-example.xml"><expression>(-2147483647 - 1) div 1 = -2147483647 - 1</expression><output type="boolean">true</output></test>
 		<test name="testDiv8" description="the spec example: the quotient is truncated (7.857...), not rounded to the precision of the operands" inputfile="patient-example.xml"><expression>5.5 div 0.7 = 7</expression><output type="boolean">true</output></test>
 		<test name="testDiv9" description="truncation is toward zero" inputfile="patient-example.xml"><expression>-5.5 div 0.7 = -7</expression><output type="boolean">true</output></test>
 		<test name="testDiv10" description="truncation is toward zero" inputfile="patient-example.xml"><expression>5.5 div -0.7 = -7</expression><output type="boolean">true</output></test>
