@@ -1350,12 +1350,6 @@
               "java": "java/R4.signatures-example-2-base.json"
             },
             {
-              "name": "sig-example-r6-json",
-              "file": "signatures/example-r6-json.json",
-              "description": "DigSig signature checking using R6 method (pre-adopt)",
-              "java": "java/R4.sig-example-r6-json-base.json"
-            },
-            {
               "name": "sig-time-example",
               "file": "signatures/sig-time-example.json",
               "description": "bug report - issue 2385 - time formattting issue",
@@ -1368,15 +1362,43 @@
               "java": "java/R4.sig-xhtml-example-base.json"
             },
             {
-              "name": "sig-example-r6-xml",
-              "file": "signatures/example-r6-xml.xml",
-              "description": "DigSig signature checking using R6 method (pre-adopt)",
-              "java": "java/R4.sig-example-r6-xml-base.json"
-            },
-            {
               "name": "sig-bundle.json",
               "file": "signatures/sig-bundle.json",
               "java": "java/R4.sig-bundle.json-base.json"
+            },
+            {
+              "name": "sig-ips-counter-signed",
+              "file": "signatures/ips-counter-signed.json",
+              "certificate": "certs/ips-signing.jwks.json",
+              "description": "R6 signatures (pre-adopted) on an R4 IPS document, as FHIRsmith makes them: a user's signature (Review Signature, EC P-256, by kid) and the system's counter-signature, which also targets the user's Provenance. Signed over json#document, leaving out the signing Provenances' whole entries; the narrative has non-breaking spaces (RFC 8785 escaping)",
+              "java": "java/R4.sig-ips-counter-signed-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-kid",
+              "file": "signatures/ips-ed25519-kid.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "An IPS document signed with an Ed25519 key, alg Ed25519 (RFC 9864), the key found by kid in a JWKS file",
+              "java": "java/R4.sig-ips-ed25519-kid-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-eddsa",
+              "file": "signatures/ips-ed25519-eddsa.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "As sig-ips-ed25519-kid, but the header says alg EdDSA, which RFC 9864 deprecates: still valid, with a hint",
+              "java": "java/R4.sig-ips-ed25519-eddsa-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-x5c",
+              "file": "signatures/ips-ed25519-x5c.json",
+              "description": "As sig-ips-ed25519-kid, but the key comes from a self-signed Ed25519 certificate in the header (x5c), not a kid",
+              "java": "java/R4.sig-ips-ed25519-x5c-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-changed",
+              "file": "signatures/ips-ed25519-changed.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "As sig-ips-ed25519-kid, but the patient's birth date has been changed since it was signed: the signature fails",
+              "java": "java/R4.sig-ips-ed25519-changed-base.json"
             }
           ]
         }
@@ -14269,6 +14291,24 @@
                 "active-href"
               ],
               "java": "java/R5.xhtml-active-href-variants-base.json"
+            },
+            {
+              "name": "xhtml-url-attributes",
+              "file": "xhtml-url-attributes.json",
+              "description": "URLs in the other narrative attributes that hold one - img.longdesc, blockquote.cite, q.cite and area.href, as well as a.href and img.src - must be valid URLs, and an area.href with an active scheme (javascript:) is an error, as an a.href is. img.usemap is a name (#name), not a URL",
+              "tags": [
+                "active-href"
+              ],
+              "java": "java/R5.xhtml-url-attributes-base.json"
+            },
+            {
+              "name": "xhtml-active-href-references",
+              "file": "xhtml-active-href-references.json",
+              "description": "Links that are javascript: once the character references in them are read as a browser reads them - with no ; (&#115cript, &#58), with an upper case X (&#X6A;), two in a row - are an error, as a well-formed one is; and the references that aren't well-formed XML are an error too. Validators that dropped or mis-read these references passed the links",
+              "tags": [
+                "active-href"
+              ],
+              "java": "java/R5.xhtml-active-href-references-base.json"
             }
           ]
         }
