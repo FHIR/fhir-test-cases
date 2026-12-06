@@ -2473,6 +2473,21 @@ Any text enclosed within is ignored
 		<test name="testQuantityArithmetic95" testing="quantity arithmetic" inputfile="observation-example.xml" description="185 lb is about 83.91 kg"><expression>(Observation.value - 1 'kg') &gt; 82.9 'kg' and (Observation.value - 1 'kg') &lt; 83 'kg'</expression><output type="boolean">true</output></test>
 		<test name="testQuantityArithmetic96" testing="quantity arithmetic" inputfile="observation-example.xml"><expression>Observation.value + 1 'cm'</expression></test>
 	</group>
+	<group name="testSystemQuantity" description="A System.Quantity has a value (a Decimal) and a unit (a String: the UCUM code, or a calendar duration keyword). That's the same whether the Quantity is a literal, or the result of an operator or toQuantity()">
+		<test name="testSystemQuantity1" testing="system quantity" inputfile="patient-example.xml"><expression>(3 'mg').value</expression><output type="decimal">3</output></test>
+		<test name="testSystemQuantity2" testing="system quantity" inputfile="patient-example.xml"><expression>(3 'mg').unit</expression><output type="string">mg</output></test>
+		<test name="testSystemQuantity3" testing="system quantity" inputfile="patient-example.xml" description="a calendar duration keyword"><expression>(3 days).unit</expression><output type="string">days</output></test>
+		<test name="testSystemQuantity4" testing="system quantity" inputfile="patient-example.xml"><expression>(1 'g' + 1 'mg').value</expression><output type="decimal">1001</output></test>
+		<test name="testSystemQuantity5" testing="system quantity" inputfile="patient-example.xml"><expression>(1 'g' + 1 'mg').unit</expression><output type="string">mg</output></test>
+		<test name="testSystemQuantity6" testing="system quantity" inputfile="patient-example.xml"><expression>(2 'kg' - 500 'g').value = 1500</expression><output type="boolean">true</output></test>
+		<test name="testSystemQuantity7" testing="system quantity" inputfile="patient-example.xml"><expression>(2 'mg' * 3).unit</expression><output type="string">mg</output></test>
+		<test name="testSystemQuantity8" testing="system quantity" inputfile="patient-example.xml" description="converting a unit doesn't add precision"><expression>(1 week + 1 day).value.toString()</expression><output type="string">8</output></test>
+		<test name="testSystemQuantity9" testing="system quantity" inputfile="patient-example.xml"><expression>(1 'g' + 1 'mg').value.toString()</expression><output type="string">1001</output></test>
+		<test name="testSystemQuantity10" testing="system quantity" inputfile="patient-example.xml"><expression>'3 \'mg\''.toQuantity().unit</expression><output type="string">mg</output></test>
+		<test name="testSystemQuantity11" testing="system quantity" inputfile="patient-example.xml"><expression>5.toQuantity().unit</expression><output type="string">1</output></test>
+		<test name="testSystemQuantity12" testing="system quantity" inputfile="observation-example.xml" description="a FHIR Quantity in arithmetic: the result's unit is the UCUM code, not the FHIR Quantity's unit ('lbs')"><expression>(Observation.value + 1 'kg').unit</expression><output type="string">[lb_av]</output></test>
+		<test name="testSystemQuantity13" testing="system quantity" inputfile="patient-example.xml" description="a System.Quantity has no code"><expression invalid="semantic">(3 'mg').code</expression></test>
+	</group>
 	<!-- the hacker group: FHIRPath written to break engines - to make them run for ever, exhaust memory, or overflow the stack.
 	     It is wrapped in <hacker>, not in <tests> directly, so that a runner that reads tests/group/test doesn't run it by mistake.
 	     Run it with an execution time limit (core uses one second here), on its own thread, with a hard timeout -->
