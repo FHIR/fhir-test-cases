@@ -1447,14 +1447,14 @@ Any text enclosed within is ignored
 		<test name="testConcatenate1" inputfile="patient-example.xml"><expression>'a' &amp; 'b' = 'ab'</expression><output type="boolean">true</output></test>
 		<test name="testConcatenate2" inputfile="patient-example.xml"><expression>'1' &amp; {} = '1'</expression><output type="boolean">true</output></test>
 		<test name="testConcatenate3" inputfile="patient-example.xml"><expression>{} &amp; 'b' = 'b'</expression><output type="boolean">true</output></test>
-		<test name="testConcatenate4" inputfile="patient-example.xml"><expression invalid="execution">(1 | 2 | 3) &amp; 'b' = '1,2,3b'</expression></test>
+		<test name="testConcatenate4" inputfile="patient-example.xml"><expression invalid="semantic">(1 | 2 | 3) &amp; 'b' = '1,2,3b'</expression></test>
 	</group>
 
 	<group name="testMinus">
 		<test name="testMinus1" inputfile="patient-example.xml"><expression>1 - 1 = 0</expression><output type="boolean">true</output></test>
 		<test name="testMinus2" inputfile="patient-example.xml"><expression>1 - 0 = 1</expression><output type="boolean">true</output></test>
 		<test name="testMinus3" inputfile="patient-example.xml"><expression>1.8 - 1.2 = 0.6</expression><output type="boolean">true</output></test>
-		<test name="testMinus4" inputfile="patient-example.xml"><expression invalid="execution">'a'-'b' = 'ab'</expression></test>
+		<test name="testMinus4" inputfile="patient-example.xml"><expression invalid="semantic">'a'-'b' = 'ab'</expression></test>
 		<test name="testMinus5" inputfile="patient-example.xml"><expression>@1974-12-25 - 1 'month'</expression><output type="date">@1974-11-25</output></test>
     <test name="testMinus6" inputfile="patient-example.xml"><expression invalid="execution">@1974-12-25 - 1 'cm'</expression></test>
 		<test name="testMinus7" description="a dateTime with minute precision minus a calendar duration" inputfile="patient-example.xml"><expression>@2015-02-04T10:00Z - 1 day = @2015-02-03T10:00Z</expression><output type="boolean">true</output></test>
@@ -2276,6 +2276,202 @@ Any text enclosed within is ignored
 		<test name="testFunctionArgumentContext7" testing="function arguments" inputfile="patient-example.xml" description="from the specification: the same as name.select(use | given)"><expression>Patient.name.select(use.union(given))</expression><output type="code">official</output><output type="string">Peter</output><output type="string">James</output><output type="code">usual</output><output type="string">Jim</output><output type="code">maiden</output><output type="string">Peter</output><output type="string">James</output></test>
 		<test name="testFunctionArgumentContext8" testing="function arguments" inputfile="patient-example.xml" description="length() is evaluated against the Patient ($this), not the family, and it can't be used on a Patient"><expression invalid="semantic">Patient.name.first().family.substring(length() - 2)</expression></test>
 		<test name="testFunctionArgumentContext9" testing="function arguments" inputfile="patient-example.xml" description="length() is evaluated against the Patient ($this), not the given name, and it can't be used on a Patient"><expression invalid="semantic">Patient.name.given.first().substring(0, length() - 1)</expression></test>
+	</group>
+	<group name="testResultTypes" description="the values the engine makes (the results of operators and functions) are System values, as literals are: (1 + 2) is Integer (System.Integer), not FHIR.integer. FHIR content selected from the input stays FHIR content. An operation that gives nothing makes is give nothing">
+		<test name="testResultTypes1" testing="types" inputfile="patient-example.xml"><expression>(1 + 2) is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes2" testing="types" inputfile="patient-example.xml"><expression>(1 + 2) is System.Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes3" testing="types" inputfile="patient-example.xml" description="an operator's result is a System value, as a literal is"><expression>(1 + 2) is FHIR.integer</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes4" testing="types" inputfile="patient-example.xml" description="integer is FHIR.integer"><expression>(1 + 2) is integer</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes5" testing="types" inputfile="patient-example.xml"><expression>(1 - 2) is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes6" testing="types" inputfile="patient-example.xml"><expression>(2 * 3) is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes7" testing="types" inputfile="patient-example.xml"><expression>(5 div 2) is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes8" testing="types" inputfile="patient-example.xml"><expression>(5 mod 2) is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes9" testing="types" inputfile="patient-example.xml"><expression>(-(1 + 2)) is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes10" testing="types" inputfile="patient-example.xml"><expression>(1 + 2).as(Integer)</expression><output type="integer">3</output></test>
+		<test name="testResultTypes11" testing="types" inputfile="patient-example.xml"><expression>(1 + 2).ofType(Integer)</expression><output type="integer">3</output></test>
+		<test name="testResultTypes12" testing="types" inputfile="patient-example.xml"><expression>(1 + 2).ofType(FHIR.integer).empty()</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes13" testing="types" inputfile="patient-example.xml"><expression>(1 + 2).type().namespace</expression><output type="string">System</output></test>
+		<test name="testResultTypes14" testing="types" inputfile="patient-example.xml"><expression>(1 + 2).type().name</expression><output type="string">Integer</output></test>
+		<test name="testResultTypes15" testing="types" inputfile="patient-example.xml"><expression>(1.5 + 2) is Decimal</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes16" testing="types" inputfile="patient-example.xml"><expression>(1.5 - 2) is Decimal</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes17" testing="types" inputfile="patient-example.xml"><expression>(1.5 * 2) is Decimal</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes18" testing="types" inputfile="patient-example.xml" description="/ always gives a Decimal"><expression>(5 / 2) is Decimal</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes19" testing="types" inputfile="patient-example.xml"><expression>(5.5 div 2) is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes20" testing="types" inputfile="patient-example.xml"><expression>(5.5 mod 2) is Decimal</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes21" testing="types" inputfile="patient-example.xml"><expression>(1.5 + 2) is FHIR.decimal</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes22" testing="types" inputfile="patient-example.xml"><expression>(1.5 + 2) is decimal</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes23" testing="types" inputfile="patient-example.xml"><expression>('a' + 'b') is String</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes24" testing="types" inputfile="patient-example.xml"><expression>('a' &amp; 'b') is String</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes25" testing="types" inputfile="patient-example.xml"><expression>('a' + 'b') is FHIR.string</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes26" testing="types" inputfile="patient-example.xml"><expression>('a' + 'b') is string</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes27" testing="types" inputfile="patient-example.xml"><expression>('a' + 'b').ofType(String)</expression><output type="string">ab</output></test>
+		<test name="testResultTypes28" testing="types" inputfile="patient-example.xml" description="a FHIR string in, a System String out"><expression>(Patient.name.given.first() + 'x') is String</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes29" testing="types" inputfile="patient-example.xml"><expression>(Patient.name.given.first() + 'x') is string</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes30" testing="types" inputfile="patient-example.xml"><expression>(Patient.name.given.first() &amp; 'x') is String</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes31" testing="types" inputfile="patient-example.xml"><expression>(1 = 1) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes32" testing="types" inputfile="patient-example.xml"><expression>(1 != 2) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes33" testing="types" inputfile="patient-example.xml"><expression>(1 ~ 1) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes34" testing="types" inputfile="patient-example.xml"><expression>(1 !~ 2) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes35" testing="types" inputfile="patient-example.xml"><expression>(1 &lt; 2) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes36" testing="types" inputfile="patient-example.xml"><expression>(1 &gt;= 2) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes37" testing="types" inputfile="patient-example.xml"><expression>('a' in ('a' | 'b')) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes38" testing="types" inputfile="patient-example.xml"><expression>(('a' | 'b') contains 'a') is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes39" testing="types" inputfile="patient-example.xml"><expression>(true and false) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes40" testing="types" inputfile="patient-example.xml"><expression>(true or false) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes41" testing="types" inputfile="patient-example.xml"><expression>(true xor true) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes42" testing="types" inputfile="patient-example.xml"><expression>(false implies true) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes43" testing="types" inputfile="patient-example.xml"><expression>(1 = 1) is boolean</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes44" testing="types" inputfile="patient-example.xml" description="comparing FHIR content gives a System Boolean"><expression>(Patient.active = true) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes45" testing="types" inputfile="patient-example.xml"><expression>(Patient.active and true) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes46" testing="types" inputfile="patient-example.xml"><expression>(1 is Integer) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes47" testing="types" inputfile="patient-example.xml"><expression>(@2015-01-01 + 1 day) is Date</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes48" testing="types" inputfile="patient-example.xml"><expression>(@2015-01-01 - 1 day) is Date</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes49" testing="types" inputfile="patient-example.xml"><expression>(@2015-01-01T10:00:00 + 1 hour) is DateTime</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes50" testing="types" inputfile="patient-example.xml"><expression>(@2015-01-01 + 1 day) is FHIR.date</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes51" testing="types" inputfile="patient-example.xml" description="a FHIR date in, a System Date out"><expression>(Patient.birthDate + 1 day) is Date</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes52" testing="types" inputfile="patient-example.xml"><expression>(Patient.birthDate + 1 day) is date</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes54" testing="types" inputfile="patient-example.xml"><expression>(1 'mg' * 2 'mg') is System.Quantity</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes55" testing="types" inputfile="patient-example.xml"><expression>(1 'mg' * 2 'mg') is FHIR.Quantity</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes56" testing="types" inputfile="patient-example.xml"><expression>Patient.name.count() is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes57" testing="types" inputfile="patient-example.xml"><expression>'abc'.length() is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes58" testing="types" inputfile="patient-example.xml"><expression>Patient.name.given.first().length() is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes59" testing="types" inputfile="patient-example.xml"><expression>1.toString() is String</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes60" testing="types" inputfile="patient-example.xml"><expression>Patient.name.given.first().upper() is String</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes61" testing="types" inputfile="patient-example.xml"><expression>Patient.name.given.first().substring(1) is String</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes62" testing="types" inputfile="patient-example.xml"><expression>Patient.birthDate.toString() is String</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes63" testing="types" inputfile="patient-example.xml"><expression>'1'.toInteger() is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes64" testing="types" inputfile="patient-example.xml"><expression>1.toDecimal() is Decimal</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes65" testing="types" inputfile="patient-example.xml"><expression>Patient.name.exists() is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes66" testing="types" inputfile="patient-example.xml"><expression>Patient.active.not() is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes67" testing="types" inputfile="patient-example.xml"><expression>Patient.name.given.first().startsWith('P') is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes68" testing="types" inputfile="patient-example.xml"><expression>Patient.name.count().is(FHIR.integer)</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes69" testing="types" inputfile="patient-example.xml"><expression>(Patient.name.count() + 1) is Integer</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes70" testing="types" inputfile="patient-example.xml"><expression>Patient.name.given.first() is string</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes71" testing="types" inputfile="patient-example.xml"><expression>Patient.name.given.last() is string</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes72" testing="types" inputfile="patient-example.xml"><expression>Patient.name.given.where($this = 'Peter').first() is string</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes73" testing="types" inputfile="patient-example.xml"><expression>Patient.name.given.where($this = 'Peter').first() is String</expression><output type="boolean">false</output></test>
+		<test name="testResultTypes74" testing="types" inputfile="patient-example.xml"><expression>(Patient.name.given | 'x').where($this = 'x').single() is String</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes75" testing="types" inputfile="patient-example.xml" description="iif gives the selected value as it is"><expression>iif(true, Patient.active, false) is boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes76" testing="types" inputfile="patient-example.xml"><expression>iif(false, Patient.active, false) is Boolean</expression><output type="boolean">true</output></test>
+		<test name="testResultTypes77" testing="types" inputfile="patient-example.xml" description="empty in, empty out"><expression>({} + 1) is Integer</expression></test>
+		<test name="testResultTypes78" testing="types" inputfile="patient-example.xml"><expression>(1 + {}) is Integer</expression></test>
+		<test name="testResultTypes79" testing="types" inputfile="patient-example.xml" description="division by zero gives nothing"><expression>(1 / 0) is Decimal</expression></test>
+		<test name="testResultTypes80" testing="types" inputfile="patient-example.xml"><expression>(1 div 0) is Integer</expression></test>
+		<test name="testResultTypes81" testing="types" inputfile="patient-example.xml" description="integer overflow gives nothing"><expression>(2147483647 + 1) is Integer</expression></test>
+		<test name="testResultTypes82" testing="types" inputfile="patient-example.xml" description="an Integer and a String can't be added"><expression invalid="semantic">(1 + 'a') is Integer</expression></test>
+		<test name="testResultTypes83" testing="types" inputfile="patient-example.xml"><expression invalid="semantic">(1 + 'a') is String</expression></test>
+		<test name="testResultTypes84" testing="types" inputfile="patient-example.xml" description="strings can't be subtracted"><expression invalid="semantic">('a' - 'b') is String</expression></test>
+		<test name="testResultTypes85" testing="types" inputfile="patient-example.xml"><expression invalid="semantic">('a' * 2) is String</expression></test>
+		<test name="testResultTypes86" testing="types" inputfile="patient-example.xml"><expression invalid="semantic">(true + 1) is Integer</expression></test>
+		<test name="testResultTypes87" testing="types" inputfile="patient-example.xml" description="a date and a number can't be added: it needs a unit"><expression invalid="semantic">(@2015-01-01 + 1) is Date</expression></test>
+		<test name="testResultTypes88" testing="types" inputfile="patient-example.xml" description="&amp; is for strings"><expression invalid="semantic">(1 &amp; 'a') is String</expression></test>
+		<test name="testResultTypes89" testing="types" inputfile="patient-example.xml"><expression invalid="semantic">(true * 2) is Integer</expression></test>
+		<test name="testResultTypes90" testing="types" inputfile="patient-example.xml"><expression invalid="semantic">('a' / 2) is Decimal</expression></test>
+		<test name="testResultTypes91" testing="types" inputfile="patient-example.xml"><expression invalid="semantic">('a' div 2) is Integer</expression></test>
+		<test name="testResultTypes92" testing="types" inputfile="patient-example.xml"><expression invalid="semantic">(true mod 2) is Integer</expression></test>
+		<test name="testResultTypes93" testing="types" inputfile="patient-example.xml" description="a FHIR string and an Integer can't be added either"><expression invalid="semantic">(Patient.name.given.first() + 1) is String</expression></test>
+		<test name="testResultTypes94" testing="types" inputfile="patient-example.xml"><expression invalid="semantic">(Patient.active + 1) is Integer</expression></test>
+		<test name="testResultTypes95" testing="types" inputfile="patient-example.xml" description="a HumanName can't be added to"><expression invalid="semantic">(Patient.name + 1) is Integer</expression></test>
+		<test name="testResultTypes96" testing="types" inputfile="patient-example.xml" description="a date can't be subtracted from a date"><expression invalid="semantic">(Patient.birthDate - Patient.birthDate) is Date</expression></test>
+		<test name="testResultTypes97" testing="types" inputfile="patient-example.xml" description="+ needs a single value on each side"><expression invalid="execution">((1 | 2) + 1) is Integer</expression></test>
+	</group>
+	<group name="testQuantityArithmetic" description="+ and - on Quantities: the dimensions have to be the same, not the units, and the result is in the more granular unit of the two (3 'm' + 3 'cm' is 303 'cm'). Quantities with different dimensions, or a unit that isn't valid, give empty. Calendar durations from week to millisecond are the UCUM units; year and month only go with each other. A plain number, or a unit of '1', is plastic: it's that many of the other side's unit (1 'mg' + 1 is 2 'mg'), unless the other side has no dimension either (5 '%' + 1 is 105 '%', as UCUM has it); this is for + and - only, not comparisons. The result is a System.Quantity, whatever the inputs are. A Quantity output is compared by its value and unit: an engine that doesn't use decimal arithmetic may differ in the last digits of a converted value">
+		<test name="testQuantityArithmetic1" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'mg' + 2 'mg'</expression><output type="Quantity">3 'mg'</output></test>
+		<test name="testQuantityArithmetic2" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>5 'mg' - 2 'mg'</expression><output type="Quantity">3 'mg'</output></test>
+		<test name="testQuantityArithmetic3" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>2 'mg' - 5 'mg'</expression><output type="Quantity">-3 'mg'</output></test>
+		<test name="testQuantityArithmetic4" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1.5 'mg' + 2.25 'mg'</expression><output type="Quantity">3.75 'mg'</output></test>
+		<test name="testQuantityArithmetic5" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'mg' + 2 'mg' + 3 'mg'</expression><output type="Quantity">6 'mg'</output></test>
+		<test name="testQuantityArithmetic6" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 'mg' + 2 'mg') = 3 'mg'</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic7" testing="quantity arithmetic" inputfile="patient-example.xml" description="the result of an operator is a System value"><expression>(1 'mg' + 2 'mg') is System.Quantity</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic8" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 'mg' + 2 'mg') is FHIR.Quantity</expression><output type="boolean">false</output></test>
+		<test name="testQuantityArithmetic9" testing="quantity arithmetic" inputfile="patient-example.xml" description="Quantity is FHIR.Quantity (FHIR first)"><expression>(1 'mg' + 2 'mg') is Quantity</expression><output type="boolean">false</output></test>
+		<test name="testQuantityArithmetic10" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 'mg' - 2 'mg').type().namespace</expression><output type="string">System</output></test>
+		<test name="testQuantityArithmetic11" testing="quantity arithmetic" inputfile="patient-example.xml" description="the FHIRPath specification's example"><expression>3 'm' + 3 'cm'</expression><output type="Quantity">303 'cm'</output></test>
+		<test name="testQuantityArithmetic12" testing="quantity arithmetic" inputfile="patient-example.xml" description="the FHIRPath specification's example"><expression>3 'm' - 3 'cm'</expression><output type="Quantity">297 'cm'</output></test>
+		<test name="testQuantityArithmetic13" testing="quantity arithmetic" inputfile="patient-example.xml" description="the more granular unit, whichever side it's on"><expression>3 'cm' + 3 'm'</expression><output type="Quantity">303 'cm'</output></test>
+		<test name="testQuantityArithmetic14" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>3 'cm' - 3 'm'</expression><output type="Quantity">-297 'cm'</output></test>
+		<test name="testQuantityArithmetic15" testing="quantity arithmetic" inputfile="patient-example.xml" description="the value may differ in its last digits in an engine that doesn't use decimal arithmetic"><expression>1 'mg' + 2 'ug'</expression><output type="Quantity">1002 'ug'</output></test>
+		<test name="testQuantityArithmetic16" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'g' - 1 'mg'</expression><output type="Quantity">999 'mg'</output></test>
+		<test name="testQuantityArithmetic17" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'kg' + 1 'g'</expression><output type="Quantity">1001 'g'</output></test>
+		<test name="testQuantityArithmetic18" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'L' + 1 'mL'</expression><output type="Quantity">1001 'mL'</output></test>
+		<test name="testQuantityArithmetic19" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'h' + 30 'min'</expression><output type="Quantity">90 'min'</output></test>
+		<test name="testQuantityArithmetic20" testing="quantity arithmetic" inputfile="patient-example.xml" description="the value may differ in its last digits in an engine that doesn't use decimal arithmetic"><expression>1 'g/L' + 1 'mg/dL'</expression><output type="Quantity">101 'mg/dL'</output></test>
+		<test name="testQuantityArithmetic21" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(3 'm' + 3 'cm') = 3.03 'm'</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic22" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 'kg' - 1 'g') ~ 999 'g'</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic23" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 day + 2 days) = 3 days</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic24" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(3 days - 1 day) = 2 days</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic25" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 day + 12 hours) = 36 hours</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic26" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 week + 1 day) = 8 days</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic27" testing="quantity arithmetic" inputfile="patient-example.xml" description="day is the UCUM d"><expression>(1 day + 12 'h') = 36 'h'</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic28" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 hour - 30 minutes) = 30 minutes</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic29" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 year + 1 year) = 2 years</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic30" testing="quantity arithmetic" inputfile="patient-example.xml" description="a calendar year is 12 calendar months"><expression>(1 year + 6 months) = 18 months</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic31" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(2 years - 1 year) = 1 year</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic32" testing="quantity arithmetic" inputfile="patient-example.xml" description="a calendar unit is the same, singular or plural"><expression>1 year = 1 years</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic33" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 day + 2 days) is System.Quantity</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic34" testing="quantity arithmetic" inputfile="patient-example.xml" description="a plain number is plastic: 1 of whatever the other side is"><expression>1 'mg' + 1</expression><output type="Quantity">2 'mg'</output></test>
+		<test name="testQuantityArithmetic35" testing="quantity arithmetic" inputfile="patient-example.xml" description="plastic in either direction"><expression>1 + 1 'mg'</expression><output type="Quantity">2 'mg'</output></test>
+		<test name="testQuantityArithmetic36" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>3 'mg' - 1</expression><output type="Quantity">2 'mg'</output></test>
+		<test name="testQuantityArithmetic37" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 - 3 'mg'</expression><output type="Quantity">-2 'mg'</output></test>
+		<test name="testQuantityArithmetic38" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1.5 + 1 'mg'</expression><output type="Quantity">2.5 'mg'</output></test>
+		<test name="testQuantityArithmetic39" testing="quantity arithmetic" inputfile="patient-example.xml" description="a unit of '1' is plastic too"><expression>1 'mg' + 1 '1'</expression><output type="Quantity">2 'mg'</output></test>
+		<test name="testQuantityArithmetic40" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 '1' + 1</expression><output type="Quantity">2 '1'</output></test>
+		<test name="testQuantityArithmetic41" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 '1' - 3 '1'</expression><output type="Quantity">-2 '1'</output></test>
+		<test name="testQuantityArithmetic42" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 day + 1) = 2 days</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic43" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 year + 1) = 2 years</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic44" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(1 'mg' + 1) is System.Quantity</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic45" testing="quantity arithmetic" inputfile="observation-example.xml" description="a FHIR Quantity and a plain number"><expression>(Observation.value + 1) = 186 '[lb_av]'</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic46" testing="quantity arithmetic" inputfile="patient-example.xml" description="'%' has no dimension: 1 is 100%, as UCUM has it (not 6 '%')"><expression>5 '%' + 1</expression><output type="Quantity">105 '%'</output></test>
+		<test name="testQuantityArithmetic47" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>5 '%' + 1 '1'</expression><output type="Quantity">105 '%'</output></test>
+		<test name="testQuantityArithmetic48" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>50 '%' - 0.25</expression><output type="Quantity">25 '%'</output></test>
+		<test name="testQuantityArithmetic49" testing="quantity arithmetic" inputfile="patient-example.xml" description="10*3 is 1000: '1' is the more granular"><expression>1 '10*3' + 1</expression><output type="Quantity">1001 '1'</output></test>
+		<test name="testQuantityArithmetic50" testing="quantity arithmetic" inputfile="patient-example.xml" description="an annotation has no dimension, and a factor of 1"><expression>2 '{tablets}' + 1</expression><output type="Quantity">3 '{tablets}'</output></test>
+		<test name="testQuantityArithmetic51" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 + 2 '{tablets}'</expression><output type="Quantity">3 '{tablets}'</output></test>
+		<test name="testQuantityArithmetic52" testing="quantity arithmetic" inputfile="patient-example.xml" description="an annotation isn't plastic"><expression>2 '{tablets}' + 1 'mg'</expression></test>
+		<test name="testQuantityArithmetic53" testing="quantity arithmetic" inputfile="patient-example.xml" description="plastic is for + and - only: mg and '1' can't be compared"><expression>1 'mg' &gt; 0</expression></test>
+		<test name="testQuantityArithmetic54" testing="quantity arithmetic" inputfile="patient-example.xml" description="plastic is for + and - only: 1 mg isn't 1"><expression>1 'mg' = 1</expression><output type="boolean">false</output></test>
+		<test name="testQuantityArithmetic55" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 = 1 'mg'</expression><output type="boolean">false</output></test>
+		<test name="testQuantityArithmetic56" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'mg' != 1</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic57" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'mg' ~ 1</expression><output type="boolean">false</output></test>
+		<test name="testQuantityArithmetic58" testing="quantity arithmetic" inputfile="patient-example.xml" description="a date isn't a Quantity: a number added to it needs a unit"><expression invalid="semantic">@2015-01-01 + 1</expression></test>
+		<test name="testQuantityArithmetic59" testing="quantity arithmetic" inputfile="patient-example.xml" description="a number is a Quantity with a unit of '1': the Quantity, scaled"><expression>2 * 3 'mg'</expression><output type="Quantity">6 'mg'</output></test>
+		<test name="testQuantityArithmetic60" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>3 'mg' * 2</expression><output type="Quantity">6 'mg'</output></test>
+		<test name="testQuantityArithmetic61" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1.5 * 2 'mg'</expression><output type="Quantity">3.0 'mg'</output></test>
+		<test name="testQuantityArithmetic62" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>6 'mg' / 2</expression><output type="Quantity">3 'mg'</output></test>
+		<test name="testQuantityArithmetic63" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>6 'mg' / 4</expression><output type="Quantity">1.5 'mg'</output></test>
+		<test name="testQuantityArithmetic64" testing="quantity arithmetic" inputfile="patient-example.xml" description="the units cancel: '1'"><expression>(6 'mg' / 3 'mg') = 2 '1'</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic65" testing="quantity arithmetic" inputfile="patient-example.xml" description="division by 0: empty"><expression>6 'mg' / 0</expression></test>
+		<test name="testQuantityArithmetic66" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>(2 * 3 'mg') is System.Quantity</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic67" testing="quantity arithmetic" inputfile="patient-example.xml" description="div and mod are for numbers"><expression invalid="semantic">1 'mg' div 2</expression></test>
+		<test name="testQuantityArithmetic68" testing="quantity arithmetic" inputfile="patient-example.xml"><expression invalid="semantic">1 'mg' mod 2</expression></test>
+		<test name="testQuantityArithmetic69" testing="quantity arithmetic" inputfile="patient-example.xml"><expression invalid="semantic">1 'mg' &amp; 'a'</expression></test>
+		<test name="testQuantityArithmetic70" testing="quantity arithmetic" inputfile="patient-example.xml" description="different dimensions: empty"><expression>1 'mg' + 1 'cm'</expression></test>
+		<test name="testQuantityArithmetic71" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'mg' - 1 'cm'</expression></test>
+		<test name="testQuantityArithmetic72" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'm' + 1 'm2'</expression></test>
+		<test name="testQuantityArithmetic73" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'kg' + 1 'L'</expression></test>
+		<test name="testQuantityArithmetic74" testing="quantity arithmetic" inputfile="patient-example.xml" description="a calendar year isn't a definite duration"><expression>1 year + 1 day</expression></test>
+		<test name="testQuantityArithmetic75" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 month - 1 week</expression></test>
+		<test name="testQuantityArithmetic76" testing="quantity arithmetic" inputfile="patient-example.xml" description="a calendar year isn't the UCUM year"><expression>1 year + 1 'a'</expression></test>
+		<test name="testQuantityArithmetic77" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 month + 1 'mo'</expression></test>
+		<test name="testQuantityArithmetic78" testing="quantity arithmetic" inputfile="patient-example.xml" description="a unit that isn't valid: empty"><expression>1 'mg' + 1 'zz'</expression></test>
+		<test name="testQuantityArithmetic79" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>{} + 1 'mg'</expression></test>
+		<test name="testQuantityArithmetic80" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>1 'mg' - {}</expression></test>
+		<test name="testQuantityArithmetic81" testing="quantity arithmetic" inputfile="patient-example.xml" description="a Quantity and a String can't be added"><expression invalid="semantic">1 'mg' + 'a'</expression></test>
+		<test name="testQuantityArithmetic82" testing="quantity arithmetic" inputfile="patient-example.xml"><expression invalid="semantic">'a' + 1 'mg'</expression></test>
+		<test name="testQuantityArithmetic83" testing="quantity arithmetic" inputfile="patient-example.xml"><expression invalid="semantic">1 'mg' - true</expression></test>
+		<test name="testQuantityArithmetic84" testing="quantity arithmetic" inputfile="patient-example.xml" description="+ needs a single value on each side"><expression invalid="execution">(1 'mg' | 2 'mg') + 1 'mg'</expression></test>
+		<test name="testQuantityArithmetic85" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>-(2 'mg')</expression><output type="Quantity">-2 'mg'</output></test>
+		<test name="testQuantityArithmetic86" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>-(-(2 'mg'))</expression><output type="Quantity">2 'mg'</output></test>
+		<test name="testQuantityArithmetic87" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>5 'mg' - -(2 'mg')</expression><output type="Quantity">7 'mg'</output></test>
+		<test name="testQuantityArithmetic88" testing="quantity arithmetic" inputfile="patient-example.xml"><expression>-(2 'mg') + 3 'mg'</expression><output type="Quantity">1 'mg'</output></test>
+		<test name="testQuantityArithmetic89" testing="quantity arithmetic" inputfile="observation-example.xml"><expression>(Observation.value + 15 '[lb_av]') = 200 '[lb_av]'</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic90" testing="quantity arithmetic" inputfile="observation-example.xml"><expression>(Observation.value - 185 '[lb_av]') = 0 '[lb_av]'</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic91" testing="quantity arithmetic" inputfile="observation-example.xml"><expression>(Observation.value + Observation.value) = 370 '[lb_av]'</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic92" testing="quantity arithmetic" inputfile="observation-example.xml" description="a FHIR Quantity in, a System Quantity out"><expression>(Observation.value + 15 '[lb_av]') is System.Quantity</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic93" testing="quantity arithmetic" inputfile="observation-example.xml"><expression>(Observation.value + 15 '[lb_av]') is FHIR.Quantity</expression><output type="boolean">false</output></test>
+		<test name="testQuantityArithmetic94" testing="quantity arithmetic" inputfile="observation-example.xml" description="1 kg is about 2.2046 lb: the result is in [lb_av], the more granular"><expression>(Observation.value + 1 'kg') &gt; 187.2 '[lb_av]' and (Observation.value + 1 'kg') &lt; 187.3 '[lb_av]'</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic95" testing="quantity arithmetic" inputfile="observation-example.xml" description="185 lb is about 83.91 kg"><expression>(Observation.value - 1 'kg') &gt; 82.9 'kg' and (Observation.value - 1 'kg') &lt; 83 'kg'</expression><output type="boolean">true</output></test>
+		<test name="testQuantityArithmetic96" testing="quantity arithmetic" inputfile="observation-example.xml"><expression>Observation.value + 1 'cm'</expression></test>
 	</group>
 	<!-- the hacker group: FHIRPath written to break engines - to make them run for ever, exhaust memory, or overflow the stack.
 	     It is wrapped in <hacker>, not in <tests> directly, so that a runner that reads tests/group/test doesn't run it by mistake.
