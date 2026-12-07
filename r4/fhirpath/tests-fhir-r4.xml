@@ -1156,7 +1156,7 @@ Any text enclosed within is ignored
 		<test name="testLessThan30" description="quantities with different dimensions can't be compared" inputfile="patient-example.xml"><expression>1 'kg' &lt; 2 'm'</expression></test>
 		<test name="testLessThan31" description="quantities with the same dimension are compared in canonical units" inputfile="patient-example.xml"><expression>1 'kg' &lt; 2000 'g'</expression><output type="boolean">true</output></test>
 		<test name="testLessThan32" description="the singular and plural calendar keywords are the same unit" inputfile="patient-example.xml"><expression>1 year &lt; 2 years</expression><output type="boolean">true</output></test>
-		<test name="testLessThan33" description="a quantity with only unit text and a coded quantity with the same unit text" inputfile="parameters-quantity-unit-text.xml"><expression>Parameters.parameter[0].value &lt; Parameters.parameter[1].value</expression><output type="boolean">true</output></test>
+		<test name="testLessThan33" description="a quantity with only unit text is not the coded quantity with that unit (the text is not a code): no comparison, as for =" inputfile="parameters-quantity-unit-text.xml"><expression>Parameters.parameter[0].value &lt; Parameters.parameter[1].value</expression></test>
 	</group>
 
 	<group name="testQuantityUnitComparison">
@@ -1244,7 +1244,7 @@ Any text enclosed within is ignored
 		<test name="testLessOrEqual27" inputfile="patient-example.xml"><expression>@T10:30:00 &lt;= @T10:30:00.0</expression><output type="boolean">true</output></test>
 		<test name="testLessOrEqual28" description="a calendar year and a duration in days can't be compared" inputfile="patient-example.xml"><expression>1 year &lt;= 2 days</expression></test>
 		<test name="testLessOrEqual29" description="quantities with the same dimension are compared in canonical units" inputfile="patient-example.xml"><expression>1 'kg' &lt;= 999 'g'</expression><output type="boolean">false</output></test>
-		<test name="testLessOrEqual30" description="a quantity with only unit text and a coded quantity with the same unit text" inputfile="parameters-quantity-unit-text.xml"><expression>Parameters.parameter[0].value &lt;= Parameters.parameter[1].value</expression><output type="boolean">true</output></test>
+		<test name="testLessOrEqual30" description="a quantity with only unit text is not the coded quantity with that unit (the text is not a code): no comparison, as for =" inputfile="parameters-quantity-unit-text.xml"><expression>Parameters.parameter[0].value &lt;= Parameters.parameter[1].value</expression></test>
 	</group>
 
 	<group name="testGreatorOrEqual">
@@ -1309,7 +1309,7 @@ Any text enclosed within is ignored
 		<test name="testGreaterThan27" inputfile="patient-example.xml"><expression>@T10:30:00 > @T10:30:00.0</expression><output type="boolean">false</output></test>
 		<test name="testGreaterThan28" description="calendar durations and definite durations above seconds can't be compared" inputfile="patient-example.xml"><expression>1 year &gt; 1 'a'</expression></test>
 		<test name="testGreaterThan29" description="calendar durations in different units are not compared by their values" inputfile="patient-example.xml"><expression>1 year &gt; 2 months</expression></test>
-		<test name="testGreaterThan30" description="a quantity with only unit text and a coded quantity with the same unit text" inputfile="parameters-quantity-unit-text.xml"><expression>Parameters.parameter[1].value &gt; Parameters.parameter[0].value</expression><output type="boolean">true</output></test>
+		<test name="testGreaterThan30" description="a quantity with only unit text is not the coded quantity with that unit (the text is not a code): no comparison, as for =" inputfile="parameters-quantity-unit-text.xml"><expression>Parameters.parameter[1].value &gt; Parameters.parameter[0].value</expression></test>
 	</group>
 
   <group name="testCombine()">
@@ -2502,6 +2502,11 @@ Any text enclosed within is ignored
 		<test name="testSystemQuantity20" testing="system quantity" inputfile="patient-example.xml"><expression>'1 year'.toQuantity().toString()</expression><output type="string">1 'a'</output></test>
 		<test name="testSystemQuantity21" testing="system quantity" inputfile="patient-example.xml" description="it prints as what it is, so it re-parses to the same value"><expression>'1 year'.toQuantity().toString().toQuantity() = '1 year'.toQuantity()</expression><output type="boolean">true</output></test>
 		<test name="testSystemQuantity22" testing="system quantity" inputfile="patient-example.xml" description="for week and less, the keyword is the UCUM unit, so it's kept"><expression>'1 day'.toQuantity().unit</expression><output type="string">day</output></test>
+		<test name="testQuantityUnitOnly1" testing="quantity units" inputfile="parameters-example-quantities.xml" description="a unit with no code (display text) is not the UCUM unit: no comparison, as for ="><expression>Parameters.parameter[4].value &gt; 5 'mg'</expression></test>
+		<test name="testQuantityUnitOnly2" testing="quantity units" inputfile="parameters-example-quantities.xml" description="... nor arithmetic"><expression>Parameters.parameter[4].value + 1 'mg'</expression></test>
+		<test name="testQuantityUnitOnly3" testing="quantity units" inputfile="parameters-example-quantities.xml"><expression>Parameters.parameter[4].value = 10 'mg'</expression></test>
+		<test name="testQuantityUnitOnly4" testing="quantity units" inputfile="parameters-example-quantities.xml" description="with no code on either side, the units are compared (tablets and tablets)"><expression>Parameters.parameter[2].value &lt;= Parameters.parameter[3].value</expression><output type="boolean">true</output></test>
+		<test name="testQuantityUnitOnly5" testing="quantity units" inputfile="parameters-example-quantities.xml" description="different units, neither with a code"><expression>Parameters.parameter[2].value &lt; Parameters.parameter[4].value</expression></test>
 	</group>
 	<!-- the hacker group: FHIRPath written to break engines - to make them run for ever, exhaust memory, or overflow the stack.
 	     It is wrapped in <hacker>, not in <tests> directly, so that a runner that reads tests/group/test doesn't run it by mistake.
