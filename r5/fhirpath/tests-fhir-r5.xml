@@ -648,11 +648,15 @@ Any text enclosed within is ignored
 		<test name="testSubSetOf1" testing="subsetOf" inputfile="patient-example.xml"><expression>Patient.name.first().subsetOf($this.name)</expression><output type="boolean">true</output></test>
 		<test name="testSubSetOf2" testing="subsetOf" inputfile="patient-example.xml"><expression>Patient.name.subsetOf($this.name.first()).not()</expression><output type="boolean">true</output></test>
 		<test name="testSubSetOf3" testing="subsetOf" inputfile="explanationofbenefit-example.json"><expression>supportingInfo.where(category.coding.code = 'additionalbodysite').sequence.subsetOf($this.item.informationSequence)</expression><output type="boolean">true</output></test>
+		<test name="testSubSetOf4" testing="subsetOf" description="a string is a member of a collection of codes with the same value (string and code are both System.String)" inputfile="patient-example.xml"><expression>'male'.subsetOf(Patient.gender)</expression><output type="boolean">true</output></test>
+		<test name="testSubSetOf5" testing="subsetOf" description="a code is a member of a collection of strings with the same value: the parameter can be the System type of the focus" inputfile="patient-example.xml"><expression>Patient.gender.subsetOf('male' | 'female')</expression><output type="boolean">true</output></test>
 	</group>
 
 	<group name="testSuperSetOf">
 		<test name="testSuperSetOf1" testing="supersetOf" inputfile="patient-example.xml"><expression>Patient.name.first().supersetOf($this.name).not()</expression><output type="boolean">true</output></test>
 		<test name="testSuperSetOf2" testing="supersetOf" inputfile="patient-example.xml"><expression>Patient.name.supersetOf($this.name.first())</expression><output type="boolean">true</output></test>
+		<test name="testSuperSetOf3" testing="supersetOf" description="strings contain a code with the same value (string and code are both System.String)" inputfile="patient-example.xml"><expression>('male' | 'female').supersetOf(Patient.gender)</expression><output type="boolean">true</output></test>
+		<test name="testSuperSetOf4" testing="supersetOf" description="a code contains a string with the same value: the parameter can be the System type of the focus" inputfile="patient-example.xml"><expression>Patient.gender.supersetOf('male')</expression><output type="boolean">true</output></test>
 	</group>
 
 	<group name="testQuantity">
