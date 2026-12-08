@@ -1,0 +1,55 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "section-parts",
+  "url": "http://example.org/fhir/new-slices-on-content-reference/StructureDefinition/section-parts",
+  "name": "SectionParts",
+  "status": "draft",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Composition",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Composition",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Composition.section.section",
+        "path": "Composition.section.section",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "code"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section.section:summary",
+        "path": "Composition.section.section",
+        "sliceName": "summary",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "Composition.section.section:summary.code",
+        "path": "Composition.section.section.code",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "code": "summary",
+              "system": "http://example.org/sections"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
