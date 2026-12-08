@@ -12071,7 +12071,7 @@
             {
               "name": "capstmt-format-mimetypes",
               "file": "capstmt-format-mimetypes.json",
-              "documentation": "R4 CapabilityStatement.format is xml | json | ttl | a mime type, but is bound to the mimetypes value set, which can't include xml, json or ttl. The validator accepts them in R4 (and earlier)",
+              "documentation": "R4 CapabilityStatement.format is xml | json | ttl | a mime type, but is bound to the mimetypes value set, which can't include xml, json or ttl. The validator accepts them in R5 and earlier",
               "java": "java/R4.capstmt-format-mimetypes-base.json"
             },
             {
@@ -12082,6 +12082,21 @@
               ],
               "documentation": "As capstmt-format-mimetypes, when the only definition of urn:ietf:bcp:13 is one without codes (as a terminology server returns): xml and json are still accepted, not sent to the server, which refuses them",
               "java": "java/R4.capstmt-format-mimetypes-stub-base.json"
+            },
+            {
+              "name": "parameters-attachment-mimetype-json",
+              "file": "parameters-attachment-mimetype-json.json",
+              "documentation": "xml, json and ttl are only accepted as mime types in CapabilityStatement.format (R5 and earlier). Attachment.contentType is also bound to mimetypes, and 'json' isn't a mime type there",
+              "java": "java/R4.parameters-attachment-mimetype-json-base.json"
+            },
+            {
+              "name": "parameters-attachment-mimetype-json-stub",
+              "file": "parameters-attachment-mimetype-json.json",
+              "supporting": [
+                "codesystem-mimetypes-stub.json"
+              ],
+              "documentation": "As parameters-attachment-mimetype-json, when the only definition of urn:ietf:bcp:13 is one without codes (as a terminology server returns): 'json' is still an error",
+              "java": "java/R4.parameters-attachment-mimetype-json-stub-base.json"
             },
             {
               "name": "allergy",
@@ -12696,6 +12711,36 @@
         {
           "version": "5.0",
           "tests": [
+            {
+              "name": "capstmt-format-mimetypes",
+              "file": "capstmt-format-mimetypes-r5.json",
+              "documentation": "R5 (as R4) CapabilityStatement.format is xml | json | ttl | a mime type, but is bound to the mimetypes value set, which can't include xml, json or ttl. The validator accepts them in R5 and earlier",
+              "java": "java/R5.capstmt-format-mimetypes-base.json"
+            },
+            {
+              "name": "capstmt-format-mimetypes-stub",
+              "file": "capstmt-format-mimetypes-r5.json",
+              "supporting": [
+                "codesystem-mimetypes-stub.json"
+              ],
+              "documentation": "As capstmt-format-mimetypes, when the only definition of urn:ietf:bcp:13 is one without codes (as a terminology server returns): xml and json are still accepted",
+              "java": "java/R5.capstmt-format-mimetypes-stub-base.json"
+            },
+            {
+              "name": "parameters-attachment-mimetype-json",
+              "file": "parameters-attachment-mimetype-json.json",
+              "documentation": "xml, json and ttl are only accepted as mime types in CapabilityStatement.format (R5 and earlier). Attachment.contentType is also bound to mimetypes, and 'json' isn't a mime type there",
+              "java": "java/R5.parameters-attachment-mimetype-json-base.json"
+            },
+            {
+              "name": "parameters-attachment-mimetype-json-stub",
+              "file": "parameters-attachment-mimetype-json.json",
+              "supporting": [
+                "codesystem-mimetypes-stub.json"
+              ],
+              "documentation": "As parameters-attachment-mimetype-json, when the only definition of urn:ietf:bcp:13 is one without codes (as a terminology server returns): 'json' is still an error",
+              "java": "java/R5.parameters-attachment-mimetype-json-stub-base.json"
+            },
             {
               "name": "medication-atc",
               "file": "medication-atc.json",
@@ -14192,6 +14237,19 @@
               "documentation": "See JIRA FHIR-38714 (spit out a warning if there are non-escaped XML tags)",
               "noHtmlInMarkdown": true,
               "java": "java/R4.bad-markdown-no-html-base.json"
+            },
+            {
+              "name": "markdown-html-commonmark",
+              "file": "markdown-html-commonmark.json",
+              "description": "html in markdown is what CommonMark turns into html (tags, including ones that run script, comments, html blocks), the first one in each markdown. Not reported: text CommonMark shows as text, though a browser would read it as a tag (SMART scopes, <this|that|other>, <img/src=x onerror=...>), code spans and blocks, autolinks, escaped tags, and < or > on their own",
+              "java": "java/R4.markdown-html-commonmark-base.json"
+            },
+            {
+              "name": "markdown-html-commonmark-no-html",
+              "file": "markdown-html-commonmark.json",
+              "description": "As markdown-html-commonmark, with html in markdown an error (noHtmlInMarkdown): the same markdown is reported, and nothing else",
+              "noHtmlInMarkdown": true,
+              "java": "java/R4.markdown-html-commonmark-no-html-base.json"
             },
             {
               "name": "list-xhtml-empty",
