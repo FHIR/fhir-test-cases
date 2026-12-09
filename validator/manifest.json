@@ -1598,6 +1598,56 @@
                 "signatures"
               ],
               "java": "java/R5.sig-r6-example-patient-notes-base.json"
+            },
+            {
+              "name": "sig-jades-signed",
+              "file": "signatures/jades-signed.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "A document signed as Josh Mandel's JAdES proposal has it (for discussion): a JWS in JSON serialization (application/jose+json), detached, iat, canon json-lexical#document; made by FHIRsmith (ips/signatures.js, sign with jades). The weight is written 70.50",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-signed-base.json"
+            },
+            {
+              "name": "sig-jades-precision-changed",
+              "file": "signatures/jades-precision-changed.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with the weight written 70.5: json-lexical keeps how numbers are written, so the signature fails (RFC 8785 would not notice)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-precision-changed-base.json"
+            },
+            {
+              "name": "sig-jades-imposter",
+              "file": "signatures/jades-imposter.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with a Provenance targeting the document (#/) that has no signature added: under the JAdES proposal only Provenances with a digital signature are left out, so it is part of what was signed, and the signature fails",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-imposter-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signed",
+              "file": "signatures/jades-counter-signed.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "Signed as sig-jades-signed, and counter-signed (by an Ed25519 key) with a cSig in the signature's etsiU, over the author's signature value",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signed-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signature-forged",
+              "file": "signatures/jades-counter-signature-forged.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with the cSig's signature value changed: the author's signature verifies, the counter-signature doesn't",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signature-forged-base.json"
             }
           ]
         }
