@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<StructureDefinition xmlns="http://hl7.org/fhir">
+  <id value="SelfEntryProfile"/>
+  <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics">
+    <valueCode value="can-bind"/>
+  </extension>
+  <url value="http://hl7.org/fhir/test/StructureDefinition/SelfEntryProfile"/>
+  <version value="0.1.0"/>
+  <name value="SelfEntryProfile"/>
+  <status value="active"/>
+  <experimental value="false"/>
+  <date value="2026-11-30"/>
+  <description value="A constraint on a logical model with elements whose type is the model itself (core #2895)"/>
+  <fhirVersion value="4.0.1"/>
+  <mapping>
+    <identity value="rim"/>
+    <uri value="http://hl7.org/v3"/>
+    <name value="RIM Mapping"/>
+  </mapping>
+  <kind value="logical"/>
+  <abstract value="false"/>
+  <type value="SelfEntry"/>
+  <baseDefinition value="http://hl7.org/fhir/test/StructureDefinition/SelfEntry"/>
+  <derivation value="constraint"/>
+  <snapshot>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/snapshot-base-version">
+      <valueString value="0.1.0"/>
+    </extension>
+    <element id="SelfEntry">
+      <path value="SelfEntry"/>
+      <short value="Base for all types and resources"/>
+      <definition value="Base definition for all types defined in FHIR type system."/>
+      <min value="0"/>
+      <max value="*"/>
+      <base>
+        <path value="Base"/>
+        <min value="0"/>
+        <max value="*"/>
+      </base>
+      <constraint>
+        <key value="ele-1"/>
+        <severity value="error"/>
+        <human value="All FHIR elements must have a @value or children"/>
+        <expression value="hasValue() or (children().count() &gt; id.count())"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+      </constraint>
+      <isModifier value="false"/>
+      <mapping>
+        <identity value="rim"/>
+        <map value="n/a"/>
+      </mapping>
+    </element>
+    <element id="SelfEntry.code">
+      <path value="SelfEntry.code"/>
+      <short value="What the entry is"/>
+      <definition value="What the entry is."/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="SelfBase.code"/>
+        <min value="0"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="CodeableConcept"/>
+      </type>
+    </element>
+    <element id="SelfEntry.parent">
+      <path value="SelfEntry.parent"/>
+      <short value="The entry this one is part of (type by name)"/>
+      <definition value="The entry this one is part of - the type is named by its type name."/>
+      <min value="0"/>
+      <max value="1"/>
+      <base>
+        <path value="SelfBase.parent"/>
+        <min value="0"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="SelfEntry"/>
+      </type>
+      <binding>
+        <strength value="example"/>
+        <valueSet value="http://hl7.org/fhir/ValueSet/observation-codes"/>
+      </binding>
+    </element>
+    <element id="SelfEntry.related">
+      <path value="SelfEntry.related"/>
+      <short value="Related entries (type by url)"/>
+      <definition value="Related entries - the type is named by its url."/>
+      <min value="0"/>
+      <max value="*"/>
+      <base>
+        <path value="SelfBase.related"/>
+        <min value="0"/>
+        <max value="*"/>
+      </base>
+      <type>
+        <code value="http://hl7.org/fhir/test/StructureDefinition/SelfEntry"/>
+      </type>
+      <binding>
+        <strength value="example"/>
+        <valueSet value="http://hl7.org/fhir/ValueSet/observation-codes"/>
+      </binding>
+    </element>
+  </snapshot>
+  <differential>
+    <element id="SelfEntry">
+      <path value="SelfEntry"/>
+    </element>
+    <element id="SelfEntry.code">
+      <path value="SelfEntry.code"/>
+      <min value="1"/>
+    </element>
+  </differential>
+</StructureDefinition>
