@@ -1,0 +1,135 @@
+{
+  "hookInstance": "d5a80646-7ef5-4edf-ade9-72407ca28c76",
+  "fhirServer": "http://example.org/some-payer/fhir/crd",
+  "hook": "order-sign",
+  "fhirAuthorization": {
+    "access_token": "some-opaque-fhir-access-token",
+    "token_type": "Bearer",
+    "expires_in": 300,
+    "scope": "user/Patient.read user/Observation.read",
+    "subject": "cds-service4",
+    "patient": "123"
+  },
+  "context": {
+    "userId": "Practitioner/ABC",
+    "patientId": "123",
+    "encounterId": "987",
+    "draftOrders": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "fullUrl": "http://example.org/someEHR/fhir/ServiceRequest/1357",
+          "resource": {
+            "resourceType": "ServiceRequest",
+            "id": "1357",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Contrast enhanced spectral mammography (Procedure) for Amy V. Baxter<br/>Requested by Dr. Jones, Feb 15, 2019</div>"
+            },
+            "status": "draft",
+            "intent": "original-order",
+            "code": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-billing-options",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://www.ama-assn.org/go/cpt",
+                        "code": "77061"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "url": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-billing-options",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://www.ama-assn.org/go/cpt",
+                        "code": "77062"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "url": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-billing-options",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://www.ama-assn.org/go/cpt",
+                        "code": "77065"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "url": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-billing-options",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://www.ama-assn.org/go/cpt",
+                        "code": "77066"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "726551006",
+                  "display": "Contrast enhanced spectral mammography (Procedure)"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "http://example.org/fhir/Patient/123"
+            },
+            "encounter": {
+              "reference": "http://example.org/fhir/Encounter/987"
+            },
+            "authoredOn": "2019-02-15",
+            "requester": {
+              "reference": "http://example.org/fhir/PractitionerRole/ABC",
+              "display": "Dr. Jones"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "ServiceRequest",
+            "id": "2468",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Portable gaseous oxygen system, rental; includes portable container, regulator, flowmeter, humidifier, cannula or mask, and tubing for Amy V. Baxter<br/>Requested by Dr. Jones, Feb 15, 2019</div>"
+            },
+            "status": "draft",
+            "intent": "original-order",
+            "code": {
+              "coding": [
+                {
+                  "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                  "code": "E0431",
+                  "display": "Portable gaseous oxygen system, rental; includes portable container, regulator, flowmeter, humidifier, cannula or mask, and tubing"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "http://example.org/fhir/Patient/123"
+            },
+            "encounter": {
+              "reference": "http://example.org/fhir/Encounter/987"
+            },
+            "authoredOn": "2019-02-15",
+            "requester": {
+              "reference": "http://example.org/fhir/PractitionerRole/ABC",
+              "display": "Dr. Jones"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

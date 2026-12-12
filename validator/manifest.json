@@ -1287,6 +1287,54 @@
                   ]
                 }
               }
+            },
+            {
+              "name": "cdshooks-crd-request-type-spec-fixed",
+              "tags": [
+                "type-specifier"
+              ],
+              "file": "cdshooks/crd-service-request.json",
+              "description": "Da Vinci CRD's order-sign request example, against CRDHooksRequest with its type-specifier urls corrected: context is CRDOrderSignContext, so draftOrders is validated against profile-bundle-request, and its second entry, which has no fullUrl, is an error (prefetch and the CRD extensions left out of the example, and that fullUrl taken out)",
+              "packages": [
+                "hl7.fhir.uv.tools"
+              ],
+              "logical": {
+                "supporting": [
+                  "cdshooks/crd/StructureDefinition-profile-bundle-base.json",
+                  "cdshooks/crd/StructureDefinition-profile-bundle-request.json",
+                  "cdshooks/crd/StructureDefinition-CRDAppointmentBookContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderDispatchContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSelectContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSignContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDHooksRequest-fixed.xml"
+                ],
+                "format": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksRequest",
+                "java": "java/R4.cdshooks-crd-request-type-spec-fixed-logical.json"
+              }
+            },
+            {
+              "name": "cdshooks-crd-request-type-spec-unfixed",
+              "tags": [
+                "type-specifier"
+              ],
+              "file": "cdshooks/crd-service-request.json",
+              "description": "The same, against CRDHooksRequest as CRD has it (davnci-crd and other wrong urls, under a url of its own here): its type-specifiers are ignored, with warnings, and context is the tools IG's CDSHookOrderSignContext, so the missing fullUrl isn't reported",
+              "packages": [
+                "hl7.fhir.uv.tools"
+              ],
+              "logical": {
+                "supporting": [
+                  "cdshooks/crd/StructureDefinition-profile-bundle-base.json",
+                  "cdshooks/crd/StructureDefinition-profile-bundle-request.json",
+                  "cdshooks/crd/StructureDefinition-CRDAppointmentBookContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderDispatchContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSelectContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSignContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDHooksRequest-unfixed.xml"
+                ],
+                "format": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksRequest-unfixed",
+                "java": "java/R4.cdshooks-crd-request-type-spec-unfixed-logical.json"
+              }
             }
           ]
         }
@@ -1459,6 +1507,56 @@
               "java": "java/R4.sig-ips-ed25519-added-provenance-base.json"
             },
             {
+              "name": "sig-ips-ed25519-occurred-mismatch",
+              "file": "signatures/ips-ed25519-occurred-mismatch.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "As sig-ips-ed25519-kid, but the signing Provenance's occurredDateTime is 10 minutes after the time in the signature (sigT). The Provenance isn't part of what is signed, so the signature still verifies, but the times must agree: an error",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-ed25519-occurred-mismatch-base.json"
+            },
+            {
+              "name": "sig-ips-bundle-signature",
+              "file": "signatures/ips-bundle-signature.json",
+              "certificate": "certs/ips-ed25519-image.jwks.json",
+              "description": "An R4 IPS document with a Bundle.signature (an image of the author's signature), signed by a Provenance ('#/') with an Ed25519 key: #document leaves out only Bundle.id and Bundle.meta, so the Bundle.signature is signed. Valid",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-bundle-signature-base.json"
+            },
+            {
+              "name": "sig-ips-bundle-signature-changed",
+              "file": "signatures/ips-bundle-signature-changed.json",
+              "certificate": "certs/ips-ed25519-image.jwks.json",
+              "description": "As sig-ips-bundle-signature, but the image in Bundle.signature has been changed since it was signed: the Provenance's signature fails",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-bundle-signature-changed-base.json"
+            },
+            {
+              "name": "sig-ips-self-signed-image",
+              "file": "signatures/ips-self-signed-image.json",
+              "certificate": "certs/ips-ed25519-image.jwks.json",
+              "description": "A Provenance whose targets are the document ('#/') and itself ('#'), with a JWS signature and an image of the signature (image/png). '#' leaves out only the digital signatures, so the image is signed. Valid",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-self-signed-image-base.json"
+            },
+            {
+              "name": "sig-ips-self-signed-image-changed",
+              "file": "signatures/ips-self-signed-image-changed.json",
+              "certificate": "certs/ips-ed25519-image.jwks.json",
+              "description": "As sig-ips-self-signed-image, but the image signature has been changed since it was signed: the JWS signature fails",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-self-signed-image-changed-base.json"
+            },
+            {
               "name": "sig-ips-ed25519-crit-unknown",
               "file": "signatures/ips-ed25519-crit-unknown.json",
               "certificate": "certs/ips-ed25519.jwks.json",
@@ -1516,6 +1614,88 @@
                 "signatures"
               ],
               "java": "java/R4.sig-ips-ed25519-jws-empty-parts-base.json"
+            }
+          ]
+        },
+        {
+          "version": "5.0",
+          "tests": [
+            {
+              "name": "sig-r6-example-signed",
+              "file": "signatures/r6-example-signed.json",
+              "description": "The first worked example on the R6 signatures page (made by tools/signatures/make-examples.js in the FHIR source): a document signed by a Provenance ('#/') over json#document, ES256, the certificate in x5c, and the signer named by the certificate's subject. Checked as R5, whose Provenance and Signature allow the R6 form (no Signature.type, when or who)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-signed-base.json"
+            },
+            {
+              "name": "sig-r6-example-counter-signed",
+              "file": "signatures/r6-example-counter-signed.json",
+              "description": "The second worked example on the R6 signatures page: the first, counter-signed by a second Provenance whose targets are the document and the author's Provenance (a JSON array payload)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-counter-signed-base.json"
+            },
+            {
+              "name": "sig-r6-example-patient-notes",
+              "file": "signatures/r6-example-patient-notes.json",
+              "description": "As sig-r6-example-signed, with a patient notes section (LOINC 51855-5) added to the Composition after signing: the validator leaves patient notes sections out when checking signatures, so the signature verifies (a proposal for discussion, not in the specification)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-patient-notes-base.json"
+            },
+            {
+              "name": "sig-jades-signed",
+              "file": "signatures/jades-signed.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "A document signed as Josh Mandel's JAdES proposal has it (for discussion): a JWS in JSON serialization (application/jose+json), detached, iat, canon json-lexical#document; made by FHIRsmith (ips/signatures.js, sign with jades). The weight is written 70.50",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-signed-base.json"
+            },
+            {
+              "name": "sig-jades-precision-changed",
+              "file": "signatures/jades-precision-changed.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with the weight written 70.5: json-lexical keeps how numbers are written, so the signature fails (RFC 8785 would not notice)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-precision-changed-base.json"
+            },
+            {
+              "name": "sig-jades-imposter",
+              "file": "signatures/jades-imposter.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with a Provenance targeting the document (#/) that has no signature added: under the JAdES proposal only Provenances with a digital signature are left out, so it is part of what was signed, and the signature fails",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-imposter-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signed",
+              "file": "signatures/jades-counter-signed.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "Signed as sig-jades-signed, and counter-signed (by an Ed25519 key) with a cSig in the signature's etsiU, over the author's signature value",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signed-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signature-forged",
+              "file": "signatures/jades-counter-signature-forged.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with the cSig's signature value changed: the author's signature verifies, the counter-signature doesn't",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signature-forged-base.json"
             }
           ]
         }
@@ -3894,6 +4074,15 @@
                 "issue-2889"
               ],
               "java": "java/R5.parameters-no-name-base.json"
+            },
+            {
+              "name": "regex/searchparameter",
+              "file": "regex/regex-searchparameter.json",
+              "tags": [
+                "regex"
+              ],
+              "description": "The regex in a SearchParameter's expression (replaceMatches()) is checked: nested quantifiers can backtrack catastrophically (an error)",
+              "java": "java/R5.regex-searchparameter-base.json"
             }
           ]
         }
@@ -10045,6 +10234,15 @@
                 "questionnaire-example-f201-lifelines.xml"
               ],
               "java": "java/R5.questionnaire-lifelines-base.json"
+            },
+            {
+              "name": "regex/questionnaire",
+              "file": "regex/regex-questionnaire.json",
+              "tags": [
+                "regex"
+              ],
+              "description": "The regex extension on a Questionnaire item is checked: alternatives that can match the same text in a repeated group can backtrack catastrophically (an error). A safe, portable regex has no issue",
+              "java": "java/R5.regex-questionnaire-base.json"
             }
           ]
         }
@@ -10942,6 +11140,15 @@
                 "sd-canonical-implements-cycle-target.json"
               ],
               "java": "java/R5.sd-canonical-implements-cycle-base.json"
+            },
+            {
+              "name": "regex/profile",
+              "file": "regex/regex-profile.json",
+              "tags": [
+                "regex"
+              ],
+              "description": "Regexes in a profile - in invariants (matches()) and the regex extension - are checked: one that can backtrack catastrophically is an error (some regex engines treat it as malicious content); features some engines reject, ignore or read differently (lookbehind, \\Q..\\E) are warnings. FHIRPath prescribes no regex dialect, and recommends PCRE",
+              "java": "java/R5.regex-profile-base.json"
             }
           ]
         }
@@ -12865,6 +13072,13 @@
               "java": "java/R5.vs-display-mixed-base.json"
             },
             {
+              "name": "vs-expansion-cs-display",
+              "file": "vs-expansion-cs-display.json",
+              "description": "A value set that gives its own displays, with designations giving the code system's display (use SNOMED CT 900000000000549004, acceptable), in the compose and the expansion: a designation that isn't the code system's display is an error, and a designation where the display is already valid is not needed (hint)",
+              "supporting": ["vs-expansion-cs-display-cs.json"],
+              "java": "java/R5.vs-expansion-cs-display-base.json"
+            },
+            {
               "name": "ns-instance",
               "file": "ns-instance.json",
               "supporting": [
@@ -13440,7 +13654,7 @@
             {
               "name": "observation-loinc-units-22-doc",
               "file": "observation-loinc-units-22-doc.json",
-              "description": "A document (Doc) LOINC code with a value in an Observation: warning",
+              "description": "A document (Doc) LOINC code with a short single line string value: hint that it doesn't look like the report",
               "tags": [
                 "loinc-units"
               ],
@@ -13517,6 +13731,24 @@
                 "loinc-units"
               ],
               "java": "java/R4.observation-loinc-units-30-time-24h-ok-base.json"
+            },
+            {
+              "name": "observation-loinc-units-31-doc-coded",
+              "file": "observation-loinc-units-31-doc-coded.json",
+              "description": "A document (Doc) LOINC code with a CodeableConcept value: warning",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.observation-loinc-units-31-doc-coded-base.json"
+            },
+            {
+              "name": "observation-loinc-units-32-doc-report-text",
+              "file": "observation-loinc-units-32-doc-report-text.json",
+              "description": "A document (Doc) LOINC code with the text of the report as a string value: no issue",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.observation-loinc-units-32-doc-report-text-base.json"
             },
             {
               "name": "sd-loinc-01-qn-coded",
@@ -13652,6 +13884,24 @@
                 "loinc-units"
               ],
               "java": "java/R4.sd-loinc-15-component-base.json"
+            },
+            {
+              "name": "sd-loinc-16-doc-coded",
+              "file": "sd-loinc-16-doc-coded.json",
+              "description": "Fixes a document (Doc) LOINC code but only allows a CodeableConcept value: warning",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.sd-loinc-16-doc-coded-base.json"
+            },
+            {
+              "name": "sd-loinc-17-doc-string",
+              "file": "sd-loinc-17-doc-string.json",
+              "description": "Fixes a document (Doc) LOINC code and only allows a string value (the text of the report): no warning",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.sd-loinc-17-doc-string-base.json"
             },
             {
               "name": "sct-rules-01-condition-procedure-proxy",

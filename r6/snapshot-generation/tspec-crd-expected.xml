@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<StructureDefinition xmlns="http://hl7.org/fhir">
+  <id value="CRDHooksRequest"/>
+  <extension url="http://hl7.org/fhir/tools/StructureDefinition/json-suppress-resourcetype">
+    <valueBoolean value="true"/>
+  </extension>
+  <url value="http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksRequest"/>
+  <name value="CRDHooksRequest"/>
+  <title value="CRD CDSHooks Request (Logical Definition)"/>
+  <status value="active"/>
+  <description value="Defines CRD-specific constraints on the CDS Hooks Request logical model"/>
+  <fhirVersion value="4.0.1"/>
+  <mapping>
+    <identity value="rim"/>
+    <uri value="http://hl7.org/v3"/>
+    <name value="RIM Mapping"/>
+  </mapping>
+  <kind value="logical"/>
+  <abstract value="false"/>
+  <type value="http://hl7.org/fhir/tools/StructureDefinition/CDSHooksRequest"/>
+  <baseDefinition value="http://hl7.org/fhir/tools/StructureDefinition/CDSHooksRequest"/>
+  <derivation value="constraint"/>
+  <snapshot>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/snapshot-base-version">
+      <valueString value="1.3.1"/>
+    </extension>
+    <element id="CDSHooksRequest">
+      <path value="CDSHooksRequest"/>
+      <short value="Request for decision support"/>
+      <definition value="The data structure that used when invoking a CDS Hook service"/>
+      <min value="0"/>
+      <max value="*"/>
+      <base>
+        <path value="Base"/>
+        <min value="0"/>
+        <max value="*"/>
+      </base>
+      <constraint>
+        <key value="cds-r-1"/>
+        <severity value="error"/>
+        <human value="if fhirAuthorization details are provided, a fhirServer SHALL be specified"/>
+        <expression value="fhirAuthorization.exists() implies fhirServer.exists()"/>
+        <source value="http://hl7.org/fhir/tools/StructureDefinition/CDSHooksRequest"/>
+      </constraint>
+      <isModifier value="false"/>
+      <mapping>
+        <identity value="rim"/>
+        <map value="n/a"/>
+      </mapping>
+    </element>
+    <element id="CDSHooksRequest.extension">
+      <path value="CDSHooksRequest.extension"/>
+      <short value="Extension"/>
+      <definition value="An Extension"/>
+      <min value="0"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksElement.extension"/>
+        <min value="0"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="http://hl7.org/fhir/tools/StructureDefinition/CDSHooksExtensions"/>
+      </type>
+    </element>
+    <element id="CDSHooksRequest.hook">
+      <path value="CDSHooksRequest.hook"/>
+      <short value="Hook event triggering call"/>
+      <definition value="The hook that triggered this CDS Service call"/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.hook"/>
+        <min value="1"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="code"/>
+      </type>
+      <mustSupport value="true"/>
+      <binding>
+        <strength value="required"/>
+        <valueSet value="http://hl7.org/fhir/us/davinci-crd/ValueSet/cdsHookType"/>
+      </binding>
+    </element>
+    <element id="CDSHooksRequest.hookInstance">
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/implied-string-prefix">
+        <valueString value="urn:uuid:"/>
+      </extension>
+      <path value="CDSHooksRequest.hookInstance"/>
+      <short value="Unique id for hook invocation"/>
+      <definition value="While working in the CDS Client, a user can perform multiple actions in series or in parallel. For example, a clinician might prescribe two drugs in a row; each prescription action would be assigned a unique hookInstance. This allows a CDS Service to uniquely identify each hook invocation"/>
+      <comment value="Note: the hookInstance is globally unique and should contain enough entropy to be un-guessable."/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.hookInstance"/>
+        <min value="1"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="uuid"/>
+      </type>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirServer">
+      <path value="CDSHooksRequest.fhirServer"/>
+      <short value="Location to query for data"/>
+      <definition value="The base URL of the CDS Client's FHIR server. If fhirAuthorization is provided, this field is REQUIRED. The scheme MUST be https when production data is exchanged"/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.fhirServer"/>
+        <min value="0"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="url"/>
+      </type>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization">
+      <path value="CDSHooksRequest.fhirAuthorization"/>
+      <short value="Auth to use in queries"/>
+      <definition value="A structure holding an OAuth 2.0 bearer access token granting the CDS Service access to FHIR resources, along with supplemental information relating to the token"/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.fhirAuthorization"/>
+        <min value="0"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="http://hl7.org/fhir/tools/StructureDefinition/CDSHooksElement"/>
+      </type>
+      <constraint>
+        <key value="cds-r-2"/>
+        <severity value="error"/>
+        <human value="If the granted SMART scopes include patient scopes (i.e. 'patient/'), the patient field SHOULD be populated to identify the FHIR id of that patient."/>
+        <expression value="scope.contains('Patient/') implies patient.exists()"/>
+        <source value="http://hl7.org/fhir/tools/StructureDefinition/CDSHooksRequest"/>
+      </constraint>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.extension">
+      <path value="CDSHooksRequest.fhirAuthorization.extension"/>
+      <short value="Object that has Named Extension Properties"/>
+      <definition value="A JSON object that has properties where the names are defined by the extension definitions"/>
+      <comment value="Extension structures SHOULD use a strategy for naming that ensures global uniqueness, such as reverse-domain-name notation, e.g. com.cds-hooks.sandbox.myextension-practitionerspecialty. How to handle complex extensions (objects) is not defined"/>
+      <min value="0"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksElement.extension"/>
+        <min value="0"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="http://hl7.org/fhir/tools/StructureDefinition/CDSHooksExtensions"/>
+      </type>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.accessToken">
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/json-name">
+        <valueString value="access_token"/>
+      </extension>
+      <path value="CDSHooksRequest.fhirAuthorization.accessToken"/>
+      <short value="Auth token for query header"/>
+      <definition value="This is the OAuth 2.0 access token that provides access to the FHIR server"/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.fhirAuthorization.accessToken"/>
+        <min value="1"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="string"/>
+      </type>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.tokenType">
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/json-name">
+        <valueString value="token_type"/>
+      </extension>
+      <path value="CDSHooksRequest.fhirAuthorization.tokenType"/>
+      <short value="Bearer"/>
+      <definition value="The type of token provided.  (Present to support future extensibility)"/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.fhirAuthorization.tokenType"/>
+        <min value="1"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="code"/>
+      </type>
+      <fixedCode value="Bearer"/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.expiresIn">
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/json-name">
+        <valueString value="expires_in"/>
+      </extension>
+      <path value="CDSHooksRequest.fhirAuthorization.expiresIn"/>
+      <short value="Seconds token is valid"/>
+      <definition value="The lifetime in seconds of the access token."/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.fhirAuthorization.expiresIn"/>
+        <min value="1"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="integer"/>
+      </type>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.scope">
+      <path value="CDSHooksRequest.fhirAuthorization.scope"/>
+      <short value="Granted access scopes"/>
+      <definition value="The scopes the access token grants the CDS Service"/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.fhirAuthorization.scope"/>
+        <min value="1"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="string"/>
+      </type>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.subject">
+      <path value="CDSHooksRequest.fhirAuthorization.subject"/>
+      <short value="Patient id for access"/>
+      <definition value="If the granted SMART scopes include patient scopes (i.e. 'patient/'), the access token is restricted to a specific patient. This field SHOULD be populated to identify the FHIR id of that patient."/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.fhirAuthorization.subject"/>
+        <min value="1"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="string"/>
+      </type>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.patient">
+      <path value="CDSHooksRequest.fhirAuthorization.patient"/>
+      <short value="OAuth 2.0 client identifier of the CDS Service"/>
+      <definition value="The OAuth 2.0 client identifier of the CDS Service, as registered with the CDS Client's authorization server"/>
+      <min value="0"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.fhirAuthorization.patient"/>
+        <min value="0"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="id"/>
+      </type>
+    </element>
+    <element id="CDSHooksRequest.context">
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'appointment-book'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDAppointmentBookContext"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'encounter-start'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/tools/StructureDefinition/CDSHookEncounterStartContext"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'encounter-discharge'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/tools/StructureDefinition/CDSHookEncounterDischargeContext"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'patient-view'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/tools/StructureDefinition/CDSHookPatientViewContext"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'order-dispatch'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDOrderDispatchContext"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'order-sign'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDOrderSignContext"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'order-select'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDOrderSelectContext"/>
+        </extension>
+      </extension>
+      <path value="CDSHooksRequest.context"/>
+      <short value="Context for decision support"/>
+      <definition value="Hook-specific contextual data that the CDS service will need"/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.context"/>
+        <min value="1"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="http://hl7.org/fhir/tools/StructureDefinition/CDSHookContext"/>
+      </type>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.prefetch">
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/json-property-key">
+        <valueCode value="key"/>
+      </extension>
+      <path value="CDSHooksRequest.prefetch"/>
+      <short value="Prefetch info requested by server"/>
+      <definition value="An object containing key/value pairs of FHIR queries that this Request is requesting the CDS Client to perform and provide on each Request call. The key is a string that describes the type of data being requested and the value is a string representing the FHIR query"/>
+      <comment value="While this is mustSupport, CRD clients are not required to pass any or all prefetch data requested by the CRD server."/>
+      <min value="0"/>
+      <max value="*"/>
+      <base>
+        <path value="CDSHooksRequest.prefetch"/>
+        <min value="0"/>
+        <max value="*"/>
+      </base>
+      <type>
+        <code value="Base"/>
+      </type>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.prefetch.key">
+      <path value="CDSHooksRequest.prefetch.key"/>
+      <short value="Key as specfied in server prefetch config"/>
+      <definition value="Name of the FHIR query/read from the CDS Hooks Services object provided by the server"/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.prefetch.key"/>
+        <min value="1"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="code"/>
+      </type>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.prefetch.value">
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/json-nullable">
+        <valueBoolean value="true"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/id-expectation">
+        <valueCode value="optional"/>
+      </extension>
+      <path value="CDSHooksRequest.prefetch.value"/>
+      <short value="Resource(s) matching prefetch criteria"/>
+      <definition value="What was found by executing the search or read requested by the CDS Hooks Service in the context of this particular hook invocation"/>
+      <min value="1"/>
+      <max value="1"/>
+      <base>
+        <path value="CDSHooksRequest.prefetch.value"/>
+        <min value="1"/>
+        <max value="1"/>
+      </base>
+      <type>
+        <code value="Resource"/>
+      </type>
+      <mustSupport value="true"/>
+    </element>
+  </snapshot>
+  <differential>
+    <element id="CDSHooksRequest">
+      <path value="CDSHooksRequest"/>
+      <short value="Request for decision support"/>
+    </element>
+    <element id="CDSHooksRequest.extension">
+      <path value="CDSHooksRequest.extension"/>
+    </element>
+    <element id="CDSHooksRequest.hook">
+      <path value="CDSHooksRequest.hook"/>
+      <short value="Hook event triggering call"/>
+      <type>
+        <code value="code"/>
+      </type>
+      <mustSupport value="true"/>
+      <binding>
+        <strength value="required"/>
+        <valueSet value="http://hl7.org/fhir/us/davinci-crd/ValueSet/cdsHookType"/>
+      </binding>
+    </element>
+    <element id="CDSHooksRequest.hookInstance">
+      <path value="CDSHooksRequest.hookInstance"/>
+      <short value="Unique id for hook invocation"/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirServer">
+      <path value="CDSHooksRequest.fhirServer"/>
+      <short value="Location to query for data"/>
+      <min value="1"/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization">
+      <path value="CDSHooksRequest.fhirAuthorization"/>
+      <short value="Auth to use in queries"/>
+      <min value="1"/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.accessToken">
+      <path value="CDSHooksRequest.fhirAuthorization.accessToken"/>
+      <short value="Auth token for query header"/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.tokenType">
+      <path value="CDSHooksRequest.fhirAuthorization.tokenType"/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.expiresIn">
+      <path value="CDSHooksRequest.fhirAuthorization.expiresIn"/>
+      <short value="Seconds token is valid"/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.scope">
+      <path value="CDSHooksRequest.fhirAuthorization.scope"/>
+      <short value="Granted access scopes"/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.fhirAuthorization.subject">
+      <path value="CDSHooksRequest.fhirAuthorization.subject"/>
+      <short value="Patient id for access"/>
+      <definition value="If the granted SMART scopes include patient scopes (i.e. 'patient/'), the access token is restricted to a specific patient. This field SHOULD be populated to identify the FHIR id of that patient."/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.context">
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'appointment-book'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDAppointmentBookContext"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'encounter-start'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/tools/StructureDefinition/CDSHookEncounterStartContext"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'encounter-discharge'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/tools/StructureDefinition/CDSHookEncounterDischargeContext"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'order-dispatch'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDOrderDispatchContext"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'order-select'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDOrderSelectContext"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'order-sign'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDOrderSignContext"/>
+        </extension>
+      </extension>
+      <path value="CDSHooksRequest.context"/>
+      <short value="Context for decision support"/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.prefetch">
+      <path value="CDSHooksRequest.prefetch"/>
+      <short value="Prefetch info requested by server"/>
+      <comment value="While this is mustSupport, CRD clients are not required to pass any or all prefetch data requested by the CRD server."/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.prefetch.key">
+      <path value="CDSHooksRequest.prefetch.key"/>
+      <short value="Key as specfied in server prefetch config"/>
+      <mustSupport value="true"/>
+    </element>
+    <element id="CDSHooksRequest.prefetch.value">
+      <path value="CDSHooksRequest.prefetch.value"/>
+      <short value="Resource(s) matching prefetch criteria"/>
+      <mustSupport value="true"/>
+    </element>
+  </differential>
+</StructureDefinition>
