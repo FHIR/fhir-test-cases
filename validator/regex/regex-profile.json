@@ -1,0 +1,59 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "regex-profile",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/regex-profile",
+  "name": "RegexProfile",
+  "title": "Regex Profile",
+  "status": "draft",
+  "description": "A profile whose invariants and regex extension use regexes other regex engines have problems with: one that can backtrack catastrophically (an error), and features some engines don't support (warnings)",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Basic",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Basic",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Basic",
+        "path": "Basic",
+        "constraint": [
+          {
+            "key": "rgx-1",
+            "severity": "error",
+            "human": "nested quantifiers: catastrophic backtracking",
+            "expression": "code.text.matches('(a+)+').not()"
+          },
+          {
+            "key": "rgx-2",
+            "severity": "error",
+            "human": "a safe, portable regex: no issue",
+            "expression": "code.text.matches('[A-Za-z]+( [A-Za-z]+)*') or code.text.empty()"
+          }
+        ]
+      },
+      {
+        "id": "Basic.code",
+        "path": "Basic.code",
+        "constraint": [
+          {
+            "key": "rgx-3",
+            "severity": "warning",
+            "human": "lookbehind: not supported by RE2",
+            "expression": "text.empty() or text.matches('(?<=x)y').not()"
+          }
+        ]
+      },
+      {
+        "id": "Basic.code.text",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/regex",
+            "valueString": "\\Qa.b\\E"
+          }
+        ],
+        "path": "Basic.code.text"
+      }
+    ]
+  }
+}

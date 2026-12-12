@@ -1287,6 +1287,54 @@
                   ]
                 }
               }
+            },
+            {
+              "name": "cdshooks-crd-request-type-spec-fixed",
+              "tags": [
+                "type-specifier"
+              ],
+              "file": "cdshooks/crd-service-request.json",
+              "description": "Da Vinci CRD's order-sign request example, against CRDHooksRequest with its type-specifier urls corrected: context is CRDOrderSignContext, so draftOrders is validated against profile-bundle-request, and its second entry, which has no fullUrl, is an error (prefetch and the CRD extensions left out of the example, and that fullUrl taken out)",
+              "packages": [
+                "hl7.fhir.uv.tools"
+              ],
+              "logical": {
+                "supporting": [
+                  "cdshooks/crd/StructureDefinition-profile-bundle-base.json",
+                  "cdshooks/crd/StructureDefinition-profile-bundle-request.json",
+                  "cdshooks/crd/StructureDefinition-CRDAppointmentBookContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderDispatchContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSelectContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSignContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDHooksRequest-fixed.xml"
+                ],
+                "format": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksRequest",
+                "java": "java/R4.cdshooks-crd-request-type-spec-fixed-logical.json"
+              }
+            },
+            {
+              "name": "cdshooks-crd-request-type-spec-unfixed",
+              "tags": [
+                "type-specifier"
+              ],
+              "file": "cdshooks/crd-service-request.json",
+              "description": "The same, against CRDHooksRequest as CRD has it (davnci-crd and other wrong urls, under a url of its own here): its type-specifiers are ignored, with warnings, and context is the tools IG's CDSHookOrderSignContext, so the missing fullUrl isn't reported",
+              "packages": [
+                "hl7.fhir.uv.tools"
+              ],
+              "logical": {
+                "supporting": [
+                  "cdshooks/crd/StructureDefinition-profile-bundle-base.json",
+                  "cdshooks/crd/StructureDefinition-profile-bundle-request.json",
+                  "cdshooks/crd/StructureDefinition-CRDAppointmentBookContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderDispatchContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSelectContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSignContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDHooksRequest-unfixed.xml"
+                ],
+                "format": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksRequest-unfixed",
+                "java": "java/R4.cdshooks-crd-request-type-spec-unfixed-logical.json"
+              }
             }
           ]
         }
@@ -4026,6 +4074,15 @@
                 "issue-2889"
               ],
               "java": "java/R5.parameters-no-name-base.json"
+            },
+            {
+              "name": "regex/searchparameter",
+              "file": "regex/regex-searchparameter.json",
+              "tags": [
+                "regex"
+              ],
+              "description": "The regex in a SearchParameter's expression (replaceMatches()) is checked: nested quantifiers can backtrack catastrophically (an error)",
+              "java": "java/R5.regex-searchparameter-base.json"
             }
           ]
         }
@@ -10177,6 +10234,15 @@
                 "questionnaire-example-f201-lifelines.xml"
               ],
               "java": "java/R5.questionnaire-lifelines-base.json"
+            },
+            {
+              "name": "regex/questionnaire",
+              "file": "regex/regex-questionnaire.json",
+              "tags": [
+                "regex"
+              ],
+              "description": "The regex extension on a Questionnaire item is checked: alternatives that can match the same text in a repeated group can backtrack catastrophically (an error). A safe, portable regex has no issue",
+              "java": "java/R5.regex-questionnaire-base.json"
             }
           ]
         }
@@ -11074,6 +11140,15 @@
                 "sd-canonical-implements-cycle-target.json"
               ],
               "java": "java/R5.sd-canonical-implements-cycle-base.json"
+            },
+            {
+              "name": "regex/profile",
+              "file": "regex/regex-profile.json",
+              "tags": [
+                "regex"
+              ],
+              "description": "Regexes in a profile - in invariants (matches()) and the regex extension - are checked: one that can backtrack catastrophically is an error (some regex engines treat it as malicious content); features some engines reject, ignore or read differently (lookbehind, \\Q..\\E) are warnings. FHIRPath prescribes no regex dialect, and recommends PCRE",
+              "java": "java/R5.regex-profile-base.json"
             }
           ]
         }
@@ -12997,6 +13072,13 @@
               "java": "java/R5.vs-display-mixed-base.json"
             },
             {
+              "name": "vs-expansion-cs-display",
+              "file": "vs-expansion-cs-display.json",
+              "description": "A value set that gives its own displays, with designations giving the code system's display (use SNOMED CT 900000000000549004, acceptable), in the compose and the expansion: a designation that isn't the code system's display is an error, and a designation where the display is already valid is not needed (hint)",
+              "supporting": ["vs-expansion-cs-display-cs.json"],
+              "java": "java/R5.vs-expansion-cs-display-base.json"
+            },
+            {
               "name": "ns-instance",
               "file": "ns-instance.json",
               "supporting": [
@@ -13572,7 +13654,7 @@
             {
               "name": "observation-loinc-units-22-doc",
               "file": "observation-loinc-units-22-doc.json",
-              "description": "A document (Doc) LOINC code with a value in an Observation: warning",
+              "description": "A document (Doc) LOINC code with a short single line string value: hint that it doesn't look like the report",
               "tags": [
                 "loinc-units"
               ],
@@ -13649,6 +13731,24 @@
                 "loinc-units"
               ],
               "java": "java/R4.observation-loinc-units-30-time-24h-ok-base.json"
+            },
+            {
+              "name": "observation-loinc-units-31-doc-coded",
+              "file": "observation-loinc-units-31-doc-coded.json",
+              "description": "A document (Doc) LOINC code with a CodeableConcept value: warning",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.observation-loinc-units-31-doc-coded-base.json"
+            },
+            {
+              "name": "observation-loinc-units-32-doc-report-text",
+              "file": "observation-loinc-units-32-doc-report-text.json",
+              "description": "A document (Doc) LOINC code with the text of the report as a string value: no issue",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.observation-loinc-units-32-doc-report-text-base.json"
             },
             {
               "name": "sd-loinc-01-qn-coded",
@@ -13784,6 +13884,24 @@
                 "loinc-units"
               ],
               "java": "java/R4.sd-loinc-15-component-base.json"
+            },
+            {
+              "name": "sd-loinc-16-doc-coded",
+              "file": "sd-loinc-16-doc-coded.json",
+              "description": "Fixes a document (Doc) LOINC code but only allows a CodeableConcept value: warning",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.sd-loinc-16-doc-coded-base.json"
+            },
+            {
+              "name": "sd-loinc-17-doc-string",
+              "file": "sd-loinc-17-doc-string.json",
+              "description": "Fixes a document (Doc) LOINC code and only allows a string value (the text of the report): no warning",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.sd-loinc-17-doc-string-base.json"
             },
             {
               "name": "sct-rules-01-condition-procedure-proxy",
