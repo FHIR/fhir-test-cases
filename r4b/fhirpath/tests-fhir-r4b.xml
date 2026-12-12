@@ -591,6 +591,11 @@ Any text enclosed within is ignored
 		<test name="testRepeat6" testing="repeat" description="$this is the item the expression is evaluated for" inputfile="patient-example.xml"><expression>(1 | 2).repeat($this).count() = 2</expression><output type="boolean">true</output></test>
 	</group>
 
+	<group name="testContentReference" description="An element reached through a contentReference keeps its own cardinality: Questionnaire.item.item.linkId is a single value, so comparing it is not a possible collection">
+		<test name="testContentReference1" inputfile="questionnaire-example.xml"><expression>Questionnaire.item.item.where(linkId = '1.1').exists()</expression><output type="boolean">true</output></test>
+		<test name="testContentReference2" inputfile="questionnaire-example.xml"><expression>Questionnaire.item.item.item.where(linkId = '1.1.1').exists()</expression><output type="boolean">true</output></test>
+	</group>
+
 	<group name="testAggregate">
 		<test name="testAggregate1" inputfile="patient-example.xml"><expression>(1|2|3|4|5|6|7|8|9).aggregate($this+$total, 0) = 45</expression><output type="boolean">true</output></test>
 		<test name="testAggregate2" inputfile="patient-example.xml"><expression>(1|2|3|4|5|6|7|8|9).aggregate($this+$total, 2) = 47</expression><output type="boolean">true</output></test>
