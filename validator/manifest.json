@@ -1696,6 +1696,116 @@
                 "signatures"
               ],
               "java": "java/R5.sig-jades-counter-signature-forged-base.json"
+            },
+            {
+              "name": "sig-jades-not-json",
+              "file": "signatures/jades-not-json.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with signature data that is not JSON: reported as not a JWS in JSON serialization",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-not-json-base.json"
+            },
+            {
+              "name": "sig-jades-general",
+              "file": "signatures/jades-general.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with the JWS in the general JSON serialization (a signatures array): not supported, and reported as such",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-general-base.json"
+            },
+            {
+              "name": "sig-jades-no-signature",
+              "file": "signatures/jades-no-signature.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with the signature member of the JWS removed: it needs a protected header and a signature",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-no-signature-base.json"
+            },
+            {
+              "name": "sig-jades-no-canon",
+              "file": "signatures/jades-no-canon.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with canon removed from the protected header: a JWS in JSON serialization needs it (and the signature no longer verifies, since the header is part of what was signed)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-no-canon-base.json"
+            },
+            {
+              "name": "sig-jades-etsiu-not-array",
+              "file": "signatures/jades-etsiu-not-array.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with an unprotected header whose etsiU is an object, not an array",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-etsiu-not-array-base.json"
+            },
+            {
+              "name": "sig-jades-etsiu-item-invalid",
+              "file": "signatures/jades-etsiu-item-invalid.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with an etsiU whose only item is a number: each item is a JSON object, or the base64url of one",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-etsiu-item-invalid-base.json"
+            },
+            {
+              "name": "sig-jades-etsiu-not-checked",
+              "file": "signatures/jades-etsiu-not-checked.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with a signature time-stamp (sigTst) in etsiU: unsigned properties other than cSig are not checked, and the validator says so",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-etsiu-not-checked-base.json"
+            },
+            {
+              "name": "sig-jades-occurred-date",
+              "file": "signatures/jades-occurred-date.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with the Provenance occurredDateTime given as a date: it can't be compared with the time in the signature, and that is a warning",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-occurred-date-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signature-incomplete",
+              "file": "signatures/jades-counter-signature-incomplete.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with the signature member of the cSig removed",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signature-incomplete-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signature-bad-header",
+              "file": "signatures/jades-counter-signature-bad-header.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with a cSig protected header that is not JSON",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signature-bad-header-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signature-unknown-key",
+              "file": "signatures/jades-counter-signature-unknown-key.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with the cSig naming a key the validator doesn't have: a warning, and the author's signature still verifies",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signature-unknown-key-base.json"
             }
           ]
         }
@@ -4081,7 +4191,7 @@
               "tags": [
                 "regex"
               ],
-              "description": "The regex in a SearchParameter's expression (replaceMatches()) is checked: nested quantifiers can backtrack catastrophically (an error)",
+              "description": "The regex in a SearchParameter's expression (replaceMatches()) is checked: nested quantifiers can backtrack catastrophically (a warning)",
               "java": "java/R5.regex-searchparameter-base.json"
             }
           ]
@@ -10241,7 +10351,7 @@
               "tags": [
                 "regex"
               ],
-              "description": "The regex extension on a Questionnaire item is checked: alternatives that can match the same text in a repeated group can backtrack catastrophically (an error). A safe, portable regex has no issue",
+              "description": "The regex extension on a Questionnaire item is checked: alternatives that can match the same text in a repeated group can backtrack catastrophically (a warning). A safe, portable regex has no issue",
               "java": "java/R5.regex-questionnaire-base.json"
             }
           ]
@@ -11147,7 +11257,7 @@
               "tags": [
                 "regex"
               ],
-              "description": "Regexes in a profile - in invariants (matches()) and the regex extension - are checked: one that can backtrack catastrophically is an error (some regex engines treat it as malicious content); features some engines reject, ignore or read differently (lookbehind, \\Q..\\E) are warnings. FHIRPath prescribes no regex dialect, and recommends PCRE",
+              "description": "Regexes in a profile - in invariants (matches()) and the regex extension - are checked: one that can backtrack catastrophically is a warning (some regex engines treat it as malicious content), and so are features some engines reject, ignore or read differently (lookbehind, \\Q..\\E). FHIRPath prescribes no regex dialect, and recommends PCRE",
               "java": "java/R5.regex-profile-base.json"
             }
           ]
