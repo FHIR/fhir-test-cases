@@ -4306,7 +4306,7 @@
               "tags": [
                 "conformsto-ig"
               ],
-              "description": "FHIRPath conformsTo() naming an implementation guide (by url or package id, optionally versioned) - an extension to the FHIR definition of conformsTo(): the resource must conform to each profile the IG makes apply to it - its global profiles for the resource's type, and the profiles whose rules about the resource's code (a fixed or pattern code, a required slice on code.coding, or a required binding) the code meets. The IG is loaded as a supporting file, so its global profile also applies in base validation",
+              "description": "FHIRPath conformsTo() naming an implementation guide (by url or package id, optionally versioned) - an extension to the FHIR definition of conformsTo(): the resource must conform to each profile the IG makes apply to it - the profiles whose rules about the resource's code (a fixed or pattern code, a required slice on code.coding, or a required binding) the code meets. ImplementationGuide.global is ignored by the validator: the IG has a global profile, and this test also checks that it is applied neither by conformsTo() nor in base validation",
               "supporting": [
                 "conformsto-ig/conformsto-ig.json",
                 "conformsto-ig/conformsto-ig-codesystem.json",
@@ -6470,6 +6470,7 @@
             {
               "name": "patient-ig-good",
               "file": "patient-ig-good.json",
+              "description": "ImplementationGuide.global is ignored by the validator: the supporting IG has a global profile for Patient (patient-ig-sd), and this test checks that the resource is not validated against it",
               "supporting": [
                 "patient-ig-ig.json",
                 "patient-ig-sd.json"
@@ -6482,6 +6483,7 @@
             {
               "name": "patient-ig-bad",
               "file": "patient-ig-bad.json",
+              "description": "ImplementationGuide.global is ignored by the validator: the supporting IG has a global profile for Patient (patient-ig-sd), and this test checks that the resource is not validated against it",
               "supporting": [
                 "patient-ig-ig.json",
                 "patient-ig-sd.json"
@@ -13325,6 +13327,23 @@
               "java": "java/R5.coding-version-unpinned-base.json"
             },
             {
+              "name": "vs-unknown-version-include",
+              "file": "vs-unknown-version-include.json",
+              "tags": [
+                "vs-unknown-version-include"
+              ],
+              "description": "A value set with two includes of the same code system, one for a version that is known and one for a version that isn't; the code is not in the known version, and the binding is required. Whether the code is in the value set can't be said, because the unknown version might have it",
+              "supporting": [
+                "vs-unknown-version-include-cs.json",
+                "vs-unknown-version-include-vs.json"
+              ],
+              "profile": {
+                "source": "vs-unknown-version-include-profile.json",
+                "java": "java/R5.vs-unknown-version-include-profile.json"
+              },
+              "java": "java/R5.vs-unknown-version-include-base.json"
+            },
+            {
               "name": "cs-order-prop-r5",
               "file": "cs-order-prop.json",
               "description": "Checking use of order property",
@@ -14075,6 +14094,24 @@
                 "loinc-units"
               ],
               "java": "java/R4.sd-loinc-17-doc-string-base.json"
+            },
+            {
+              "name": "sd-loinc-18-doc-mixed",
+              "file": "sd-loinc-18-doc-mixed.json",
+              "description": "Fixes a document (Doc) LOINC code and allows a string or a CodeableConcept value: a warning that says the string is fine and the CodeableConcept isn't",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.sd-loinc-18-doc-mixed-base.json"
+            },
+            {
+              "name": "sd-loinc-19-doc-open",
+              "file": "sd-loinc-19-doc-open.json",
+              "description": "Fixes a document (Doc) LOINC code and says nothing about the value, so every type the base allows is allowed: the same warning, listing the types",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.sd-loinc-19-doc-open-base.json"
             },
             {
               "name": "sct-rules-01-condition-procedure-proxy",
