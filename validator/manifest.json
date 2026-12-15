@@ -1641,11 +1641,47 @@
             {
               "name": "sig-r6-example-patient-notes",
               "file": "signatures/r6-example-patient-notes.json",
-              "description": "As sig-r6-example-signed, with a patient notes section (LOINC 51855-5) added to the Composition after signing: the validator leaves patient notes sections out when checking signatures, so the signature verifies (a proposal for discussion, not in the specification)",
+              "description": "As sig-r6-example-signed, with a patient notes section (LOINC 51855-5) with the title 'Patient's Comments' added to the Composition after signing: the validator leaves such a section of the Composition out when checking signatures, so the signature verifies, with a warning on the section that it isn't covered (a proposal for discussion, not in the specification)",
               "tags": [
                 "signatures"
               ],
               "java": "java/R5.sig-r6-example-patient-notes-base.json"
+            },
+            {
+              "name": "sig-r6-example-patient-notes-case",
+              "file": "signatures/r6-example-patient-notes-case.json",
+              "description": "As sig-r6-example-patient-notes, with the section's title in upper case: case doesn't matter, so the section is left out and the signature verifies",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-patient-notes-case-base.json"
+            },
+            {
+              "name": "sig-r6-example-patient-notes-title",
+              "file": "signatures/r6-example-patient-notes-title.json",
+              "description": "As sig-r6-example-patient-notes, but the section's title is 'Patient Notes', not 'Patient's Comments': it is not left out, so the signature (made without it) fails, and a hint on the section says why it wasn't left out",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-patient-notes-title-base.json"
+            },
+            {
+              "name": "sig-r6-example-patient-notes-nested",
+              "file": "signatures/r6-example-patient-notes-nested.json",
+              "description": "As sig-r6-example-patient-notes, but the patient notes section is inside another section: only a section of the Composition itself is left out, so the signature (made without it) fails, and a hint on the section says why it wasn't left out",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-patient-notes-nested-base.json"
+            },
+            {
+              "name": "sig-r6-example-xmldsig-added",
+              "file": "signatures/r6-example-xmldsig-added.json",
+              "description": "As sig-r6-example-signed, with an XML Digital Signature added to the signing Provenance: the validator doesn't check that format, and says so; the other signature leaves the Provenance's entry out of what it signs, so it still verifies",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-xmldsig-added-base.json"
             },
             {
               "name": "sig-jades-signed",
@@ -13208,6 +13244,33 @@
               "file": "contained-canonical-bad-2.json",
               "explanation": "Checking that contained canonical references are correctly tracked (manual replacement of dom-3)",
               "java": "java/R5.contained-canonical-bad-2-base.json"
+            },
+            {
+              "name": "contained-vs-import",
+              "file": "contained-vs-import.json",
+              "tags": [
+                "contained-vs-import"
+              ],
+              "description": "A value set that imports a value set it contains (#id): the reference is resolved in the value set itself, and is not looked up anywhere else",
+              "java": "java/R5.contained-vs-import-base.json"
+            },
+            {
+              "name": "contained-vs-import-unknown",
+              "file": "contained-vs-import-unknown.json",
+              "tags": [
+                "contained-vs-import"
+              ],
+              "description": "A value set that imports #id, where no contained resource has that id: a warning that the value set can't be found (it isn't looked for on the terminology server)",
+              "java": "java/R5.contained-vs-import-unknown-base.json"
+            },
+            {
+              "name": "contained-vs-import-type",
+              "file": "contained-vs-import-type.json",
+              "tags": [
+                "contained-vs-import"
+              ],
+              "description": "A value set that imports #id, where the contained resource with that id is a CodeSystem: a warning that it isn't a value set",
+              "java": "java/R5.contained-vs-import-type-base.json"
             },
             {
               "name": "codesystem-example-supplement-version",
