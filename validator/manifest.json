@@ -10389,8 +10389,17 @@
               "tags": [
                 "regex"
               ],
-              "description": "The regex extension on a Questionnaire item is checked: alternatives that can match the same text in a repeated group can backtrack catastrophically (a warning). A safe, portable regex has no issue",
+              "description": "The regex extension on a Questionnaire item is checked: alternatives that can match the same text in a repeated group can backtrack catastrophically (a warning). A safe, portable regex has no issue. There is one message for a regex, whatever is found in it: catastrophic backtracking together with features that aren't portable, a long list of features that aren't portable (the first few are listed), and a feature that isn't portable in a regex that can't be checked for backtracking",
               "java": "java/R5.regex-questionnaire-base.json"
+            },
+            {
+              "name": "regex/unicode",
+              "file": "regex/regex-unicode.json",
+              "tags": [
+                "regex"
+              ],
+              "description": "Unicode properties in a regex: general categories are followed exactly when a regex is checked for catastrophic backtracking, but what a script, a block or a binary property matches isn't worked out. Where the answer depends on that, the regex is neither passed nor reported as malicious: an information message says it could not be checked",
+              "java": "java/R5.regex-unicode-base.json"
             }
           ]
         }
@@ -11297,6 +11306,114 @@
               ],
               "description": "Regexes in a profile - in invariants (matches()) and the regex extension - are checked: one that can backtrack catastrophically is a warning (some regex engines treat it as malicious content), and so are features some engines reject, ignore or read differently (lookbehind, \\Q..\\E). FHIRPath prescribes no regex dialect, and recommends PCRE",
               "java": "java/R5.regex-profile-base.json"
+            },
+            {
+              "name": "dependency-status/active",
+              "file": "dependency-status/dependency-status-active.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "An active profile that uses an extension of each status: it is told about the draft, retired, deprecated, withdrawn and experimental extensions. (The rule: draft content can depend on draft and active content; active content on active content; withdrawn or retired content on anything; deprecated content on anything but draft, withdrawn or retired content. Separately, only experimental content can depend on experimental content, unless what depends on it is deprecated, withdrawn or retired)",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-active-base.json"
+            },
+            {
+              "name": "dependency-status/draft",
+              "file": "dependency-status/dependency-status-draft.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "A draft profile that uses an extension of each status: draft and active are fine, and it is told about the retired, deprecated, withdrawn and experimental extensions",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-draft-base.json"
+            },
+            {
+              "name": "dependency-status/retired",
+              "file": "dependency-status/dependency-status-retired.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "A retired profile that uses an extension of each status: retired content can depend on anything, so nothing is said",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-retired-base.json"
+            },
+            {
+              "name": "dependency-status/deprecated",
+              "file": "dependency-status/dependency-status-deprecated.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "A deprecated profile that uses an extension of each status: active and deprecated are fine, and so is experimental (it does not matter for deprecated content); it is told about the draft, retired and withdrawn extensions",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-deprecated-base.json"
+            },
+            {
+              "name": "dependency-status/withdrawn",
+              "file": "dependency-status/dependency-status-withdrawn.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "A withdrawn profile that uses an extension of each status: withdrawn content can depend on anything, so nothing is said",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-withdrawn-base.json"
+            },
+            {
+              "name": "dependency-status/experimental",
+              "file": "dependency-status/dependency-status-experimental.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "An active, experimental profile that uses an extension of each status: experimental content can depend on experimental content, so nothing is said about the experimental extension; it is told about the draft, retired, deprecated and withdrawn extensions, as any active profile is",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-experimental-base.json"
             }
           ]
         }
@@ -13220,6 +13337,12 @@
               "java": "java/R5.vs-display-mixed-base.json"
             },
             {
+              "name": "vs-duplicate-codes",
+              "file": "vs-duplicate-codes.json",
+              "description": "A value set that enumerates the same code more than once in its includes: a repeat with the same display, or where either has no display, is a warning, a repeat where both have a display and they differ is an error (the expansion only has the first), and the same code from another version of the code system is not a duplicate",
+              "java": "java/R5.vs-duplicate-codes-base.json"
+            },
+            {
               "name": "vs-expansion-cs-display",
               "file": "vs-expansion-cs-display.json",
               "description": "A value set that gives its own displays, with designations giving the code system's display (use SNOMED CT 900000000000549004, acceptable), in the compose and the expansion: a designation that isn't the code system's display is an error, and a designation where the display is already valid is not needed (hint)",
@@ -13598,6 +13721,144 @@
                 "translation-validator-vs-v3-undifferentiated.json"
               ],
               "java": "java/R5.translation-validator-base.json"
+            },
+            {
+              "name": "tx-dependency-status/active",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "A code from a code system of each status, in an active value set that an active profile binds to: issues for the draft, retired, deprecated, withdrawn and experimental code systems. (The rule: draft content can depend on draft and active content; active content on active content; withdrawn or retired content on anything; deprecated content on anything but draft, withdrawn or retired content. Separately, only experimental content can depend on experimental content, unless what depends on it is deprecated, withdrawn or retired)",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-active.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-active.json",
+                "java": "java/R5.tx-dependency-status-active-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-active-base.json"
+            },
+            {
+              "name": "tx-dependency-status/draft",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "As dependency-status/active, in a draft value set: draft and active code systems are fine; issues for the retired, deprecated, withdrawn and experimental code systems. Nothing is said about the value set itself being draft",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-draft.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-draft.json",
+                "java": "java/R5.tx-dependency-status-draft-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-draft-base.json"
+            },
+            {
+              "name": "tx-dependency-status/retired",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "As dependency-status/active, in a retired value set: retired content can depend on anything, so nothing is said about the code systems. The active profile is told the value set it binds to is retired",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-retired.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-retired.json",
+                "java": "java/R5.tx-dependency-status-retired-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-retired-base.json"
+            },
+            {
+              "name": "tx-dependency-status/deprecated",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "As dependency-status/active, in a deprecated value set: active, deprecated and experimental code systems are fine; issues for the draft, retired and withdrawn code systems. The active profile is told the value set it binds to is deprecated",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-deprecated.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-deprecated.json",
+                "java": "java/R5.tx-dependency-status-deprecated-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-deprecated-base.json"
+            },
+            {
+              "name": "tx-dependency-status/withdrawn",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "As dependency-status/active, in a withdrawn value set: nothing is said about the code systems. The active profile is told the value set it binds to is withdrawn",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-withdrawn.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-withdrawn.json",
+                "java": "java/R5.tx-dependency-status-withdrawn-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-withdrawn-base.json"
+            },
+            {
+              "name": "tx-dependency-status/experimental",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "As dependency-status/active, in an active, experimental value set: nothing is said about the experimental code system; issues for the draft, retired, deprecated and withdrawn code systems",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-experimental.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-experimental.json",
+                "java": "java/R5.tx-dependency-status-experimental-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-experimental-base.json"
             }
           ]
         }
