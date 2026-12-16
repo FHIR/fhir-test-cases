@@ -25,5 +25,44 @@
     },
     "diagnostics" : "[10,10]",
     "expression" : ["Questionnaire.item[0].extension[0]"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://hl7.org/fhir/StructureDefinition/Questionnaire|5.0.0"
+    }],
+    "severity" : "warning",
+    "code" : "security",
+    "details" : {
+      "text" : "The regex '(?<=x)(a+)+\\1' uses nested quantifiers (a repeated item inside a repeated group, with nothing to tell the repetitions apart), which some regex engines interpret as malicious content. It also uses lookbehind (RE2 (Go, re2js), older JavaScript engines); a backreference (\\1) (RE2 (Go, re2js)), which some regex engines reject, ignore or read differently"
+    },
+    "diagnostics" : "[32,10]",
+    "expression" : ["Questionnaire.item[2].extension[0]"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://hl7.org/fhir/StructureDefinition/Questionnaire|5.0.0"
+    }],
+    "severity" : "warning",
+    "code" : "business-rule",
+    "details" : {
+      "text" : "The regex '(?=a)(?<=b)(?>c)\\Qd\\E\\Ae\\z(?i)f++' uses lookahead (RE2 (Go, re2js)); lookbehind (RE2 (Go, re2js), older JavaScript engines); an atomic group (JavaScript, RE2 (Go, re2js), Python before 3.11); \\Q..\\E quoting (JavaScript, Python); the anchor \\A (JavaScript); and 3 more, which some regex engines reject, ignore or read differently"
+    },
+    "diagnostics" : "[43,10]",
+    "expression" : ["Questionnaire.item[3].extension[0]"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://hl7.org/fhir/StructureDefinition/Questionnaire|5.0.0"
+    }],
+    "severity" : "warning",
+    "code" : "business-rule",
+    "details" : {
+      "text" : "The regex '(?=x)(\\p{sc=Greek}|a)+' uses lookahead (RE2 (Go, re2js)), which some regex engines reject, ignore or read differently. It could not be checked for catastrophic backtracking, because it also uses \\p{sc=Greek}, and the check does not work out all the characters that matches"
+    },
+    "diagnostics" : "[54,10]",
+    "expression" : ["Questionnaire.item[4].extension[0]"]
   }]
 }
