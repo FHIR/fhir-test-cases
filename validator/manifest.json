@@ -7330,6 +7330,7 @@
             },
             {
               "name": "obs-vital-signs-mdc",
+              "multi-mode": true,
               "file": "obs-vital-signs-mdc.json",
               "explanation": "check additional bindings are tested",
               "java": "java/R4.obs-vital-signs-mdc-base.json"
@@ -13402,11 +13403,24 @@
               "java": "java/R5.vs-duplicate-codes-base.json"
             },
             {
+              "name": "vs-duplicate-codes-valueset",
+              "file": "vs-duplicate-codes-valueset.json",
+              "description": "Includes that list the same code and import value sets (include.valueSet), which filter the codes listed: male listed under #vs1 and under #vs2 is not a duplicate (which of the two is in the expansion depends on what is in the value sets), and nor is male listed with no value set; female listed twice under #vs1 is a duplicate (a warning)",
+              "java": "java/R5.vs-duplicate-codes-valueset-base.json"
+            },
+            {
               "name": "vs-expansion-cs-display",
               "file": "vs-expansion-cs-display.json",
               "description": "A value set that gives its own displays, with designations giving the code system's display (use SNOMED CT 900000000000549004, acceptable), in the compose and the expansion: a designation that isn't the code system's display is an error, and a designation where the display is already valid is not needed (hint)",
               "supporting": ["vs-expansion-cs-display-cs.json"],
               "java": "java/R5.vs-expansion-cs-display-base.json"
+            },
+            {
+              "name": "vs-expansion-own-display",
+              "file": "vs-expansion-own-display.json",
+              "description": "A value set that gives its own display for a code, with no designation giving the code system's display, in the compose and in the expansion (as a server copies it there): in the compose that is allowed (a hint, in case it is the wrong code), but in the expansion the code system's display must be given as a designation, so it is an error. code3, with the code system's display, is fine in both",
+              "supporting": ["vs-expansion-cs-display-cs.json"],
+              "java": "java/R5.vs-expansion-own-display-base.json"
             },
             {
               "name": "vs-expansion-display-language",
@@ -13416,6 +13430,16 @@
                 "vs-expansion-display-language-cs.json"
               ],
               "java": "java/R5.vs-expansion-display-language-base.json"
+            },
+            {
+              "name": "vs-compose-acceptable-default-lang",
+              "file": "vs-compose-acceptable-default-lang.json",
+              "description": "Validated in German, a compose concept with a designation giving the code system's display, for a code (code2aI) that has no German display: the code system's own display is accepted for it (the server says so with an invalid-display issue that is only information), so the designation is not an error. As the display is valid, the designation is not needed (hint). The expansion check already read the issue this way",
+              "language": "de",
+              "supporting": [
+                "vs-expansion-display-language-cs.json"
+              ],
+              "java": "java/R5.vs-compose-acceptable-default-lang-base.json"
             },
             {
               "name": "vs-expansion-display-language-none",
