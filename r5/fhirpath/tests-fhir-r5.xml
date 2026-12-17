@@ -767,6 +767,12 @@ Any text enclosed within is ignored
 		<test name="testRepeat6" testing="repeat" description="$this is the item the expression is evaluated for" inputfile="patient-example.xml"><expression>(1 | 2).repeat($this).count() = 2</expression><output type="boolean">true</output></test>
 	</group>
 
+	<group name="testContentReference" description="An element reached through a contentReference keeps its own cardinality: Questionnaire.item.item.linkId is a single value, so comparing it is not a possible collection">
+		<test name="testContentReference1" testing="where" inputfile="questionnaire-example.xml"><expression>Questionnaire.item.item.where(linkId = '1.1').exists()</expression><output type="boolean">true</output></test>
+		<test name="testContentReference2" testing="where" inputfile="questionnaire-example.xml"><expression>Questionnaire.item.item.item.where(linkId = '1.1.1').exists()</expression><output type="boolean">true</output></test>
+		<test name="testContentReference3" testing="where" description="checked with the nested item as the focus, so linkId is found through the contentReference" inputfile="questionnaire-example.xml" context="Questionnaire.item.item.where(linkId = '1.1')" contextType="Questionnaire.item.item"><expression>linkId = '1.1'</expression><output type="boolean">true</output></test>
+	</group>
+
 	<group name="testAggregate">
 		<test name="testAggregate1" testing="aggregate" inputfile="patient-example.xml"><expression>(1|2|3|4|5|6|7|8|9).aggregate($this+$total, 0) = 45</expression><output type="boolean">true</output></test>
 		<test name="testAggregate2" testing="aggregate" inputfile="patient-example.xml"><expression>(1|2|3|4|5|6|7|8|9).aggregate($this+$total, 2) = 47</expression><output type="boolean">true</output></test>
@@ -1974,6 +1980,10 @@ Any text enclosed within is ignored
 		<test name="LowBoundaryDateTimeMillisecond2" testing="lowBoundary"><expression>@2014-01-01T08:05+08:00.lowBoundary(17)</expression><output type="dateTime">@2014-01-01T08:05:00.000+08:00</output></test>
 		<test name="LowBoundaryDateTimeMillisecond3" testing="lowBoundary"><expression>@2014-01-01T08.lowBoundary(8)</expression><output type="dateTime">@2014-01-01</output></test>
 		<test name="LowBoundaryTimeMillisecond" testing="lowBoundary"><expression>@T10:30.lowBoundary(9)</expression><output type="time">@T10:30:00.000</output></test>
+		<test name="LowBoundaryDateTimeSecond" testing="lowBoundary" description="to the second: ends at the seconds, before the timezone"><expression>@2014-01-01T08:05+08:00.lowBoundary(14)</expression><output type="dateTime">@2014-01-01T08:05:00+08:00</output></test>
+		<test name="LowBoundaryTimeHour" testing="lowBoundary"><expression>@T10:30.lowBoundary(2)</expression><output type="time">@T10</output></test>
+		<test name="LowBoundaryTimeMinute" testing="lowBoundary"><expression>@T10:30:15.lowBoundary(4)</expression><output type="time">@T10:30</output></test>
+		<test name="LowBoundaryTimeSecond" testing="lowBoundary"><expression>@T10:30.lowBoundary(6)</expression><output type="time">@T10:30:00</output></test>
 	</group>
 
 	<group name="HighBoundary">
@@ -2010,6 +2020,10 @@ Any text enclosed within is ignored
 		<test name="HighBoundaryDateTimeMillisecond2" testing="highBoundary"><expression>@2014-01-01T08:05-05:00.highBoundary(17)</expression><output type="dateTime">@2014-01-01T08:05:59.999-05:00</output></test> <!-- because T08 is not legal in FHIR - must be converted to 08:00 internally first -->
 		<test name="HighBoundaryDateTimeMillisecond3" testing="highBoundary"><expression>@2014-01-01T08.highBoundary(17)</expression><output type="dateTime">@2014-01-01T08:00:59.999-12:00</output></test> <!-- because T08 is not legal in FHIR - must be converted to 08:00 internally first -->
 		<test name="HighBoundaryTimeMillisecond" testing="highBoundary">	<expression>@T10:30.highBoundary(9)</expression><output type="time">@T10:30:59.999</output></test>
+		<test name="HighBoundaryDateTimeSecond" testing="highBoundary" description="to the second: ends at the seconds, before the timezone"><expression>@2014-01-01T08:05-05:00.highBoundary(14)</expression><output type="dateTime">@2014-01-01T08:05:59-05:00</output></test>
+		<test name="HighBoundaryTimeHour" testing="highBoundary"><expression>@T10:30.highBoundary(2)</expression><output type="time">@T10</output></test>
+		<test name="HighBoundaryTimeMinute" testing="highBoundary"><expression>@T10:30:15.highBoundary(4)</expression><output type="time">@T10:30</output></test>
+		<test name="HighBoundaryTimeSecond" testing="highBoundary"><expression>@T10:30.highBoundary(6)</expression><output type="time">@T10:30:59</output></test>
 	</group>
 
   <group name="Comparable">
@@ -2845,6 +2859,7 @@ Any text enclosed within is ignored
 		<test name="testSystemQuantity20" testing="system quantity" inputfile="patient-example.xml"><expression>'1 year'.toQuantity().toString()</expression><output type="string">1 'a'</output></test>
 		<test name="testSystemQuantity21" testing="system quantity" inputfile="patient-example.xml" description="it prints as what it is, so it re-parses to the same value"><expression>'1 year'.toQuantity().toString().toQuantity() = '1 year'.toQuantity()</expression><output type="boolean">true</output></test>
 		<test name="testSystemQuantity22" testing="system quantity" inputfile="patient-example.xml" description="for week and less, the keyword is the UCUM unit, so it's kept"><expression>'1 day'.toQuantity().unit</expression><output type="string">day</output></test>
+		<test name="testSystemQuantity23" testing="system quantity" inputfile="patient-example.xml" description="a System.Quantity has no system either: the unit is a UCUM code or a calendar keyword (chat.fhir.org #fhirpath, (3 'mg').unit)"><expression invalid="semantic">(3 'mg').system</expression></test>
 		<test name="testQuantityUnitOnly1" testing="quantity units" inputfile="parameters-example-quantities.xml" description="a unit with no code (display text) is not the UCUM unit: no comparison, as for ="><expression>Parameters.parameter[4].value &gt; 5 'mg'</expression></test>
 		<test name="testQuantityUnitOnly2" testing="quantity units" inputfile="parameters-example-quantities.xml" description="... nor arithmetic"><expression>Parameters.parameter[4].value + 1 'mg'</expression></test>
 		<test name="testQuantityUnitOnly3" testing="quantity units" inputfile="parameters-example-quantities.xml"><expression>Parameters.parameter[4].value = 10 'mg'</expression></test>

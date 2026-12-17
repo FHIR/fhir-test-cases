@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<StructureDefinition xmlns="http://hl7.org/fhir">
+  <id value="additional-base-union-ab"/>
+  <url value="http://hl7.org/fhir/tests/StructureDefinition/additional-base-union-ab"/>
+  <name value="AdditionalBaseUnionAB"/>
+  <status value="active"/>
+  <description value="The additional base: the same alias, constraint and mapping as the profile on Patient.name and one of each of its own, value alternatives that share originalText with the profile, and the same aggregation."/>
+  <fhirVersion value="5.0.0"/>
+  <kind value="resource"/>
+  <abstract value="false"/>
+  <type value="Patient"/>
+  <baseDefinition value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+  <derivation value="constraint"/>
+  <differential>
+    <element>
+      <path value="Patient.name"/>
+      <alias value="Shared Alias"/>
+      <alias value="Base Alias"/>
+      <constraint>
+        <key value="abu-1"/>
+        <severity value="error"/>
+        <human value="A name has a family name"/>
+        <expression value="family.exists()"/>
+      </constraint>
+      <constraint>
+        <key value="abu-3"/>
+        <severity value="error"/>
+        <human value="A name has a use"/>
+        <expression value="use.exists()"/>
+      </constraint>
+      <mapping>
+        <identity value="rim"/>
+        <map value="name"/>
+      </mapping>
+      <mapping>
+        <identity value="loinc"/>
+        <map value="45392-8"/>
+      </mapping>
+    </element>
+    <element>
+      <path value="Patient.birthDate"/>
+      <valueAlternatives value="http://hl7.org/fhir/StructureDefinition/originalText"/>
+      <valueAlternatives value="http://hl7.org/fhir/StructureDefinition/iso21090-nullFlavor"/>
+    </element>
+    <element>
+      <path value="Patient.generalPractitioner"/>
+      <type>
+        <code value="Reference"/>
+        <aggregation value="referenced"/>
+        <aggregation value="bundled"/>
+      </type>
+    </element>
+  </differential>
+</StructureDefinition>
