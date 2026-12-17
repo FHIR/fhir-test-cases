@@ -268,6 +268,7 @@
             },
             {
               "name": "bundle-duplicate-id",
+              "multi-mode": true,
               "file": "bundle-duplicate-id.json",
               "java": "java/R4.bundle-duplicate-id-base.json",
               "firely-sdk-current": "firely-sdk-current/R4.bundle-duplicate-id-base.json",
@@ -1684,6 +1685,24 @@
               "java": "java/R5.sig-r6-example-xmldsig-added-base.json"
             },
             {
+              "name": "sig-r6-example-unknown-format-added",
+              "file": "signatures/r6-example-unknown-format-added.json",
+              "description": "As sig-r6-example-xmldsig-added, but the added signature has data in a format the validator doesn't know (application/x-test-signature). It may be a digital signature of the content, so the validator says that it has not been verified. It isn't treated as a digital signature: the other signature still verifies, since the Provenance's whole entry is left out of what it signs",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-unknown-format-added-base.json"
+            },
+            {
+              "name": "sig-r6-example-no-format-added",
+              "file": "signatures/r6-example-no-format-added.json",
+              "description": "As sig-r6-example-unknown-format-added, but the added signature has data and no sigFormat at all: the validator says that it has not been verified",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-no-format-added-base.json"
+            },
+            {
               "name": "sig-jades-signed",
               "file": "signatures/jades-signed.json",
               "certificate": "certs/jades-test.jwks.json",
@@ -1842,6 +1861,36 @@
                 "signatures"
               ],
               "java": "java/R5.sig-jades-counter-signature-unknown-key-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signed-author-key-unknown",
+              "file": "signatures/jades-counter-signed-author-key-unknown.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with the author's signature naming a key the validator doesn't have: the signature can't be verified (a warning), and so the counter-signature in its etsiU is not checked either, though its key is known. The validator says that it isn't checked, and why",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signed-author-key-unknown-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signed-crit-unknown",
+              "file": "signatures/jades-counter-signed-crit-unknown.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with a critical header parameter the validator doesn't process (crit) in the protected header of the author's signature: the signature can't be checked (an error), and the validator says that the counter-signature in its etsiU isn't checked either, and why",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signed-crit-unknown-base.json"
+            },
+            {
+              "name": "sig-jades-canon-target-mismatch",
+              "file": "signatures/jades-canon-target-mismatch.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with the Signature's targetFormat naming a different canonicalization (json#document) from the one in the signature's header (json-lexical#document): an error. The targetFormat isn't covered by the signature (the signing Provenance's entry is left out of what it signs), so the signature itself still verifies",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-canon-target-mismatch-base.json"
             }
           ]
         }
@@ -2421,6 +2470,7 @@
             },
             {
               "name": "Observation-ex-pain.json",
+              "multi-mode": true,
               "file": "Observation-ex-pain.json",
               "explanation": "Invalid JSON that the validator didn't complain about",
               "java": "java/R4.Observation-ex-pain.json-base.json"
@@ -2759,6 +2809,7 @@
             },
             {
               "name": "patient-example-ra4",
+              "multi-mode": true,
               "file": "patient-example-ra4.json",
               "explanation": "??",
               "java": "java/R4.patient-example-ra4-base.json",
@@ -10425,6 +10476,7 @@
           "tests": [
             {
               "name": "bundle-document-versioned-references-good",
+              "multi-mode": true,
               "file": "bundle-document-versioned-references-good.json",
               "java": "java/R4.bundle-document-versioned-references-good-base.json"
             },
@@ -11414,6 +11466,12 @@
                 "dependency-status/dependency-status-ext-experimental.json"
               ],
               "java": "java/R5.dependency-status-experimental-base.json"
+            },
+            {
+              "name": "sd-type-specifier-not-in-base",
+              "file": "sd-type-specifier-not-in-base.json",
+              "description": "A profile that has a type-specifier on an element where the definition it constrains (Bundle) has none: an error. Type-specifiers decide how an instance is read, so they belong to the definition of the type; a profile can only replace the type of one the base has with a type derived from it (see the tspec-* snapshot tests for that)",
+              "java": "java/R5.sd-type-specifier-not-in-base-base.json"
             }
           ]
         }
@@ -12693,6 +12751,7 @@
             },
             {
               "name": "observation-ucum",
+              "multi-mode": true,
               "file": "observation-ucum.xml",
               "best-practice": "Warning",
               "java": "java/R4.observation-ucum-base.json",
@@ -13348,6 +13407,24 @@
               "description": "A value set that gives its own displays, with designations giving the code system's display (use SNOMED CT 900000000000549004, acceptable), in the compose and the expansion: a designation that isn't the code system's display is an error, and a designation where the display is already valid is not needed (hint)",
               "supporting": ["vs-expansion-cs-display-cs.json"],
               "java": "java/R5.vs-expansion-cs-display-base.json"
+            },
+            {
+              "name": "vs-expansion-display-language",
+              "file": "vs-expansion-display-language.json",
+              "description": "The displays in an expansion are checked in the language the expansion says they are in (its displayLanguage parameter: German here), not the language of the validation (English). The German displays of the code system are right, a display that isn't one of the code's German displays is an error, and for a code with no German display the code system's own display is accepted",
+              "supporting": [
+                "vs-expansion-display-language-cs.json"
+              ],
+              "java": "java/R5.vs-expansion-display-language-base.json"
+            },
+            {
+              "name": "vs-expansion-display-language-none",
+              "file": "vs-expansion-display-language-none.json",
+              "description": "As vs-expansion-display-language, but the expansion is in a language (French) that the code system has no displays for at all: the code system's own displays are accepted (the terminology engine notes that there's no display for the language, which isn't an error)",
+              "supporting": [
+                "vs-expansion-display-language-cs.json"
+              ],
+              "java": "java/R5.vs-expansion-display-language-none-base.json"
             },
             {
               "name": "ns-instance",
