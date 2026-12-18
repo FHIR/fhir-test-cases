@@ -1,0 +1,74 @@
+{
+  "resourceType" : "DeviceAssociation",
+  "id" : "tablet-association",
+  "meta" : {
+    "tag" : [{
+      "system" : "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+      "code" : "HTEST",
+      "display" : "test health data"
+    }]
+  },
+  "contained" : [{
+    "resourceType" : "Practitioner",
+    "id" : "example-practitioner",
+    "name" : [{
+      "family" : "Nguyen",
+      "given" : ["Alex"]
+    }]
+  },
+  {
+    "resourceType" : "Device",
+    "id" : "tablet-device",
+    "status" : "active",
+    "name" : [{
+      "value" : "handPad Pro",
+      "_type" : {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-Device.name.type",
+          "valueCodeableConcept" : {
+            "coding" : [{
+              "code" : "model-name"
+            }]
+          }
+        }]
+      }
+    }],
+    "type" : [{
+      "coding" : [{
+        "system" : "http://snomed.info/sct",
+        "code" : "464572002",
+        "display" : "Palmtop computer"
+      }]
+    }]
+  }],
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-DeviceAssociation.status",
+    "valueCode" : "active"
+  },
+  {
+    "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-DeviceAssociation.relationshipStatus",
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "http://terminology.hl7.org/CodeSystem/deviceassociation-relationship-status",
+        "code" : "active",
+        "display" : "Active"
+      }]
+    }
+  }],
+  "device" : {
+    "reference" : "#tablet-device"
+  },
+  "status" : {
+    "coding" : [{
+      "system" : "http://terminology.hl7.org/CodeSystem/deviceassociation-relationship",
+      "code" : "assigned-to",
+      "display" : "Assigned To"
+    }]
+  },
+  "subject" : {
+    "reference" : "#example-practitioner"
+  },
+  "period" : {
+    "start" : "2023-06-01"
+  }
+}

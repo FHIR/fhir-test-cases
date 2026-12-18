@@ -1,0 +1,94 @@
+{
+  "resourceType" : "DeviceAssociation",
+  "id" : "implant-association",
+  "meta" : {
+    "tag" : [{
+      "system" : "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+      "code" : "HTEST",
+      "display" : "test health data"
+    }]
+  },
+  "contained" : [{
+    "resourceType" : "Patient",
+    "id" : "example-patient",
+    "name" : [{
+      "family" : "Doe",
+      "given" : ["John"]
+    }]
+  },
+  {
+    "resourceType" : "Device",
+    "id" : "implant-device",
+    "status" : "active",
+    "name" : [{
+      "value" : "ICD Model X",
+      "_type" : {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-Device.name.type",
+          "valueCodeableConcept" : {
+            "coding" : [{
+              "code" : "model-name"
+            }]
+          }
+        }]
+      }
+    }],
+    "type" : [{
+      "coding" : [{
+        "system" : "urn:iso:std:iso:11073:10101",
+        "code" : "753666",
+        "display" : "MDC_IDC_ENUM_DEV_TYPE_ICD"
+      }]
+    }]
+  },
+  {
+    "resourceType" : "BodyStructure",
+    "id" : "heart-structure",
+    "includedStructure" : [{
+      "structure" : {
+        "coding" : [{
+          "system" : "http://snomed.info/sct",
+          "code" : "80891009",
+          "display" : "Heart structure"
+        }]
+      }
+    }],
+    "description" : "Anatomical site for ICD implantation",
+    "patient" : {
+      "reference" : "#example-patient"
+    }
+  }],
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-DeviceAssociation.status",
+    "valueCode" : "active"
+  },
+  {
+    "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-DeviceAssociation.relationshipStatus",
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "http://terminology.hl7.org/CodeSystem/deviceassociation-relationship-status",
+        "code" : "active",
+        "display" : "Active"
+      }]
+    }
+  }],
+  "device" : {
+    "reference" : "#implant-device"
+  },
+  "status" : {
+    "coding" : [{
+      "system" : "http://terminology.hl7.org/CodeSystem/deviceassociation-relationship",
+      "code" : "implanted-in",
+      "display" : "Implanted In"
+    }]
+  },
+  "subject" : {
+    "reference" : "#example-patient"
+  },
+  "bodyStructure" : {
+    "reference" : "#heart-structure"
+  },
+  "period" : {
+    "start" : "2022-01-01"
+  }
+}
