@@ -1,0 +1,231 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "CRDOrderDispatchContext",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/tools/StructureDefinition/json-suppress-resourcetype",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "fm"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status",
+      "valueCode": "informative",
+      "_valueCode": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom",
+            "valueCanonical": "http://hl7.org/fhir/us/davinci-crd/ImplementationGuide/davinci-crd"
+          }
+        ]
+      }
+    }
+  ],
+  "url": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDOrderDispatchContext",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.40.18.42.36"
+    }
+  ],
+  "version": "2.2.1",
+  "name": "CRDOrderDispatchContext",
+  "title": "CRD CDS Hooks Specific Context for order-dispatch (Logical Definition)",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-12-12T05:43:34+11:00",
+  "publisher": "HL7 International / Financial Management",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://www.hl7.org/Special/committees/fm"
+        }
+      ]
+    }
+  ],
+  "description": "CRD-specific constraints on the order-dispatch CDS Hook context",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "US"
+        }
+      ]
+    }
+  ],
+  "fhirVersion": "4.0.1",
+  "mapping": [
+    {
+      "identity": "rim",
+      "uri": "http://hl7.org/v3",
+      "name": "RIM Mapping"
+    }
+  ],
+  "kind": "logical",
+  "abstract": false,
+  "type": "http://hl7.org/fhir/tools/StructureDefinition/CDSHookOrderDispatchContext",
+  "baseDefinition": "http://hl7.org/fhir/tools/StructureDefinition/CDSHookOrderDispatchContext",
+  "derivation": "constraint",
+  "snapshot": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/tools/StructureDefinition/snapshot-base-version",
+        "valueString": "1.1.2"
+      }
+    ],
+    "element": [
+      {
+        "id": "CDSHookOrderDispatchContext",
+        "path": "CDSHookOrderDispatchContext",
+        "short": "The context for the order-dispatch hook",
+        "definition": "The context (hook specific)",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Base",
+          "min": 0,
+          "max": "*"
+        },
+        "isModifier": false
+      },
+      {
+        "id": "CDSHookOrderDispatchContext.patientId",
+        "path": "CDSHookOrderDispatchContext.patientId",
+        "short": "The FHIR Patient.id of the current patient in context",
+        "definition": "The FHIR Patient.id of the current patient in context",
+        "min": 1,
+        "max": "1",
+        "base": {
+          "path": "CDSHookOrderDispatchContext.patientId",
+          "min": 1,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "id"
+          }
+        ]
+      },
+      {
+        "id": "CDSHookOrderDispatchContext.dispatchedOrders",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/tools/StructureDefinition/id-expectation",
+            "valueCode": "optional"
+          }
+        ],
+        "path": "CDSHookOrderDispatchContext.dispatchedOrders",
+        "short": "FHIR Bundle of Request resources",
+        "definition": "Collection of the FHIR local references for the Request resource(s) for which fulfillment is sought E.g. `ServiceRequest/123`",
+        "min": 1,
+        "max": "*",
+        "base": {
+          "path": "CDSHookOrderDispatchContext.dispatchedOrders",
+          "min": 1,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "CDSHookOrderDispatchContext.performer",
+        "path": "CDSHookOrderDispatchContext.performer",
+        "short": "Who orders are dispatched to in form [ResourceType]/[ResourceId]",
+        "definition": "The FHIR local reference for the Practitioner, PractitionerRole, Organization, CareTeam, etc. who is being asked to execute the order. E.g. `Practitioner/456`",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "CDSHookOrderDispatchContext.performer",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "url"
+          }
+        ]
+      },
+      {
+        "id": "CDSHookOrderDispatchContext.fulfillmentTasks",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/tools/StructureDefinition/id-expectation",
+            "valueCode": "optional"
+          }
+        ],
+        "path": "CDSHookOrderDispatchContext.fulfillmentTasks",
+        "short": "A task to be performed",
+        "definition": "A task to be performed.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "CDSHookOrderDispatchContext.fulfillmentTasks",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Resource",
+            "profile": [
+              "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-task-dispatch"
+            ],
+            "_profile": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/tools/StructureDefinition/type-profile-constraints",
+                    "valueCode": "partial"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "Entity. Role, or Act"
+          },
+          {
+            "identity": "workflow",
+            "map": "Request, Event"
+          },
+          {
+            "identity": "rim",
+            "map": "ControlAct[moodCode=INT]"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "CDSHookOrderDispatchContext",
+        "path": "CDSHookOrderDispatchContext"
+      },
+      {
+        "id": "CDSHookOrderDispatchContext.fulfillmentTasks",
+        "path": "CDSHookOrderDispatchContext.fulfillmentTasks",
+        "type": [
+          {
+            "code": "Resource",
+            "profile": [
+              "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-task-dispatch"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

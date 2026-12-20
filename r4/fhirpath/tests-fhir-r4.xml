@@ -504,11 +504,15 @@ Any text enclosed within is ignored
 		<test name="testSubSetOf1" inputfile="patient-example.xml"><expression>Patient.name.first().subsetOf($this.name)</expression><output type="boolean">true</output></test>
 		<test name="testSubSetOf2" inputfile="patient-example.xml"><expression>Patient.name.subsetOf($this.name.first()).not()</expression><output type="boolean">true</output></test>
 		<test name="testSubSetOf3" inputfile="explanationofbenefit-example.json"><expression>supportingInfo.where(category.coding.code = 'additionalbodysite').sequence.subsetOf($this.item.informationSequence)</expression><output type="boolean">true</output></test>
+		<test name="testSubSetOf4" description="a string is a member of a collection of codes with the same value (string and code are both System.String)" inputfile="patient-example.xml"><expression>'male'.subsetOf(Patient.gender)</expression><output type="boolean">true</output></test>
+		<test name="testSubSetOf5" description="a code is a member of a collection of strings with the same value: the parameter can be the System type of the focus" inputfile="patient-example.xml"><expression>Patient.gender.subsetOf('male' | 'female')</expression><output type="boolean">true</output></test>
 	</group>
 
 	<group name="testSuperSetOf">
 		<test name="testSuperSetOf1" inputfile="patient-example.xml"><expression>Patient.name.first().supersetOf($this.name).not()</expression><output type="boolean">true</output></test>
 		<test name="testSuperSetOf2" inputfile="patient-example.xml"><expression>Patient.name.supersetOf($this.name.first())</expression><output type="boolean">true</output></test>
+		<test name="testSuperSetOf3" description="strings contain a code with the same value (string and code are both System.String)" inputfile="patient-example.xml"><expression>('male' | 'female').supersetOf(Patient.gender)</expression><output type="boolean">true</output></test>
+		<test name="testSuperSetOf4" description="a code contains a string with the same value: the parameter can be the System type of the focus" inputfile="patient-example.xml"><expression>Patient.gender.supersetOf('male')</expression><output type="boolean">true</output></test>
 	</group>
 
 	<group name="testQuantity">
@@ -585,6 +589,12 @@ Any text enclosed within is ignored
 		<test name="testRepeat4" inputfile="questionnaire-example.xml"><expression>Questionnaire.children().code.count() = 2</expression><output type="boolean">true</output></test>
 		<test name="testRepeat5" inputfile="patient-example.xml"><expression>Patient.name.repeat('test')</expression><output type="string">test</output></test>
 		<test name="testRepeat6" testing="repeat" description="$this is the item the expression is evaluated for" inputfile="patient-example.xml"><expression>(1 | 2).repeat($this).count() = 2</expression><output type="boolean">true</output></test>
+	</group>
+
+	<group name="testContentReference" description="An element reached through a contentReference keeps its own cardinality: Questionnaire.item.item.linkId is a single value, so comparing it is not a possible collection">
+		<test name="testContentReference1" inputfile="questionnaire-example.xml"><expression>Questionnaire.item.item.where(linkId = '1.1').exists()</expression><output type="boolean">true</output></test>
+		<test name="testContentReference2" inputfile="questionnaire-example.xml"><expression>Questionnaire.item.item.item.where(linkId = '1.1.1').exists()</expression><output type="boolean">true</output></test>
+		<test name="testContentReference3" description="checked with the nested item as the focus, so linkId is found through the contentReference" inputfile="questionnaire-example.xml" context="Questionnaire.item.item.where(linkId = '1.1')" contextType="Questionnaire.item.item"><expression>linkId = '1.1'</expression><output type="boolean">true</output></test>
 	</group>
 
 	<group name="testAggregate">
@@ -1510,8 +1520,8 @@ Any text enclosed within is ignored
 		<test name="testDiv4" inputfile="patient-example.xml"><expression>2.2 div 1.8 = 1</expression><output type="boolean">true</output></test>
 		<test name="testDiv5" inputfile="patient-example.xml"><expression>5 div 0</expression></test>
 		<test name="testDiv6" description="div by a decimal zero is empty, also when the dividend is zero" inputfile="patient-example.xml"><expression>0 div 0.0</expression></test>
-		<test name="testDiv7" description="the one integer quotient that doesn't fit in an Integer: empty" inputfile="patient-example.xml"><expression>(-2147483647 - 1) div -1</expression></test>
-		<test name="testDiv8" inputfile="patient-example.xml"><expression>(-2147483647 - 1) div 1 = -2147483647 - 1</expression><output type="boolean">true</output></test>
+		<test name="testDiv17" description="the one integer quotient that doesn't fit in an Integer: empty" inputfile="patient-example.xml"><expression>(-2147483647 - 1) div -1</expression></test>
+		<test name="testDiv18" inputfile="patient-example.xml"><expression>(-2147483647 - 1) div 1 = -2147483647 - 1</expression><output type="boolean">true</output></test>
 		<test name="testDiv8" description="the spec example: the quotient is truncated (7.857...), not rounded to the precision of the operands" inputfile="patient-example.xml"><expression>5.5 div 0.7 = 7</expression><output type="boolean">true</output></test>
 		<test name="testDiv9" description="truncation is toward zero" inputfile="patient-example.xml"><expression>-5.5 div 0.7 = -7</expression><output type="boolean">true</output></test>
 		<test name="testDiv10" description="truncation is toward zero" inputfile="patient-example.xml"><expression>5.5 div -0.7 = -7</expression><output type="boolean">true</output></test>
@@ -1602,6 +1612,22 @@ Any text enclosed within is ignored
 		<test name="testTruncate1" inputfile="patient-example.xml"><expression>101.truncate() = 101</expression><output type="boolean">true</output></test>
 		<test name="testTruncate2" inputfile="patient-example.xml"><expression>1.00000001.truncate() = 1</expression><output type="boolean">true</output></test>
 		<test name="testTruncate3" inputfile="patient-example.xml"><expression>(-1.56).truncate() = -1</expression><output type="boolean">true</output></test>
+	</group>
+
+	<group name="testMathFocusNotANumber" description="the focus is a string when it is evaluated, though the type check allows a number">
+		<test name="testSqrtNotANumber" testing="sqrt" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 81).sqrt()</expression></test>
+		<test name="testAbsNotANumber" testing="abs" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', -5).abs()</expression></test>
+		<test name="testCeilingNotANumber" testing="ceiling" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 1.5).ceiling()</expression></test>
+		<test name="testFloorNotANumber" testing="floor" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 1.5).floor()</expression></test>
+		<test name="testExpNotANumber" testing="exp" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 0).exp()</expression></test>
+		<test name="testLnNotANumber" testing="ln" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 1).ln()</expression></test>
+		<test name="testLogNotANumber" testing="log" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 16).log(2)</expression></test>
+		<test name="testPowerNotANumber" testing="power" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 2).power(3)</expression></test>
+		<test name="testTruncateNotANumber" testing="truncate" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 1.5).truncate()</expression></test>
+		<test name="testRoundNotANumber" testing="round" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 1.5).round()</expression></test>
+		<test name="testLowBoundaryNotANumber" testing="lowBoundary" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 1.5).lowBoundary()</expression></test>
+		<test name="testHighBoundaryNotANumber" testing="highBoundary" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 1.5).highBoundary()</expression></test>
+		<test name="testPrecisionNotANumber" testing="precision" inputfile="patient-example.xml"><expression invalid="execution">iif(true, 'a', 1.58700).precision()</expression></test>
 	</group>
 
 	<group name="testPrecedence">
@@ -1711,6 +1737,10 @@ Any text enclosed within is ignored
 		<test name="LowBoundaryDateTimeMillisecond2"><expression>@2014-01-01T08:05+08:00.lowBoundary(17)</expression><output>@2014-01-01T08:05:00.000+08:00</output></test>
 		<test name="LowBoundaryDateTimeMillisecond3"><expression>@2014-01-01T08.lowBoundary(8)</expression><output>@2014-01-01</output></test>
 		<test name="LowBoundaryTimeMillisecond"><expression>@T10:30.lowBoundary(9)</expression><output>@T10:30:00.000</output></test>
+		<test name="LowBoundaryDateTimeSecond" description="to the second: ends at the seconds, before the timezone"><expression>@2014-01-01T08:05+08:00.lowBoundary(14)</expression><output type="dateTime">@2014-01-01T08:05:00+08:00</output></test>
+		<test name="LowBoundaryTimeHour"><expression>@T10:30.lowBoundary(2)</expression><output type="time">@T10</output></test>
+		<test name="LowBoundaryTimeMinute"><expression>@T10:30:15.lowBoundary(4)</expression><output type="time">@T10:30</output></test>
+		<test name="LowBoundaryTimeSecond"><expression>@T10:30.lowBoundary(6)</expression><output type="time">@T10:30:00</output></test>
 	</group>
 
 	<group name="HighBoundary">
@@ -1747,6 +1777,10 @@ Any text enclosed within is ignored
 		<test name="HighBoundaryDateTimeMillisecond2"><expression>@2014-01-01T08:05-05:00.highBoundary(17)</expression><output>@2014-01-01T08:05:59.999-05:00</output></test> <!-- because T08 is not legal in FHIR - must be converted to 08:00 internally first -->
 		<test name="HighBoundaryDateTimeMillisecond3"><expression>@2014-01-01T08.highBoundary(17)</expression><output>@2014-01-01T08:00:59.999-12:00</output></test> <!-- because T08 is not legal in FHIR - must be converted to 08:00 internally first -->
 		<test name="HighBoundaryTimeMillisecond">	<expression>@T10:30.highBoundary(9)</expression><output>@T10:30:59.999</output></test>
+		<test name="HighBoundaryDateTimeSecond" description="to the second: ends at the seconds, before the timezone"><expression>@2014-01-01T08:05-05:00.highBoundary(14)</expression><output type="dateTime">@2014-01-01T08:05:59-05:00</output></test>
+		<test name="HighBoundaryTimeHour"><expression>@T10:30.highBoundary(2)</expression><output type="time">@T10</output></test>
+		<test name="HighBoundaryTimeMinute"><expression>@T10:30:15.highBoundary(4)</expression><output type="time">@T10:30</output></test>
+		<test name="HighBoundaryTimeSecond"><expression>@T10:30.highBoundary(6)</expression><output type="time">@T10:30:59</output></test>
 	</group>
 
   <group name="Comparable">
@@ -2502,6 +2536,7 @@ Any text enclosed within is ignored
 		<test name="testSystemQuantity20" testing="system quantity" inputfile="patient-example.xml"><expression>'1 year'.toQuantity().toString()</expression><output type="string">1 'a'</output></test>
 		<test name="testSystemQuantity21" testing="system quantity" inputfile="patient-example.xml" description="it prints as what it is, so it re-parses to the same value"><expression>'1 year'.toQuantity().toString().toQuantity() = '1 year'.toQuantity()</expression><output type="boolean">true</output></test>
 		<test name="testSystemQuantity22" testing="system quantity" inputfile="patient-example.xml" description="for week and less, the keyword is the UCUM unit, so it's kept"><expression>'1 day'.toQuantity().unit</expression><output type="string">day</output></test>
+		<test name="testSystemQuantity23" testing="system quantity" inputfile="patient-example.xml" description="a System.Quantity has no system either: the unit is a UCUM code or a calendar keyword (chat.fhir.org #fhirpath, (3 'mg').unit)"><expression invalid="semantic">(3 'mg').system</expression></test>
 		<test name="testQuantityUnitOnly1" testing="quantity units" inputfile="parameters-example-quantities.xml" description="a unit with no code (display text) is not the UCUM unit: no comparison, as for ="><expression>Parameters.parameter[4].value &gt; 5 'mg'</expression></test>
 		<test name="testQuantityUnitOnly2" testing="quantity units" inputfile="parameters-example-quantities.xml" description="... nor arithmetic"><expression>Parameters.parameter[4].value + 1 'mg'</expression></test>
 		<test name="testQuantityUnitOnly3" testing="quantity units" inputfile="parameters-example-quantities.xml"><expression>Parameters.parameter[4].value = 10 'mg'</expression></test>

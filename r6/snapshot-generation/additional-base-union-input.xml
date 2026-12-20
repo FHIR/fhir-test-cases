@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<StructureDefinition xmlns="http://hl7.org/fhir">
+  <id value="additional-base-union"/>
+  <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-additionalBase">
+    <valueCanonical value="http://hl7.org/fhir/tests/StructureDefinition/additional-base-union-ab"/>
+  </extension>
+  <url value="http://hl7.org/fhir/tests/StructureDefinition/additional-base-union"/>
+  <name value="AdditionalBaseUnion"/>
+  <status value="draft"/>
+  <description value="The profile and its additional base both state the same alias, constraint and mapping on Patient.name, and the same aggregation on Patient.generalPractitioner, and each states one of its own. The merged differential has each shared item once (not twice), the items of both, the value alternatives the two have in common (originalText), and no conflict for the aggregation."/>
+  <fhirVersion value="5.0.0"/>
+  <kind value="resource"/>
+  <abstract value="false"/>
+  <type value="Patient"/>
+  <baseDefinition value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+  <derivation value="constraint"/>
+  <differential>
+    <element>
+      <path value="Patient.name"/>
+      <alias value="Shared Alias"/>
+      <alias value="Profile Alias"/>
+      <constraint>
+        <key value="abu-1"/>
+        <severity value="error"/>
+        <human value="A name has a family name"/>
+        <expression value="family.exists()"/>
+      </constraint>
+      <constraint>
+        <key value="abu-2"/>
+        <severity value="error"/>
+        <human value="A name has a given name"/>
+        <expression value="given.exists()"/>
+      </constraint>
+      <mapping>
+        <identity value="rim"/>
+        <map value="name"/>
+      </mapping>
+      <mapping>
+        <identity value="v2"/>
+        <map value="XPN"/>
+      </mapping>
+    </element>
+    <element>
+      <path value="Patient.birthDate"/>
+      <valueAlternatives value="http://hl7.org/fhir/StructureDefinition/data-absent-reason"/>
+      <valueAlternatives value="http://hl7.org/fhir/StructureDefinition/originalText"/>
+    </element>
+    <element>
+      <path value="Patient.generalPractitioner"/>
+      <type>
+        <code value="Reference"/>
+        <aggregation value="referenced"/>
+        <aggregation value="bundled"/>
+      </type>
+    </element>
+  </differential>
+</StructureDefinition>
