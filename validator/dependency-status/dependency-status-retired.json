@@ -1,0 +1,130 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "dependency-status-retired",
+  "url": "http://test.fhir.org/r5/StructureDefinition/dependency-status-retired",
+  "version": "1.0.0",
+  "name": "DependencyStatusRetired",
+  "title": "Dependency status test profile (retired)",
+  "status": "retired",
+  "experimental": false,
+  "date": "2026-12-16",
+  "publisher": "FHIR test cases",
+  "description": "A profile that is retired, and depends on an extension of each status",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.extension",
+        "path": "Patient.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.extension:active",
+        "path": "Patient.extension",
+        "sliceName": "active",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://test.fhir.org/r5/StructureDefinition/dependency-status-ext-active"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Patient.extension:draft",
+        "path": "Patient.extension",
+        "sliceName": "draft",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://test.fhir.org/r5/StructureDefinition/dependency-status-ext-draft"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Patient.extension:retired",
+        "path": "Patient.extension",
+        "sliceName": "retired",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://test.fhir.org/r5/StructureDefinition/dependency-status-ext-retired"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Patient.extension:deprecated",
+        "path": "Patient.extension",
+        "sliceName": "deprecated",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://test.fhir.org/r5/StructureDefinition/dependency-status-ext-deprecated"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Patient.extension:withdrawn",
+        "path": "Patient.extension",
+        "sliceName": "withdrawn",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://test.fhir.org/r5/StructureDefinition/dependency-status-ext-withdrawn"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Patient.extension:experimental",
+        "path": "Patient.extension",
+        "sliceName": "experimental",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://test.fhir.org/r5/StructureDefinition/dependency-status-ext-experimental"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

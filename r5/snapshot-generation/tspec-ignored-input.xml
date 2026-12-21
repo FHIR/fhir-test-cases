@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StructureDefinition xmlns="http://hl7.org/fhir">
+  <id value="TSpecIgnoredRequest"/>
+  <url value="http://hl7.org/fhir/test/StructureDefinition/TSpecIgnoredRequest"/>
+  <name value="TSpecIgnoredRequest"/>
+  <title value="Type-specifiers that a profile can't make"/>
+  <status value="active"/>
+  <description value="A profile of the CDS Hooks Request whose type-specifiers are all ones that snapshot generation ignores"/>
+  <fhirVersion value="4.0.1"/>
+  <kind value="logical"/>
+  <abstract value="false"/>
+  <type value="http://hl7.org/fhir/tools/StructureDefinition/CDSHooksRequest"/>
+  <baseDefinition value="http://hl7.org/fhir/tools/StructureDefinition/CDSHooksRequest"/>
+  <derivation value="constraint"/>
+  <differential>
+    <element id="CDSHooksRequest">
+      <path value="CDSHooksRequest"/>
+    </element>
+    <element id="CDSHooksRequest.context">
+      <!-- a condition the base doesn't have -->
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'medication-prescribe'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/tools/StructureDefinition/CDSHookPatientViewContext"/>
+        </extension>
+      </extension>
+      <!-- a type that can't be found -->
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'patient-view'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/test/StructureDefinition/NoSuchContext"/>
+        </extension>
+      </extension>
+      <!-- a type that isn't derived from the base's type for the condition -->
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'order-sign'"/>
+        </extension>
+        <extension url="type">
+          <valueCode value="http://hl7.org/fhir/tools/StructureDefinition/CDSHookOrderSelectContext"/>
+        </extension>
+      </extension>
+      <!-- no type at all -->
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/type-specifier">
+        <extension url="condition">
+          <valueString value="%resource.hook = 'order-select'"/>
+        </extension>
+      </extension>
+      <path value="CDSHooksRequest.context"/>
+      <mustSupport value="true"/>
+    </element>
+  </differential>
+</StructureDefinition>

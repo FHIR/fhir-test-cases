@@ -1,0 +1,2001 @@
+{
+  "description": "Test cases for VCL (ValueSet Compose Language) parsers: each is an expression, and the ValueSet.compose it is, or error (it is not valid VCL). implicitUrls: implicit value set URLs, and the VCL each is, or error (it isn't validly percent-encoded). See readme.md for the rules",
+  "spec": "https://build.fhir.org/ig/FHIR/ig-guidance/en/vcl.html",
+  "cases": [
+    {
+      "name": "code",
+      "description": "a single code (no system)",
+      "vcl": "B",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "concept": [
+              {
+                "code": "B"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "code-no-system",
+      "description": "a code with no system, and no default system: a compose can't hold it",
+      "vcl": "B",
+      "error": true
+    },
+    {
+      "name": "filter-no-system",
+      "description": "a filter with no system, and no default system",
+      "vcl": "p=x",
+      "error": true
+    },
+    {
+      "name": "star-no-system",
+      "description": "* with no system, and no default system",
+      "vcl": "*",
+      "error": true
+    },
+    {
+      "name": "vs-no-system",
+      "description": "a value set needs no system",
+      "vcl": "^http://example.org/fhir/ValueSet/x",
+      "compose": {
+        "include": [
+          {
+            "valueSet": [
+              "http://example.org/fhir/ValueSet/x"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "code-quoted",
+      "description": "a quoted code: the same code",
+      "vcl": "\"B\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "concept": [
+              {
+                "code": "B"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "code-quoted-dot",
+      "description": "a code with a character outside a simple code, quoted",
+      "vcl": "\"B.123\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "concept": [
+              {
+                "code": "B.123"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "code-quoted-escapes",
+      "description": "in a quoted value, \\\" is \" and \\\\ is \\",
+      "vcl": "\"a\\\"b\\\\c\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "concept": [
+              {
+                "code": "a\"b\\c"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "code-quoted-bad-escape",
+      "description": "only \" and \\ can be escaped",
+      "vcl": "\"a\\xb\"",
+      "error": true
+    },
+    {
+      "name": "code-quoted-unterminated",
+      "description": "a quoted value needs its closing \"",
+      "vcl": "\"abc",
+      "error": true
+    },
+    {
+      "name": "code-quoted-empty",
+      "description": "an empty quoted code",
+      "vcl": "\"\"",
+      "error": true
+    },
+    {
+      "name": "code-dash",
+      "description": "a simple code can contain - and _",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)in-progress",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "in-progress"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "code-dash-not-minus",
+      "description": "the lexer takes the longest match: A-B is one code, not A minus B",
+      "vcl": "A-B",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "concept": [
+              {
+                "code": "A-B"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "minus-spaced",
+      "description": "with a space, - is an exclusion",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)male - (http://hl7.org/fhir/administrative-gender)female",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          }
+        ],
+        "exclude": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "female"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "whitespace",
+      "description": "spaces and tabs between tokens are ignored",
+      "vcl": "(http://hl7.org/fhir/administrative-gender) ( male ; female )",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              },
+              {
+                "code": "female"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "whitespace-tab",
+      "description": "a tab is white space too",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)\tmale",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "newline",
+      "description": "newlines are not allowed",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)male\n;female",
+      "error": true
+    },
+    {
+      "name": "empty",
+      "description": "an empty expression",
+      "vcl": "",
+      "error": true
+    },
+    {
+      "name": "unexpected-character",
+      "description": "& is not in VCL (outside a URI or a quoted value)",
+      "vcl": "A&B",
+      "error": true
+    },
+    {
+      "name": "unbalanced",
+      "description": "a ( needs its )",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(male;female",
+      "error": true
+    },
+    {
+      "name": "extra-close",
+      "description": "a ) that closes nothing",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)male)",
+      "error": true
+    },
+    {
+      "name": "mixed-operators",
+      "description": "mixing ; and , at one level needs brackets",
+      "vcl": "A;B,C",
+      "error": true
+    },
+    {
+      "name": "mixed-minus",
+      "description": "mixing ; and - at one level needs brackets",
+      "vcl": "A;B - C",
+      "error": true
+    },
+    {
+      "name": "uri-urn",
+      "description": "a urn: URI",
+      "vcl": "(urn:iso:std:iso:4217)USD",
+      "compose": {
+        "include": [
+          {
+            "system": "urn:iso:std:iso:4217",
+            "concept": [
+              {
+                "code": "USD"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "uri-urn-oid",
+      "description": "a urn:oid: URI",
+      "vcl": "(urn:oid:2.16.840.1.113883.6.238)2054-5",
+      "compose": {
+        "include": [
+          {
+            "system": "urn:oid:2.16.840.1.113883.6.238",
+            "concept": [
+              {
+                "code": "2054-5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "uri-port",
+      "description": "a URI with a port",
+      "vcl": "(http://example.org:8080/cs)a",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org:8080/cs",
+            "concept": [
+              {
+                "code": "a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "uri-query",
+      "description": "a URI with a query (=)",
+      "vcl": "^http://snomed.info/sct?fhir_vs=refset/123",
+      "compose": {
+        "include": [
+          {
+            "valueSet": [
+              "http://snomed.info/sct?fhir_vs=refset/123"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "uri-version",
+      "description": "uri|version: the version",
+      "vcl": "(http://loinc.org|2.80)10007-3",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "version": "2.80",
+            "concept": [
+              {
+                "code": "10007-3"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "uri-version-snomed",
+      "description": "a SNOMED CT version is a URI",
+      "vcl": "(http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20240701)22298006",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20240701",
+            "concept": [
+              {
+                "code": "22298006"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "uri-ends-at-semicolon",
+      "description": "a URI ends at ; (so two value sets, not one URI)",
+      "vcl": "^http://example.org/vs1;^http://example.org/vs2",
+      "compose": {
+        "include": [
+          {
+            "valueSet": [
+              "http://example.org/vs1"
+            ]
+          },
+          {
+            "valueSet": [
+              "http://example.org/vs2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "uri-ends-at-comma",
+      "description": "a URI ends at , (so both value sets)",
+      "vcl": "^http://example.org/vs1,^http://example.org/vs2",
+      "compose": {
+        "include": [
+          {
+            "valueSet": [
+              "http://example.org/vs1",
+              "http://example.org/vs2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "version-ends-at-semicolon",
+      "description": "a version ends at ;",
+      "vcl": "^http://example.org/vs1|1.0;^http://example.org/vs2",
+      "compose": {
+        "include": [
+          {
+            "valueSet": [
+              "http://example.org/vs1|1.0"
+            ]
+          },
+          {
+            "valueSet": [
+              "http://example.org/vs2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "uri-ends-at-brace",
+      "description": "a URI at the end of a filter list ends at the '}'",
+      "vcl": "{q=1, p^http://x/vs}.c",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "filter": [
+              {
+                "property": "c",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "http://fhir.org/VCL?v1=%28http%3A%2F%2Fexample.org%2Ffhir%2FCodeSystem%2Fvcl%29%28q%3D1%2Cp%5Ehttp%3A%2F%2Fx%2Fvs%29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "version-ends-at-brace",
+      "description": "a version at the end of a filter list ends at the '}'",
+      "vcl": "{q=1, p^http://x/vs|1.0}.c",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "filter": [
+              {
+                "property": "c",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "http://fhir.org/VCL?v1=%28http%3A%2F%2Fexample.org%2Ffhir%2FCodeSystem%2Fvcl%29%28q%3D1%2Cp%5Ehttp%3A%2F%2Fx%2Fvs%7C1.0%29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "uri-stray-brace",
+      "description": "a '}' after a URI is not part of it",
+      "vcl": "p^http://x/vs}",
+      "error": true
+    },
+    {
+      "name": "uri-no-scheme",
+      "description": "a URI needs a scheme",
+      "vcl": "(//example.org/cs)a",
+      "error": true
+    },
+    {
+      "name": "or",
+      "description": "a union of codes, in the same (no) system: one include",
+      "vcl": "A;B",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "concept": [
+              {
+                "code": "A"
+              },
+              {
+                "code": "B"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "or-bracketed",
+      "description": "the same, in brackets",
+      "vcl": "(A;B)",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "concept": [
+              {
+                "code": "A"
+              },
+              {
+                "code": "B"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "or-codes",
+      "description": "a union of codes in a system: one include",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(male;female)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              },
+              {
+                "code": "female"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "or-spec-statuses",
+      "description": "from the spec: four codes",
+      "vcl": "(in-progress;aborted;completed;entered-in-error)",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "concept": [
+              {
+                "code": "in-progress"
+              },
+              {
+                "code": "aborted"
+              },
+              {
+                "code": "completed"
+              },
+              {
+                "code": "entered-in-error"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "or-systems",
+      "description": "codes in two systems: two includes",
+      "vcl": "(http://hl7.org/fhir/paymentstatus)paid;(http://hl7.org/fhir/payeetype)provider",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/paymentstatus",
+            "concept": [
+              {
+                "code": "paid"
+              }
+            ]
+          },
+          {
+            "system": "http://hl7.org/fhir/payeetype",
+            "concept": [
+              {
+                "code": "provider"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "or-filters",
+      "description": "a union of filters: an include each",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)concept<<male;(http://hl7.org/fhir/administrative-gender)concept<<female",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-a",
+                "value": "male"
+              }
+            ]
+          },
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-a",
+                "value": "female"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "or-code-and-filter",
+      "description": "a union of a code and a filter: an include each",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(male;concept<<female)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          },
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-a",
+                "value": "female"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "or-spec-loinc-snomed-cpt",
+      "description": "from the spec: codes in three systems",
+      "vcl": "(http://loinc.org)(41995-2;4548-4);(http://snomed.info/sct)(365845005;165679005);(http://www.ama-assn.org/go/cpt)(83036;3044F)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "41995-2"
+              },
+              {
+                "code": "4548-4"
+              }
+            ]
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              {
+                "code": "365845005"
+              },
+              {
+                "code": "165679005"
+              }
+            ]
+          },
+          {
+            "system": "http://www.ama-assn.org/go/cpt",
+            "concept": [
+              {
+                "code": "83036"
+              },
+              {
+                "code": "3044F"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "star",
+      "description": "(system)* is all of the system: an include with just the system",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)*",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender"
+          }
+        ]
+      }
+    },
+    {
+      "name": "star-bracketed",
+      "description": "the same, in brackets",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(*)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender"
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-filters",
+      "description": "an intersection of filters: one include, both filters",
+      "vcl": "(http://loinc.org)COMPONENT=LP212516-1,PROPERTY=LP6817-3",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "filter": [
+              {
+                "property": "COMPONENT",
+                "op": "=",
+                "value": "LP212516-1"
+              },
+              {
+                "property": "PROPERTY",
+                "op": "=",
+                "value": "LP6817-3"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-filters-spaced",
+      "description": "from the spec: with spaces, and a quoted value",
+      "vcl": "prop1 = B , prop2 = \"C\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "filter": [
+              {
+                "property": "prop1",
+                "op": "=",
+                "value": "B"
+              },
+              {
+                "property": "prop2",
+                "op": "=",
+                "value": "C"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-code-filter",
+      "description": "a code and a filter: one include with both (the code, if it passes the filter)",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(male,inactive=false)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ],
+            "filter": [
+              {
+                "property": "inactive",
+                "op": "=",
+                "value": "false"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-star-code",
+      "description": "all of the system and a code: the code",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(*,male)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-system-vs",
+      "description": "a system and a value set: one include with both (the codes of the system in the value set)",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)*,^http://hl7.org/fhir/ValueSet/x",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "valueSet": [
+              "http://hl7.org/fhir/ValueSet/x"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-codes-common",
+      "description": "two lists of codes: the codes in both",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)((male;female),(male;other))",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-codes-disjoint",
+      "description": "two codes: nothing in common, so the second is an implicit value set (an include can't be empty)",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(male,female)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ],
+            "valueSet": [
+              "http://fhir.org/VCL?v1=%28http%3A%2F%2Fhl7.org%2Ffhir%2Fadministrative-gender%29%28female%29"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-scope-first-only",
+      "description": "a system applies to the sub-expression after it only: the filter has none, and joins the include",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)male,inactive=false",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ],
+            "filter": [
+              {
+                "property": "inactive",
+                "op": "=",
+                "value": "false"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-systems",
+      "description": "parts in two systems: the second is an implicit value set",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)male,(http://example.org/other)x",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ],
+            "valueSet": [
+              "http://fhir.org/VCL?v1=%28http%3A%2F%2Fexample.org%2Fother%29x"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-implicit-no-system",
+      "description": "a union in an intersection is an implicit value set: the scope of another part of the intersection isn't its system, so it has none",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)male,(concept<<male;concept<<female)",
+      "error": true
+    },
+    {
+      "name": "default-system-version",
+      "description": "a default system with a version",
+      "vcl": "male;(http://example.org/other)x",
+      "system": "http://hl7.org/fhir/administrative-gender|5.0.0",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "version": "5.0.0",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          },
+          {
+            "system": "http://example.org/other",
+            "concept": [
+              {
+                "code": "x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-of-or",
+      "description": "a union of filters inside an intersection: an implicit value set",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)((concept<<male;concept<<female),inactive=false)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "filter": [
+              {
+                "property": "inactive",
+                "op": "=",
+                "value": "false"
+              }
+            ],
+            "valueSet": [
+              "http://fhir.org/VCL?v1=%28http%3A%2F%2Fhl7.org%2Ffhir%2Fadministrative-gender%29%28concept%3C%3Cmale%3Bconcept%3C%3Cfemale%29"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "and-of-or-codes",
+      "description": "a union of codes inside an intersection: the codes, with the filter",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)((male;female),concept<<male)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              },
+              {
+                "code": "female"
+              }
+            ],
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-a",
+                "value": "male"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "minus",
+      "description": "an exclusion at the top: compose.exclude",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)* - (http://hl7.org/fhir/administrative-gender)male",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender"
+          }
+        ],
+        "exclude": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "minus-bracketed",
+      "description": "the same, in brackets",
+      "vcl": "((http://hl7.org/fhir/administrative-gender)*)-((http://hl7.org/fhir/administrative-gender)male)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender"
+          }
+        ],
+        "exclude": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "minus-or",
+      "description": "excluding a union of codes",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)* - (http://hl7.org/fhir/administrative-gender)(male;female)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender"
+          }
+        ],
+        "exclude": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              },
+              {
+                "code": "female"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "minus-spec-vs",
+      "description": "from the spec: one value set, but another",
+      "vcl": "(^http://csiro.au/fhir/ValueSet/selfimport)-(^http://csiro.au/fhir/ValueSet/selfexcludeA)",
+      "compose": {
+        "include": [
+          {
+            "valueSet": [
+              "http://csiro.au/fhir/ValueSet/selfimport"
+            ]
+          }
+        ],
+        "exclude": [
+          {
+            "valueSet": [
+              "http://csiro.au/fhir/ValueSet/selfexcludeA"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "minus-spec-complex",
+      "description": "from the spec: a union, less a code",
+      "vcl": "((http://snomed.info/sct)concept<<17311000168105;(http://snomed.info/sct)(61796011000036105;923929011000036103);(http://loinc.org)ancestor=LP185676-6)-((http://loinc.org)76573-5)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-a",
+                "value": "17311000168105"
+              }
+            ]
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              {
+                "code": "61796011000036105"
+              },
+              {
+                "code": "923929011000036103"
+              }
+            ]
+          },
+          {
+            "system": "http://loinc.org",
+            "filter": [
+              {
+                "property": "ancestor",
+                "op": "=",
+                "value": "LP185676-6"
+              }
+            ]
+          }
+        ],
+        "exclude": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "76573-5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "minus-in-or",
+      "description": "an exclusion inside a union: an implicit value set (it can't be compose.exclude, which would take male from the first part too)",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(male;female);((http://hl7.org/fhir/administrative-gender)* - (http://hl7.org/fhir/administrative-gender)male)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              },
+              {
+                "code": "female"
+              }
+            ]
+          },
+          {
+            "valueSet": [
+              "http://fhir.org/VCL?v1=%28%28http%3A%2F%2Fhl7.org%2Ffhir%2Fadministrative-gender%29%2A%29-%28%28http%3A%2F%2Fhl7.org%2Ffhir%2Fadministrative-gender%29male%29"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "minus-in-and",
+      "description": "an exclusion inside an intersection: an implicit value set",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)*,((http://hl7.org/fhir/administrative-gender)* - (http://hl7.org/fhir/administrative-gender)male)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "valueSet": [
+              "http://fhir.org/VCL?v1=%28%28http%3A%2F%2Fhl7.org%2Ffhir%2Fadministrative-gender%29%2A%29-%28%28http%3A%2F%2Fhl7.org%2Ffhir%2Fadministrative-gender%29male%29"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "minus-of-minus",
+      "description": "excluding an exclusion: the excluded part is an implicit value set",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)* - ((http://hl7.org/fhir/administrative-gender)* - (http://hl7.org/fhir/administrative-gender)male)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender"
+          }
+        ],
+        "exclude": [
+          {
+            "valueSet": [
+              "http://fhir.org/VCL?v1=%28%28http%3A%2F%2Fhl7.org%2Ffhir%2Fadministrative-gender%29%2A%29-%28%28http%3A%2F%2Fhl7.org%2Ffhir%2Fadministrative-gender%29male%29"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "scope-carries-in",
+      "description": "a system carries into brackets inside its sub-expression",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(male;(other;unknown))",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              },
+              {
+                "code": "other"
+              },
+              {
+                "code": "unknown"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "scope-override",
+      "description": "a system inside overrides it",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(male;(http://example.org/other)x)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          },
+          {
+            "system": "http://example.org/other",
+            "concept": [
+              {
+                "code": "x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "scope-bracketed-filter",
+      "description": "a system applies to a bracketed filter",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(concept<<male)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-a",
+                "value": "male"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "scope-minus",
+      "description": "a system over an exclusion applies to both sides",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(* - male)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender"
+          }
+        ],
+        "exclude": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "scope-not-sideways",
+      "description": "a system applies to its own sub-expression only: female has none",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)male;female",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ]
+          },
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "concept": [
+              {
+                "code": "female"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "scope-not-sideways-no-system",
+      "description": "a scope applies to the one sub-expression after it: with no default system, the second code has no system",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)male;female",
+      "error": true
+    },
+    {
+      "name": "vs",
+      "description": "a value set",
+      "vcl": "^http://hl7.org/fhir/ValueSet/payeetype",
+      "compose": {
+        "include": [
+          {
+            "valueSet": [
+              "http://hl7.org/fhir/ValueSet/payeetype"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "vs-bracketed",
+      "description": "a value set, its URI in brackets",
+      "vcl": "^(http://hl7.org/fhir/ValueSet/payeetype)",
+      "compose": {
+        "include": [
+          {
+            "valueSet": [
+              "http://hl7.org/fhir/ValueSet/payeetype"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "vs-version",
+      "description": "a value set, with a version",
+      "vcl": "^http://hl7.org/fhir/ValueSet/payeetype|4.0.1",
+      "compose": {
+        "include": [
+          {
+            "valueSet": [
+              "http://hl7.org/fhir/ValueSet/payeetype|4.0.1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "vs-in-system",
+      "description": "a value set in a system: the codes of the system in the value set",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)^http://hl7.org/fhir/ValueSet/x",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "valueSet": [
+              "http://hl7.org/fhir/ValueSet/x"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-equals",
+      "description": "=",
+      "vcl": "(http://loinc.org)COMPONENT=LP15653-6",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "filter": [
+              {
+                "property": "COMPONENT",
+                "op": "=",
+                "value": "LP15653-6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-is-a",
+      "description": "<< is-a",
+      "vcl": "(http://snomed.info/sct)concept<<17311000168105",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-a",
+                "value": "17311000168105"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-is-not-a",
+      "description": "~<< is-not-a",
+      "vcl": "(http://snomed.info/sct)concept~<<929360061000036106",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-not-a",
+                "value": "929360061000036106"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-descendent-of",
+      "description": "< descendent-of",
+      "vcl": "(http://snomed.info/sct)concept<17311000168105",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "descendent-of",
+                "value": "17311000168105"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-regex",
+      "description": "/ regex, a quoted value",
+      "vcl": "(http://loinc.org)COMPONENT/\".*Dichloroethane.*\"",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "filter": [
+              {
+                "property": "COMPONENT",
+                "op": "regex",
+                "value": ".*Dichloroethane.*"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-regex-escaped",
+      "description": "a regex with an escaped \\",
+      "vcl": "code/\"A[0-9]*\\\\.9\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "filter": [
+              {
+                "property": "code",
+                "op": "regex",
+                "value": "A[0-9]*\\.9"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-regex-unquoted",
+      "description": "a regex must be quoted",
+      "vcl": "code/abc",
+      "error": true
+    },
+    {
+      "name": "filter-regex-empty",
+      "description": "an empty regex: the filter would have no value",
+      "vcl": "(http://s)p/\"\"",
+      "error": true
+    },
+    {
+      "name": "filter-in-codes",
+      "description": "^ in a list of codes",
+      "vcl": "(http://loinc.org)parent^{LP46821-2,LP259418-4}",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "filter": [
+              {
+                "property": "parent",
+                "op": "in",
+                "value": "LP46821-2,LP259418-4"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-in-uri",
+      "description": "^ in a value set",
+      "vcl": "has_ingredient^http://acme.com/VS/controlled",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "filter": [
+              {
+                "property": "has_ingredient",
+                "op": "in",
+                "value": "http://acme.com/VS/controlled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-in-filters",
+      "description": "^ in the codes a filter list selects: an implicit value set",
+      "vcl": "(http://snomed.info/sct)consists_of^{has_ingredient=1886}",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "consists_of",
+                "op": "in",
+                "value": "http://fhir.org/VCL?v1=%28http%3A%2F%2Fsnomed.info%2Fsct%29%28has_ingredient%3D1886%29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-in-one-code",
+      "description": "a list of codes has at least two",
+      "vcl": "parent^{LP46821-2}",
+      "error": true
+    },
+    {
+      "name": "filter-not-in",
+      "description": "~^ not-in",
+      "vcl": "(http://loinc.org)parent~^{LP46821-2,LP259418-4}",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "filter": [
+              {
+                "property": "parent",
+                "op": "not-in",
+                "value": "LP46821-2,LP259418-4"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-generalizes",
+      "description": ">> generalizes",
+      "vcl": "(http://snomed.info/sct)concept>>17311000168105",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "generalizes",
+                "value": "17311000168105"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-child-of",
+      "description": "<! child-of",
+      "vcl": "(http://snomed.info/sct)concept<!17311000168105",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "child-of",
+                "value": "17311000168105"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-descendent-leaf",
+      "description": "!!< descendent-leaf",
+      "vcl": "(http://snomed.info/sct)concept!!<17311000168105",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "descendent-leaf",
+                "value": "17311000168105"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-exists",
+      "description": "? exists",
+      "vcl": "ingredient?true",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "filter": [
+              {
+                "property": "ingredient",
+                "op": "exists",
+                "value": "true"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-exists-false",
+      "description": "? exists, false",
+      "vcl": "ingredient?false",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "filter": [
+              {
+                "property": "ingredient",
+                "op": "exists",
+                "value": "false"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-exists-other",
+      "description": "? takes only true or false",
+      "vcl": "ingredient?maybe",
+      "error": true
+    },
+    {
+      "name": "filter-quoted-value",
+      "description": "a quoted value",
+      "vcl": "concept<<\"_ActNoImmunizationReason\"",
+      "system": "http://example.org/fhir/CodeSystem/vcl",
+      "compose": {
+        "include": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/vcl",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-a",
+                "value": "_ActNoImmunizationReason"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-quoted-value-empty",
+      "description": "an empty quoted value",
+      "vcl": "p=\"\"",
+      "error": true
+    },
+    {
+      "name": "filter-quoted-property-empty",
+      "description": "an empty quoted property",
+      "vcl": "\"\"=x",
+      "error": true
+    },
+    {
+      "name": "of-code",
+      "description": "of: the values of a property of a code",
+      "vcl": "(http://snomed.info/sct)panadol.contains",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "contains",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "panadol"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "of-codes",
+      "description": "of: of a list of codes",
+      "vcl": "(http://snomed.info/sct){a,b}.contains",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "contains",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "a,b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "of-star",
+      "description": "of: of all codes",
+      "vcl": "(http://snomed.info/sct)*.contains",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "contains",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "*"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "of-filters",
+      "description": "of: of the codes a filter list selects: an implicit value set",
+      "vcl": "(http://snomed.info/sct){concept<<panadol}.contains",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "filter": [
+              {
+                "property": "contains",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "http://fhir.org/VCL?v1=%28http%3A%2F%2Fsnomed.info%2Fsct%29%28concept%3C%3Cpanadol%29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "of-uri",
+      "description": "of, with a URI: the URI ends before ' .'",
+      "vcl": "(http://t)(http://a/vs .p)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://t",
+            "filter": [
+              {
+                "property": "p",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "http://a/vs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "of-uri-version",
+      "description": "of, with a URI and a version: the version ends before ' .'",
+      "vcl": "(http://t)(http://a/vs|2.0 .p)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://t",
+            "filter": [
+              {
+                "property": "p",
+                "op": "=",
+                "_op": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/6.0/StructureDefinition/extension-ValueSet.compose.include.filter.op",
+                      "valueCode": "of"
+                    }
+                  ]
+                },
+                "value": "http://a/vs|2.0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "of-uri-implicit",
+      "description": "of, with a URI, in an implicit value set: written with a space before the '.', so that it parses back",
+      "vcl": "(http://s)x,(http://t)(http://a/vs .p)",
+      "compose": {
+        "include": [
+          {
+            "system": "http://s",
+            "concept": [
+              {
+                "code": "x"
+              }
+            ],
+            "valueSet": [
+              "http://fhir.org/VCL?v1=%28http%3A%2F%2Ft%29http%3A%2F%2Fa%2Fvs%20.p"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "implicit-encoding-unicode",
+      "description": "a non-ASCII character is percent-encoded as UTF-8",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(male,\"männlich\")",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ],
+            "valueSet": [
+              "http://fhir.org/VCL?v1=%28http%3A%2F%2Fhl7.org%2Ffhir%2Fadministrative-gender%29%28%22m%C3%A4nnlich%22%29"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "implicit-encoding-reserved",
+      "description": "only A-Z a-z 0-9 - . _ ~ are left as they are: ! ' and * are encoded",
+      "vcl": "(http://hl7.org/fhir/administrative-gender)(male,\"a!'*~b\")",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              {
+                "code": "male"
+              }
+            ],
+            "valueSet": [
+              "http://fhir.org/VCL?v1=%28http%3A%2F%2Fhl7.org%2Ffhir%2Fadministrative-gender%29%28%22a%21%27%2A~b%22%29"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "implicitUrls": [
+    {
+      "name": "implicit-url-percent-alone",
+      "description": "'%' with nothing after it",
+      "url": "http://fhir.org/VCL?v1=a%",
+      "error": true
+    },
+    {
+      "name": "implicit-url-percent-one-digit",
+      "description": "'%' with one hex digit",
+      "url": "http://fhir.org/VCL?v1=a%2",
+      "error": true
+    },
+    {
+      "name": "implicit-url-percent-not-hex",
+      "description": "'%' and two characters that aren't hex digits",
+      "url": "http://fhir.org/VCL?v1=%zz",
+      "error": true
+    },
+    {
+      "name": "implicit-url-percent-minus",
+      "description": "'%' and a sign: not a hex digit",
+      "url": "http://fhir.org/VCL?v1=%-1",
+      "error": true
+    },
+    {
+      "name": "implicit-url-percent-plus",
+      "description": "'%' and a sign: not a hex digit",
+      "url": "http://fhir.org/VCL?v1=a%+Fb",
+      "error": true
+    },
+    {
+      "name": "implicit-url-bad-utf8",
+      "description": "bytes that aren't UTF-8 (the start of a two byte character, on its own)",
+      "url": "http://fhir.org/VCL?v1=%C3",
+      "error": true
+    },
+    {
+      "name": "implicit-url-utf8",
+      "description": "a character outside the BMP, percent-encoded",
+      "url": "http://fhir.org/VCL?v1=%22%F0%9F%98%80%22",
+      "vcl": "\"😀\""
+    },
+    {
+      "name": "implicit-url-literal-non-bmp",
+      "description": "a character outside the BMP, not percent-encoded",
+      "url": "http://fhir.org/VCL?v1=%22😀%22",
+      "vcl": "\"😀\""
+    },
+    {
+      "name": "implicit-url-plus",
+      "description": "'+' is a plus, not a space",
+      "url": "http://fhir.org/VCL?v1=a+b",
+      "vcl": "a+b"
+    },
+    {
+      "name": "implicit-url-reserved",
+      "description": "reserved characters, percent-encoded",
+      "url": "http://fhir.org/VCL?v1=%28http%3A%2F%2Floinc.org%29%28a%3Bb%29",
+      "vcl": "(http://loinc.org)(a;b)"
+    }
+  ]
+}

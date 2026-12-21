@@ -1,0 +1,46 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "sd-type-specifier-not-in-base",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/sd-type-specifier-not-in-base",
+  "version": "1.0.0",
+  "name": "TestBundleWithTypeSpecifier",
+  "title": "Test profile: a type-specifier where the base has none",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-16",
+  "publisher": "FHIR Project",
+  "description": "A profile of Bundle that puts a type-specifier on Bundle.entry.resource. Bundle has no type-specifiers, so a profile of it can't have any",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Bundle",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Bundle",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Bundle",
+        "path": "Bundle"
+      },
+      {
+        "id": "Bundle.entry.resource",
+        "path": "Bundle.entry.resource",
+        "extension": [
+          {
+            "extension": [
+              {
+                "url": "condition",
+                "valueString": "%resource.type = 'document'"
+              },
+              {
+                "url": "type",
+                "valueCode": "http://hl7.org/fhir/StructureDefinition/Composition"
+              }
+            ],
+            "url": "http://hl7.org/fhir/tools/StructureDefinition/type-specifier"
+          }
+        ]
+      }
+    ]
+  }
+}

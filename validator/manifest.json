@@ -268,6 +268,7 @@
             },
             {
               "name": "bundle-duplicate-id",
+              "multi-mode": true,
               "file": "bundle-duplicate-id.json",
               "java": "java/R4.bundle-duplicate-id-base.json",
               "firely-sdk-current": "firely-sdk-current/R4.bundle-duplicate-id-base.json",
@@ -1287,6 +1288,54 @@
                   ]
                 }
               }
+            },
+            {
+              "name": "cdshooks-crd-request-type-spec-fixed",
+              "tags": [
+                "type-specifier"
+              ],
+              "file": "cdshooks/crd-service-request.json",
+              "description": "Da Vinci CRD's order-sign request example, against CRDHooksRequest with its type-specifier urls corrected: context is CRDOrderSignContext, so draftOrders is validated against profile-bundle-request, and its second entry, which has no fullUrl, is an error (prefetch and the CRD extensions left out of the example, and that fullUrl taken out)",
+              "packages": [
+                "hl7.fhir.uv.tools"
+              ],
+              "logical": {
+                "supporting": [
+                  "cdshooks/crd/StructureDefinition-profile-bundle-base.json",
+                  "cdshooks/crd/StructureDefinition-profile-bundle-request.json",
+                  "cdshooks/crd/StructureDefinition-CRDAppointmentBookContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderDispatchContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSelectContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSignContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDHooksRequest-fixed.xml"
+                ],
+                "format": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksRequest",
+                "java": "java/R4.cdshooks-crd-request-type-spec-fixed-logical.json"
+              }
+            },
+            {
+              "name": "cdshooks-crd-request-type-spec-unfixed",
+              "tags": [
+                "type-specifier"
+              ],
+              "file": "cdshooks/crd-service-request.json",
+              "description": "The same, against CRDHooksRequest as CRD has it (davnci-crd and other wrong urls, under a url of its own here): its type-specifiers are ignored, with warnings, and context is the tools IG's CDSHookOrderSignContext, so the missing fullUrl isn't reported",
+              "packages": [
+                "hl7.fhir.uv.tools"
+              ],
+              "logical": {
+                "supporting": [
+                  "cdshooks/crd/StructureDefinition-profile-bundle-base.json",
+                  "cdshooks/crd/StructureDefinition-profile-bundle-request.json",
+                  "cdshooks/crd/StructureDefinition-CRDAppointmentBookContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderDispatchContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSelectContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDOrderSignContext.json",
+                  "cdshooks/crd/StructureDefinition-CRDHooksRequest-unfixed.xml"
+                ],
+                "format": "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksRequest-unfixed",
+                "java": "java/R4.cdshooks-crd-request-type-spec-unfixed-logical.json"
+              }
             }
           ]
         }
@@ -1304,6 +1353,9 @@
               "file": "bundle-signed-good.json",
               "certificate": "certs/ig.jwk.json",
               "description": "Basic bundle Signature Check",
+              "tags": [
+                "signatures"
+              ],
               "java": "java/R4.bundle-signed-good-base.json"
             },
             {
@@ -1311,72 +1363,534 @@
               "file": "bundle-signed-good.xml",
               "certificate": "certs/ig.jwk.json",
               "description": "Basic bundle Signature Check but using XML",
+              "tags": [
+                "signatures"
+              ],
               "java": "java/R4.bundle-signed-good-xml-base.json"
             },
             {
               "name": "bundle-signed-nob64",
               "file": "bundle-signed-nob64.json",
               "description": "Basic bundle Signature Check - but content is not base64ed",
+              "tags": [
+                "signatures"
+              ],
               "java": "java/R4.bundle-signed-nob64-base.json"
             },
             {
               "name": "bundle-sig-2",
               "file": "bundle-sig-2.json",
               "description": "More signature checking",
+              "tags": [
+                "signatures"
+              ],
               "java": "java/R4.bundle-sig-2-base.json"
             },
             {
               "name": "bundle-sign-xml",
               "file": "bundle-sign-xml.xml",
               "description": "DigSig signature checking",
+              "tags": [
+                "signatures"
+              ],
               "java": "java/R4.bundle-sign-xml-base.json"
             },
             {
               "name": "signatures-example-1",
               "file": "signatures/example-1.json",
               "description": "DigSig signature checking",
+              "tags": [
+                "signatures"
+              ],
               "java": "java/R4.signatures-example-1-base.json"
             },
             {
               "name": "signatures-parameters-example",
               "file": "signatures/parameters-example.json",
               "description": "Check signature wrapped in a bundle",
+              "tags": [
+                "signatures"
+              ],
               "java": "java/R4.signatures-parameters-example-base.json"
             },
             {
               "name": "signatures-example-2",
               "file": "signatures/example-2.json",
               "description": "DigSig signature checking",
+              "tags": [
+                "signatures"
+              ],
               "java": "java/R4.signatures-example-2-base.json"
-            },
-            {
-              "name": "sig-example-r6-json",
-              "file": "signatures/example-r6-json.json",
-              "description": "DigSig signature checking using R6 method (pre-adopt)",
-              "java": "java/R4.sig-example-r6-json-base.json"
             },
             {
               "name": "sig-time-example",
               "file": "signatures/sig-time-example.json",
               "description": "bug report - issue 2385 - time formattting issue",
+              "tags": [
+                "signatures"
+              ],
               "java": "java/R4.sig-time-example-base.json"
             },
             {
               "name": "sig-xhtml-example",
               "file": "signatures/sig-xhtml-example.json",
               "description": "bug report - issue 2385 - xhtml formattting issue",
+              "tags": [
+                "signatures"
+              ],
               "java": "java/R4.sig-xhtml-example-base.json"
-            },
-            {
-              "name": "sig-example-r6-xml",
-              "file": "signatures/example-r6-xml.xml",
-              "description": "DigSig signature checking using R6 method (pre-adopt)",
-              "java": "java/R4.sig-example-r6-xml-base.json"
             },
             {
               "name": "sig-bundle.json",
               "file": "signatures/sig-bundle.json",
+              "tags": [
+                "signatures"
+              ],
               "java": "java/R4.sig-bundle.json-base.json"
+            },
+            {
+              "name": "sig-ips-counter-signed",
+              "file": "signatures/ips-counter-signed.json",
+              "certificate": "certs/ips-signing.jwks.json",
+              "description": "R6 signatures (pre-adopted) on an R4 IPS document, as FHIRsmith makes them: a user's signature (Review Signature, EC P-256, by kid) and the system's counter-signature, which also targets the user's Provenance. Signed over json#document, leaving out the signing Provenances' whole entries; the narrative has non-breaking spaces (RFC 8785 escaping)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-counter-signed-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-kid",
+              "file": "signatures/ips-ed25519-kid.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "An IPS document signed with an Ed25519 key, alg Ed25519 (RFC 9864), the key found by kid in a JWKS file",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-ed25519-kid-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-eddsa",
+              "file": "signatures/ips-ed25519-eddsa.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "As sig-ips-ed25519-kid, but the header says alg EdDSA, which RFC 9864 deprecates: still valid, with a hint",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-ed25519-eddsa-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-x5c",
+              "file": "signatures/ips-ed25519-x5c.json",
+              "description": "As sig-ips-ed25519-kid, but the key comes from a self-signed Ed25519 certificate in the header (x5c), not a kid",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-ed25519-x5c-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-changed",
+              "file": "signatures/ips-ed25519-changed.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "As sig-ips-ed25519-kid, but the patient's birth date has been changed since it was signed: the signature fails",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-ed25519-changed-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-added-provenance",
+              "file": "signatures/ips-ed25519-added-provenance.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "As sig-ips-ed25519-kid, but with a Provenance entry added after signing: it targets the Bundle ('#/') and has no signature. Signatures leave out the entries holding signing Provenances, so the signature still verifies; both left-out entries are reported (information), so the user knows what isn't covered",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-ed25519-added-provenance-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-occurred-mismatch",
+              "file": "signatures/ips-ed25519-occurred-mismatch.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "As sig-ips-ed25519-kid, but the signing Provenance's occurredDateTime is 10 minutes after the time in the signature (sigT). The Provenance isn't part of what is signed, so the signature still verifies, but the times must agree: an error",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-ed25519-occurred-mismatch-base.json"
+            },
+            {
+              "name": "sig-ips-bundle-signature",
+              "file": "signatures/ips-bundle-signature.json",
+              "certificate": "certs/ips-ed25519-image.jwks.json",
+              "description": "An R4 IPS document with a Bundle.signature (an image of the author's signature), signed by a Provenance ('#/') with an Ed25519 key: #document leaves out only Bundle.id and Bundle.meta, so the Bundle.signature is signed. Valid",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-bundle-signature-base.json"
+            },
+            {
+              "name": "sig-ips-bundle-signature-changed",
+              "file": "signatures/ips-bundle-signature-changed.json",
+              "certificate": "certs/ips-ed25519-image.jwks.json",
+              "description": "As sig-ips-bundle-signature, but the image in Bundle.signature has been changed since it was signed: the Provenance's signature fails",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-bundle-signature-changed-base.json"
+            },
+            {
+              "name": "sig-ips-self-signed-image",
+              "file": "signatures/ips-self-signed-image.json",
+              "certificate": "certs/ips-ed25519-image.jwks.json",
+              "description": "A Provenance whose targets are the document ('#/') and itself ('#'), with a JWS signature and an image of the signature (image/png). '#' leaves out only the digital signatures, so the image is signed. Valid",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-self-signed-image-base.json"
+            },
+            {
+              "name": "sig-ips-self-signed-image-changed",
+              "file": "signatures/ips-self-signed-image-changed.json",
+              "certificate": "certs/ips-ed25519-image.jwks.json",
+              "description": "As sig-ips-self-signed-image, but the image signature has been changed since it was signed: the JWS signature fails",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-self-signed-image-changed-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-crit-unknown",
+              "file": "signatures/ips-ed25519-crit-unknown.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "As sig-ips-ed25519-kid, but the JWS header has a critical parameter (crit) the validator doesn't process: the signature can't be checked, and is reported that way, not as one that didn't verify",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-ed25519-crit-unknown-base.json"
+            },
+            {
+              "name": "sig-ips-counter-signed-ambiguous",
+              "file": "signatures/ips-counter-signed-ambiguous.json",
+              "certificate": "certs/ips-signing.jwks.json",
+              "description": "As sig-ips-counter-signed, but with a second (unsigned) entry with the fullUrl that the counter-signature targets: what the counter-signature signed can't be known, an error. The user's signature still verifies",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-counter-signed-ambiguous-base.json"
+            },
+            {
+              "name": "sig-ips-counter-signed-no-reference",
+              "file": "signatures/ips-counter-signed-no-reference.json",
+              "certificate": "certs/ips-signing.jwks.json",
+              "description": "As sig-ips-counter-signed, but the counter-signature's Provenance has a target with no reference (an identifier): what it signed can't be worked out, an error",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-counter-signed-no-reference-base.json"
+            },
+            {
+              "name": "sig-hash-slash-scope",
+              "file": "signatures/hash-slash-scope.json",
+              "description": "'#/' (the Bundle) only resolves as the target of a Provenance that is an entry in the Bundle (a signing Provenance): Observation.focus '#/' doesn't resolve",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-hash-slash-scope-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-jws-two-parts",
+              "file": "signatures/ips-ed25519-jws-two-parts.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "As sig-ips-ed25519-kid, but the signature data is a JWS with only two parts (no payload part): an error, not an exception",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-ed25519-jws-two-parts-base.json"
+            },
+            {
+              "name": "sig-ips-ed25519-jws-empty-parts",
+              "file": "signatures/ips-ed25519-jws-empty-parts.json",
+              "certificate": "certs/ips-ed25519.jwks.json",
+              "description": "As sig-ips-ed25519-kid, but the signature data is the header followed by two empty parts (hdr..): the signature doesn't verify, rather than the validator failing",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R4.sig-ips-ed25519-jws-empty-parts-base.json"
+            }
+          ]
+        },
+        {
+          "version": "5.0",
+          "tests": [
+            {
+              "name": "sig-r6-example-signed",
+              "file": "signatures/r6-example-signed.json",
+              "description": "The first worked example on the R6 signatures page (made by tools/signatures/make-examples.js in the FHIR source): a document signed by a Provenance ('#/') over json#document, ES256, the certificate in x5c, and the signer named by the certificate's subject. Checked as R5, whose Provenance and Signature allow the R6 form (no Signature.type, when or who)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-signed-base.json"
+            },
+            {
+              "name": "sig-r6-example-counter-signed",
+              "file": "signatures/r6-example-counter-signed.json",
+              "description": "The second worked example on the R6 signatures page: the first, counter-signed by a second Provenance whose targets are the document and the author's Provenance (a JSON array payload)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-counter-signed-base.json"
+            },
+            {
+              "name": "sig-r6-example-patient-notes",
+              "file": "signatures/r6-example-patient-notes.json",
+              "description": "As sig-r6-example-signed, with a patient notes section (LOINC 51855-5) with the title 'Patient's Comments' added to the Composition after signing: the validator leaves such a section of the Composition out when checking signatures, so the signature verifies, with a warning on the section that it isn't covered (a proposal for discussion, not in the specification)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-patient-notes-base.json"
+            },
+            {
+              "name": "sig-r6-example-patient-notes-case",
+              "file": "signatures/r6-example-patient-notes-case.json",
+              "description": "As sig-r6-example-patient-notes, with the section's title in upper case: case doesn't matter, so the section is left out and the signature verifies",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-patient-notes-case-base.json"
+            },
+            {
+              "name": "sig-r6-example-patient-notes-title",
+              "file": "signatures/r6-example-patient-notes-title.json",
+              "description": "As sig-r6-example-patient-notes, but the section's title is 'Patient Notes', not 'Patient's Comments': it is not left out, so the signature (made without it) fails, and a hint on the section says why it wasn't left out",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-patient-notes-title-base.json"
+            },
+            {
+              "name": "sig-r6-example-patient-notes-nested",
+              "file": "signatures/r6-example-patient-notes-nested.json",
+              "description": "As sig-r6-example-patient-notes, but the patient notes section is inside another section: only a section of the Composition itself is left out, so the signature (made without it) fails, and a hint on the section says why it wasn't left out",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-patient-notes-nested-base.json"
+            },
+            {
+              "name": "sig-r6-example-xmldsig-added",
+              "file": "signatures/r6-example-xmldsig-added.json",
+              "description": "As sig-r6-example-signed, with an XML Digital Signature added to the signing Provenance: the validator doesn't check that format, and says so; the other signature leaves the Provenance's entry out of what it signs, so it still verifies",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-xmldsig-added-base.json"
+            },
+            {
+              "name": "sig-r6-example-unknown-format-added",
+              "file": "signatures/r6-example-unknown-format-added.json",
+              "description": "As sig-r6-example-xmldsig-added, but the added signature has data in a format the validator doesn't know (application/x-test-signature). It may be a digital signature of the content, so the validator says that it has not been verified. It isn't treated as a digital signature: the other signature still verifies, since the Provenance's whole entry is left out of what it signs",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-unknown-format-added-base.json"
+            },
+            {
+              "name": "sig-r6-example-no-format-added",
+              "file": "signatures/r6-example-no-format-added.json",
+              "description": "As sig-r6-example-unknown-format-added, but the added signature has data and no sigFormat at all: the validator says that it has not been verified",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-r6-example-no-format-added-base.json"
+            },
+            {
+              "name": "sig-jades-signed",
+              "file": "signatures/jades-signed.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "A document signed as Josh Mandel's JAdES proposal has it (for discussion): a JWS in JSON serialization (application/jose+json), detached, iat, canon json-lexical#document; made by FHIRsmith (ips/signatures.js, sign with jades). The weight is written 70.50",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-signed-base.json"
+            },
+            {
+              "name": "sig-jades-precision-changed",
+              "file": "signatures/jades-precision-changed.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with the weight written 70.5: json-lexical keeps how numbers are written, so the signature fails (RFC 8785 would not notice)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-precision-changed-base.json"
+            },
+            {
+              "name": "sig-jades-imposter",
+              "file": "signatures/jades-imposter.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with a Provenance targeting the document (#/) that has no signature added: under the JAdES proposal only Provenances with a digital signature are left out, so it is part of what was signed, and the signature fails",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-imposter-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signed",
+              "file": "signatures/jades-counter-signed.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "Signed as sig-jades-signed, and counter-signed (by an Ed25519 key) with a cSig in the signature's etsiU, over the author's signature value",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signed-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signature-forged",
+              "file": "signatures/jades-counter-signature-forged.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with the cSig's signature value changed: the author's signature verifies, the counter-signature doesn't",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signature-forged-base.json"
+            },
+            {
+              "name": "sig-jades-not-json",
+              "file": "signatures/jades-not-json.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with signature data that is not JSON: reported as not a JWS in JSON serialization",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-not-json-base.json"
+            },
+            {
+              "name": "sig-jades-general",
+              "file": "signatures/jades-general.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with the JWS in the general JSON serialization (a signatures array): not supported, and reported as such",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-general-base.json"
+            },
+            {
+              "name": "sig-jades-no-signature",
+              "file": "signatures/jades-no-signature.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with the signature member of the JWS removed: it needs a protected header and a signature",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-no-signature-base.json"
+            },
+            {
+              "name": "sig-jades-no-canon",
+              "file": "signatures/jades-no-canon.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with canon removed from the protected header: a JWS in JSON serialization needs it (and the signature no longer verifies, since the header is part of what was signed)",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-no-canon-base.json"
+            },
+            {
+              "name": "sig-jades-etsiu-not-array",
+              "file": "signatures/jades-etsiu-not-array.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with an unprotected header whose etsiU is an object, not an array",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-etsiu-not-array-base.json"
+            },
+            {
+              "name": "sig-jades-etsiu-item-invalid",
+              "file": "signatures/jades-etsiu-item-invalid.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with an etsiU whose only item is a number: each item is a JSON object, or the base64url of one",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-etsiu-item-invalid-base.json"
+            },
+            {
+              "name": "sig-jades-etsiu-not-checked",
+              "file": "signatures/jades-etsiu-not-checked.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with a signature time-stamp (sigTst) in etsiU: unsigned properties other than cSig are not checked, and the validator says so",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-etsiu-not-checked-base.json"
+            },
+            {
+              "name": "sig-jades-occurred-date",
+              "file": "signatures/jades-occurred-date.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with the Provenance occurredDateTime given as a date: it can't be compared with the time in the signature, and that is a warning",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-occurred-date-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signature-incomplete",
+              "file": "signatures/jades-counter-signature-incomplete.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with the signature member of the cSig removed",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signature-incomplete-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signature-bad-header",
+              "file": "signatures/jades-counter-signature-bad-header.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with a cSig protected header that is not JSON",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signature-bad-header-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signature-unknown-key",
+              "file": "signatures/jades-counter-signature-unknown-key.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with the cSig naming a key the validator doesn't have: a warning, and the author's signature still verifies",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signature-unknown-key-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signed-author-key-unknown",
+              "file": "signatures/jades-counter-signed-author-key-unknown.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with the author's signature naming a key the validator doesn't have: the signature can't be verified (a warning), and so the counter-signature in its etsiU is not checked either, though its key is known. The validator says that it isn't checked, and why",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signed-author-key-unknown-base.json"
+            },
+            {
+              "name": "sig-jades-counter-signed-crit-unknown",
+              "file": "signatures/jades-counter-signed-crit-unknown.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-counter-signed, with a critical header parameter the validator doesn't process (crit) in the protected header of the author's signature: the signature can't be checked (an error), and the validator says that the counter-signature in its etsiU isn't checked either, and why",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-counter-signed-crit-unknown-base.json"
+            },
+            {
+              "name": "sig-jades-canon-target-mismatch",
+              "file": "signatures/jades-canon-target-mismatch.json",
+              "certificate": "certs/jades-test.jwks.json",
+              "description": "As sig-jades-signed, with the Signature's targetFormat naming a different canonicalization (json#document) from the one in the signature's header (json-lexical#document): an error. The targetFormat isn't covered by the signature (the signing Provenance's entry is left out of what it signs), so the signature itself still verifies",
+              "tags": [
+                "signatures"
+              ],
+              "java": "java/R5.sig-jades-canon-target-mismatch-base.json"
             }
           ]
         }
@@ -1708,6 +2222,88 @@
                 "cs-stds-status-ext.json"
               ],
               "java": "java/R4.standards-status-x-r4-base.json"
+            },
+            {
+              "name": "ext-draft-xver-reason",
+              "file": "pat-ext-draft-xver.json",
+              "description": "Two active extensions with the standards status draft, validated for publication. The cross-version extensions packages mark an extension draft with the reason 'Extensions that have been modified for R{X} are still draft while real-world experience is collected', and that draft is ignored: only the extension without that reason gets the 'is a draft resource' hint",
+              "for-publication": "true",
+              "profiles": [
+                "ext-draft-xver-reason-defn.json",
+                "ext-draft-plain-defn.json"
+              ],
+              "java": "java/R4.ext-draft-xver-reason-base.json"
+            },
+            {
+              "name": "ext-replaced",
+              "file": "group-ext-replaced.json",
+              "description": "Extensions that have been replaced by other extensions (instance-name and instance-description by resource-instance-name and resource-instance-description, build/StructureDefinition/binding-definition by tools/StructureDefinition/binding-definition): each gets a warning that names the extension that replaces it",
+              "java": "java/R4.ext-replaced-base.json"
+            },
+            {
+              "name": "ext-draft-pkg",
+              "file": "pat-ext-draft-pkg.json",
+              "description": "A draft extension from hl7.fhir.uv.extensions.r4, validated for publication: it gets the 'is a draft resource' hint (and the draft value set and code system it is bound to are reported too). Compare with ext-draft-pkg-suppressed",
+              "for-publication": "true",
+              "java": "java/R4.ext-draft-pkg-base.json"
+            },
+            {
+              "name": "ext-draft-pkg-suppressed",
+              "file": "pat-ext-draft-pkg.json",
+              "description": "As ext-draft-pkg, but with draft warnings suppressed for hl7.fhir.uv.extensions.r4 (the IG publisher's suppress-draft-warnings-for-package): none of the draft hints for the extension, value set or code system are given. The experimental hint is still given",
+              "for-publication": "true",
+              "suppress-draft-warnings-for-package": ["hl7.fhir.uv.extensions.r4"],
+              "java": "java/R4.ext-draft-pkg-suppressed-base.json"
+            },
+            {
+              "name": "ext-draft-pkg-other-version",
+              "file": "pat-ext-draft-pkg.json",
+              "description": "As ext-draft-pkg-suppressed, but the suppression names a version of hl7.fhir.uv.extensions.r4 that isn't the one in use: the version must match exactly, so the draft hints are given as in ext-draft-pkg",
+              "for-publication": "true",
+              "suppress-draft-warnings-for-package": ["hl7.fhir.uv.extensions.r4#1.0.0"],
+              "java": "java/R4.ext-draft-pkg-other-version-base.json"
+            },
+            {
+              "name": "status-exp-draft",
+              "file": "pat-fetal-marital.json",
+              "description": "A Patient that uses the draft, experimental patient-fetalStatus extension, and a code from the draft, experimental patient-fetalstatus code system (both from hl7.fhir.uv.extensions.r4), through an active value set that isn't experimental, validated for publication: the extension is reported as draft and as experimental, and the code system as experimental (one issue for a code system: experimental comes before draft). Compare with status-exp-draft-example and status-exp-draft-example-suppressed",
+              "for-publication": "true",
+              "supporting": [
+                "vs-fetal-active.json"
+              ],
+              "profiles": [
+                "sd-pat-fetal-marital.json"
+              ],
+              "java": "java/R4.status-exp-draft-base.json"
+            },
+            {
+              "name": "status-exp-draft-example",
+              "file": "pat-fetal-marital.json",
+              "description": "As status-exp-draft, but the Patient is an example: an example can use experimental content, so the extension is only reported as draft, and the code system as draft",
+              "for-publication": "true",
+              "example": "true",
+              "supporting": [
+                "vs-fetal-active.json"
+              ],
+              "profiles": [
+                "sd-pat-fetal-marital.json"
+              ],
+              "java": "java/R4.status-exp-draft-example-base.json"
+            },
+            {
+              "name": "status-exp-draft-example-suppressed",
+              "file": "pat-fetal-marital.json",
+              "description": "As status-exp-draft-example, with draft warnings suppressed for hl7.fhir.uv.extensions.r4: nothing is said about the status of the extension or the code system",
+              "for-publication": "true",
+              "example": "true",
+              "suppress-draft-warnings-for-package": ["hl7.fhir.uv.extensions.r4"],
+              "supporting": [
+                "vs-fetal-active.json"
+              ],
+              "profiles": [
+                "sd-pat-fetal-marital.json"
+              ],
+              "java": "java/R4.status-exp-draft-example-suppressed-base.json"
             }
           ]
         },
@@ -1956,6 +2552,7 @@
             },
             {
               "name": "Observation-ex-pain.json",
+              "multi-mode": true,
               "file": "Observation-ex-pain.json",
               "explanation": "Invalid JSON that the validator didn't complain about",
               "java": "java/R4.Observation-ex-pain.json-base.json"
@@ -2294,6 +2891,7 @@
             },
             {
               "name": "patient-example-ra4",
+              "multi-mode": true,
               "file": "patient-example-ra4.json",
               "explanation": "??",
               "java": "java/R4.patient-example-ra4-base.json",
@@ -2829,6 +3427,15 @@
                 "issue-2771"
               ],
               "java": "java/R4.issue-2771-red-period-description-base.json"
+            },
+            {
+              "name": "parameters-no-name",
+              "file": "parameters-no-name.json",
+              "description": "see https://github.com/hapifhir/org.hl7.fhir.core/issues/2889",
+              "tags": [
+                "issue-2889"
+              ],
+              "java": "java/R4.parameters-no-name-base.json"
             },
             {
               "name": "params-resource",
@@ -3726,6 +4333,35 @@
                 "issue-2771"
               ],
               "java": "java/R5.issue-2771-cm-valueset-only-base.json"
+            },
+            {
+              "name": "cm-target-scope",
+              "file": "cm-target-scope.json",
+              "description": "https://github.com/hapifhir/org.hl7.fhir.core/pull/2917 - a ConceptMap whose source and target codes are in the code system but outside the sourceScope and targetScope value sets: each message names its own scope value set, not the code system",
+              "supporting": [
+                "cm-target-scope-cs.json",
+                "cm-target-scope-source-vs.json",
+                "cm-target-scope-target-vs.json"
+              ],
+              "java": "java/R5.cm-target-scope-base.json"
+            },
+            {
+              "name": "parameters-no-name",
+              "file": "parameters-no-name.json",
+              "description": "see https://github.com/hapifhir/org.hl7.fhir.core/issues/2889",
+              "tags": [
+                "issue-2889"
+              ],
+              "java": "java/R5.parameters-no-name-base.json"
+            },
+            {
+              "name": "regex/searchparameter",
+              "file": "regex/regex-searchparameter.json",
+              "tags": [
+                "regex"
+              ],
+              "description": "The regex in a SearchParameter's expression (replaceMatches()) is checked: nested quantifiers can backtrack catastrophically (a warning)",
+              "java": "java/R5.regex-searchparameter-base.json"
             }
           ]
         }
@@ -3746,11 +4382,21 @@
             {
               "name": "patient_as_operator_issue-r4",
               "file": "patient_example_as_operator_issue.xml",
-              "documentation": "fhirpath: as-operator issue at extension. This error should not occur in r4",
+              "documentation": "fhirpath type names in is, as and ofType (pat-types-*, and the as-operator issue at extension): as FHIRPath says. An unqualified type name is a FHIR type if there is one, else a System type, and type names are case sensitive, in every version - so `as String` is System.String and gives nothing for a FHIR string",
               "supporting": [
                 "patient_structureDef_as_operator_issue.xml"
               ],
               "java": "java/R4.patient_as_operator_issue-r4-base.json"
+            },
+            {
+              "name": "patient_as_operator_issue-r4-ci",
+              "file": "patient_example_as_operator_issue.xml",
+              "documentation": "fhirpath type names in is, as and ofType (pat-types-*, and the as-operator issue at extension): with fhirpath-types-case-insensitive, FHIR type names match whatever their case (String is FHIR.string, and doesn't fall through to System). An unqualified type name is a FHIR type if there is one, else a System type, and type names are case sensitive, in every version - so `as String` is System.String and gives nothing for a FHIR string",
+              "supporting": [
+                "patient_structureDef_as_operator_issue.xml"
+              ],
+              "fhirpath-types-case-insensitive": true,
+              "java": "java/R4.patient_as_operator_issue-r4-ci-base.json"
             },
             {
               "name": "bundle-invariant",
@@ -3793,7 +4439,7 @@
               "tags": [
                 "conformsto-ig"
               ],
-              "description": "FHIRPath conformsTo() naming an implementation guide (by url or package id, optionally versioned) - an extension to the FHIR definition of conformsTo(): the resource must conform to each profile the IG makes apply to it - its global profiles for the resource's type, and the profiles whose rules about the resource's code (a fixed or pattern code, a required slice on code.coding, or a required binding) the code meets. The IG is loaded as a supporting file, so its global profile also applies in base validation",
+              "description": "FHIRPath conformsTo() naming an implementation guide (by url or package id, optionally versioned) - an extension to the FHIR definition of conformsTo(): the resource must conform to each profile the IG makes apply to it - the profiles whose rules about the resource's code (a fixed or pattern code, a required slice on code.coding, or a required binding) the code meets. ImplementationGuide.global is ignored by the validator: the IG has a global profile, and this test also checks that it is applied neither by conformsTo() nor in base validation",
               "supporting": [
                 "conformsto-ig/conformsto-ig.json",
                 "conformsto-ig/conformsto-ig-codesystem.json",
@@ -3832,11 +4478,21 @@
             {
               "name": "patient_as_operator_issue-r5",
               "file": "patient_example_as_operator_issue.xml",
-              "documentation": "fhirpath: as-operator issue at extension. This error should occur in r5",
+              "documentation": "fhirpath type names in is, as and ofType (pat-types-*, and the as-operator issue at extension): as FHIRPath says. An unqualified type name is a FHIR type if there is one, else a System type, and type names are case sensitive, in every version - so `as String` is System.String and gives nothing for a FHIR string",
               "supporting": [
                 "patient_structureDef_as_operator_issue.xml"
               ],
               "java": "java/R5.patient_as_operator_issue-r5-base.json"
+            },
+            {
+              "name": "patient_as_operator_issue-r5-ci",
+              "file": "patient_example_as_operator_issue.xml",
+              "documentation": "fhirpath type names in is, as and ofType (pat-types-*, and the as-operator issue at extension): with fhirpath-types-case-insensitive, FHIR type names match whatever their case (String is FHIR.string, and doesn't fall through to System). An unqualified type name is a FHIR type if there is one, else a System type, and type names are case sensitive, in every version - so `as String` is System.String and gives nothing for a FHIR string",
+              "supporting": [
+                "patient_structureDef_as_operator_issue.xml"
+              ],
+              "fhirpath-types-case-insensitive": true,
+              "java": "java/R5.patient_as_operator_issue-r5-ci-base.json"
             }
           ]
         }
@@ -5947,6 +6603,7 @@
             {
               "name": "patient-ig-good",
               "file": "patient-ig-good.json",
+              "description": "ImplementationGuide.global is ignored by the validator: the supporting IG has a global profile for Patient (patient-ig-sd), and this test checks that the resource is not validated against it",
               "supporting": [
                 "patient-ig-ig.json",
                 "patient-ig-sd.json"
@@ -5959,6 +6616,7 @@
             {
               "name": "patient-ig-bad",
               "file": "patient-ig-bad.json",
+              "description": "ImplementationGuide.global is ignored by the validator: the supporting IG has a global profile for Patient (patient-ig-sd), and this test checks that the resource is not validated against it",
               "supporting": [
                 "patient-ig-ig.json",
                 "patient-ig-sd.json"
@@ -6754,6 +7412,7 @@
             },
             {
               "name": "obs-vital-signs-mdc",
+              "multi-mode": true,
               "file": "obs-vital-signs-mdc.json",
               "explanation": "check additional bindings are tested",
               "java": "java/R4.obs-vital-signs-mdc-base.json"
@@ -8404,6 +9063,23 @@
               "java": "java/R5.content-reference-invariants-empty-subsection-base.json"
             },
             {
+              "name": "new-slices-on-content-reference/empty-parts",
+              "file": "new-slices-on-content-reference/composition-empty-parts.json",
+              "tags": [
+                "new-slices-on-content-reference"
+              ],
+              "no-tx": "true",
+              "description": "MoreSectionParts adds the slices findings and plan to the slicing of Composition.section.section that SectionParts introduced with the slice summary. Each of the three subsections has a title and a code but no text, entry or subsection: cmp-1 of the referenced Composition.section fails on each of them, against the base resource and against the profile.",
+              "profiles": [
+                "new-slices-on-content-reference/StructureDefinition-section-parts.json"
+              ],
+              "profile": {
+                "source": "new-slices-on-content-reference/StructureDefinition-more-section-parts.json",
+                "java": "java/R5.new-slices-on-content-reference-empty-parts-profile.json"
+              },
+              "java": "java/R5.new-slices-on-content-reference-empty-parts-base.json"
+            },
+            {
               "name": "viewdefinition-profile-definition",
               "file": "viewdefinition-profile-definition.json",
               "tags": [
@@ -9857,6 +10533,24 @@
                 "questionnaire-example-f201-lifelines.xml"
               ],
               "java": "java/R5.questionnaire-lifelines-base.json"
+            },
+            {
+              "name": "regex/questionnaire",
+              "file": "regex/regex-questionnaire.json",
+              "tags": [
+                "regex"
+              ],
+              "description": "The regex extension on a Questionnaire item is checked: alternatives that can match the same text in a repeated group can backtrack catastrophically (a warning). A safe, portable regex has no issue. There is one message for a regex, whatever is found in it: catastrophic backtracking together with features that aren't portable, a long list of features that aren't portable (the first few are listed), and a feature that isn't portable in a regex that can't be checked for backtracking",
+              "java": "java/R5.regex-questionnaire-base.json"
+            },
+            {
+              "name": "regex/unicode",
+              "file": "regex/regex-unicode.json",
+              "tags": [
+                "regex"
+              ],
+              "description": "Unicode properties in a regex: general categories are followed exactly when a regex is checked for catastrophic backtracking, but what a script, a block or a binary property matches isn't worked out. Where the answer depends on that, the regex is neither passed nor reported as malicious: an information message says it could not be checked",
+              "java": "java/R5.regex-unicode-base.json"
             }
           ]
         }
@@ -9882,6 +10576,7 @@
           "tests": [
             {
               "name": "bundle-document-versioned-references-good",
+              "multi-mode": true,
               "file": "bundle-document-versioned-references-good.json",
               "java": "java/R4.bundle-document-versioned-references-good-base.json"
             },
@@ -10754,6 +11449,129 @@
                 "sd-canonical-implements-cycle-target.json"
               ],
               "java": "java/R5.sd-canonical-implements-cycle-base.json"
+            },
+            {
+              "name": "regex/profile",
+              "file": "regex/regex-profile.json",
+              "tags": [
+                "regex"
+              ],
+              "description": "Regexes in a profile - in invariants (matches()) and the regex extension - are checked: one that can backtrack catastrophically is a warning (some regex engines treat it as malicious content), and so are features some engines reject, ignore or read differently (lookbehind, \\Q..\\E). FHIRPath prescribes no regex dialect, and recommends PCRE",
+              "java": "java/R5.regex-profile-base.json"
+            },
+            {
+              "name": "dependency-status/active",
+              "file": "dependency-status/dependency-status-active.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "An active profile that uses an extension of each status: it is told about the draft, retired, deprecated, withdrawn and experimental extensions. (The rule: draft content can depend on draft and active content; active content on active content; withdrawn or retired content on anything; deprecated content on anything but draft, withdrawn or retired content. Separately, only experimental content can depend on experimental content, unless what depends on it is deprecated, withdrawn or retired)",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-active-base.json"
+            },
+            {
+              "name": "dependency-status/draft",
+              "file": "dependency-status/dependency-status-draft.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "A draft profile that uses an extension of each status: draft and active are fine, and it is told about the retired, deprecated, withdrawn and experimental extensions",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-draft-base.json"
+            },
+            {
+              "name": "dependency-status/retired",
+              "file": "dependency-status/dependency-status-retired.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "A retired profile that uses an extension of each status: retired content can depend on anything, so nothing is said",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-retired-base.json"
+            },
+            {
+              "name": "dependency-status/deprecated",
+              "file": "dependency-status/dependency-status-deprecated.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "A deprecated profile that uses an extension of each status: active and deprecated are fine, and so is experimental (it does not matter for deprecated content); it is told about the draft, retired and withdrawn extensions",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-deprecated-base.json"
+            },
+            {
+              "name": "dependency-status/withdrawn",
+              "file": "dependency-status/dependency-status-withdrawn.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "A withdrawn profile that uses an extension of each status: withdrawn content can depend on anything, so nothing is said",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-withdrawn-base.json"
+            },
+            {
+              "name": "dependency-status/experimental",
+              "file": "dependency-status/dependency-status-experimental.json",
+              "tags": [
+                "dependency-status"
+              ],
+              "for-publication": "true",
+              "description": "An active, experimental profile that uses an extension of each status: experimental content can depend on experimental content, so nothing is said about the experimental extension; it is told about the draft, retired, deprecated and withdrawn extensions, as any active profile is",
+              "profiles": [
+                "dependency-status/dependency-status-ext-active.json",
+                "dependency-status/dependency-status-ext-draft.json",
+                "dependency-status/dependency-status-ext-retired.json",
+                "dependency-status/dependency-status-ext-deprecated.json",
+                "dependency-status/dependency-status-ext-withdrawn.json",
+                "dependency-status/dependency-status-ext-experimental.json"
+              ],
+              "java": "java/R5.dependency-status-experimental-base.json"
+            },
+            {
+              "name": "sd-type-specifier-not-in-base",
+              "file": "sd-type-specifier-not-in-base.json",
+              "description": "A profile that has a type-specifier on an element where the definition it constrains (Bundle) has none: an error. Type-specifiers decide how an instance is read, so they belong to the definition of the type; a profile can only replace the type of one the base has with a type derived from it (see the tspec-* snapshot tests for that)",
+              "java": "java/R5.sd-type-specifier-not-in-base-base.json"
             }
           ]
         }
@@ -11892,6 +12710,46 @@
           "version": "4.0",
           "tests": [
             {
+              "name": "capstmt-format-mimetypes",
+              "file": "capstmt-format-mimetypes.json",
+              "documentation": "R4 CapabilityStatement.format is xml | json | ttl | a mime type, but is bound to the mimetypes value set, which can't include xml, json or ttl. The validator accepts them in R5 and earlier",
+              "java": "java/R4.capstmt-format-mimetypes-base.json"
+            },
+            {
+              "name": "capstmt-format-mimetypes-stub",
+              "file": "capstmt-format-mimetypes.json",
+              "supporting": [
+                "codesystem-mimetypes-stub.json"
+              ],
+              "documentation": "As capstmt-format-mimetypes, when the only definition of urn:ietf:bcp:13 is one without codes (as a terminology server returns): xml and json are still accepted, not sent to the server, which refuses them",
+              "java": "java/R4.capstmt-format-mimetypes-stub-base.json"
+            },
+            {
+              "name": "capstmt-format-profile",
+              "file": "capstmt-format-profile.json",
+              "supporting": [
+                "capstmt-format-profile-sd.json",
+                "capstmt-format-profile-vs.json"
+              ],
+              "documentation": "xml, json and ttl are exempt only from the mimetypes binding on CapabilityStatement.format. A profile that binds format to a narrower value set (here, application/fhir+json only) still rejects xml",
+              "java": "java/R4.capstmt-format-profile-base.json"
+            },
+            {
+              "name": "parameters-attachment-mimetype-json",
+              "file": "parameters-attachment-mimetype-json.json",
+              "documentation": "xml, json and ttl are only accepted as mime types in CapabilityStatement.format (R5 and earlier). Attachment.contentType is also bound to mimetypes, and 'json' isn't a mime type there",
+              "java": "java/R4.parameters-attachment-mimetype-json-base.json"
+            },
+            {
+              "name": "parameters-attachment-mimetype-json-stub",
+              "file": "parameters-attachment-mimetype-json.json",
+              "supporting": [
+                "codesystem-mimetypes-stub.json"
+              ],
+              "documentation": "As parameters-attachment-mimetype-json, when the only definition of urn:ietf:bcp:13 is one without codes (as a terminology server returns): 'json' is still an error",
+              "java": "java/R4.parameters-attachment-mimetype-json-stub-base.json"
+            },
+            {
               "name": "allergy",
               "file": "allergy.json",
               "java": "java/R4.allergy-base.json",
@@ -11993,6 +12851,7 @@
             },
             {
               "name": "observation-ucum",
+              "multi-mode": true,
               "file": "observation-ucum.xml",
               "best-practice": "Warning",
               "java": "java/R4.observation-ucum-base.json",
@@ -12294,6 +13153,181 @@
               "java": "java/R4.vs-expansion-base.json"
             },
             {
+              "name": "vs-exp-ok",
+              "file": "vs-exp-ok.json",
+              "description": "Expansion matches the compose; versions stated with used-codesystem",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-ok-base.json"
+            },
+            {
+              "name": "vs-exp-ok-contains-version",
+              "file": "vs-exp-ok-contains-version.json",
+              "description": "Expansion matches the compose; versions stated on contains, not with used-codesystem",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-ok-contains-version-base.json"
+            },
+            {
+              "name": "vs-exp-ok-ignored-params",
+              "file": "vs-exp-ok-ignored-params.json",
+              "description": "Expansion matches the compose; the expansion parameters it states don't affect membership, or are false defaults",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-ok-ignored-params-base.json"
+            },
+            {
+              "name": "vs-exp-missing",
+              "file": "vs-exp-missing.json",
+              "description": "Expansion is missing a code that is in the compose",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-missing-base.json"
+            },
+            {
+              "name": "vs-exp-extra",
+              "file": "vs-exp-extra.json",
+              "description": "Expansion has a code that isn't in the compose",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-extra-base.json"
+            },
+            {
+              "name": "vs-exp-paged",
+              "file": "vs-exp-paged.json",
+              "description": "Expansion is a page (offset/count), so the codes not in it are not missing",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-paged-base.json"
+            },
+            {
+              "name": "vs-exp-paged-extra",
+              "file": "vs-exp-paged-extra.json",
+              "description": "Expansion is a page, but it still can't have codes that aren't in the compose",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-paged-extra-base.json"
+            },
+            {
+              "name": "vs-exp-unclosed",
+              "file": "vs-exp-unclosed.json",
+              "description": "Expansion is marked as unclosed, so the codes not in it are not missing, but it still can't have codes that aren't in the compose",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-unclosed-base.json"
+            },
+            {
+              "name": "vs-exp-incomplete",
+              "file": "vs-exp-incomplete.json",
+              "description": "The validator's expansion is incomplete (fragment code system): a code it has that the expansion doesn't is still missing, and a code the expansion has that it didn't see is reported with a note that its expansion is incomplete",
+              "supporting": [
+                "vs-exp-cs-fragment.json"
+              ],
+              "java": "java/R4.vs-exp-incomplete-base.json"
+            },
+            {
+              "name": "vs-exp-incomplete-batch",
+              "file": "vs-exp-incomplete-batch.json",
+              "description": "The validator's expansion is incomplete, and there's more than one code it didn't see, so they're checked as a batch: the fragment code x can't be determined (note), the code d is definitely not in the value set",
+              "supporting": [
+                "vs-exp-cs.json",
+                "vs-exp-cs-fragment.json"
+              ],
+              "java": "java/R4.vs-exp-incomplete-batch-base.json"
+            },
+            {
+              "name": "vs-exp-params-different",
+              "file": "vs-exp-params-different.json",
+              "description": "Expansion was made with activeOnly = true, so it can't be compared to the compose (and the missing inactive code c isn't reported)",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-params-different-base.json"
+            },
+            {
+              "name": "vs-exp-version-different",
+              "file": "vs-exp-version-different.json",
+              "description": "Expansion says it used a different version of the code system, so the content isn't compared (and the missing code c isn't reported)",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-version-different-base.json"
+            },
+            {
+              "name": "vs-exp-valueset-version-missing",
+              "file": "vs-exp-valueset-version-missing.json",
+              "description": "Expansion doesn't say which version of the imported value set it used",
+              "supporting": [
+                "vs-exp-cs.json",
+                "vs-exp-sub.json"
+              ],
+              "java": "java/R4.vs-exp-valueset-version-missing-base.json"
+            },
+            {
+              "name": "vs-exp-contains-version-different",
+              "file": "vs-exp-contains-version-different.json",
+              "description": "Expansion without parameters, whose codes are from a different version of the code system",
+              "supporting": [
+                "vs-exp-cs.json",
+                "vs-exp-sub.json"
+              ],
+              "java": "java/R4.vs-exp-contains-version-different-base.json"
+            },
+            {
+              "name": "vs-exp-not-used",
+              "file": "vs-exp-not-used.json",
+              "description": "Expansion says it used a code system that the compose doesn't use",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-not-used-base.json"
+            },
+            {
+              "name": "vs-exp-cant-expand",
+              "file": "vs-exp-cant-expand.json",
+              "description": "The validator can't expand the compose (unknown code system, no terminology server), so it says it can't check the expansion",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "no-tx": true,
+              "java": "java/R4.vs-exp-cant-expand-base.json"
+            },
+            {
+              "name": "vs-exp-compose-params",
+              "file": "vs-exp-compose-params.json",
+              "description": "The value set declares expansion parameters: activeOnly changes membership (warning), displayLanguage doesn't. The expansion was made with the same parameters, so it matches",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-compose-params-base.json"
+            },
+            {
+              "name": "vs-exp-compose-params-not-in-expansion",
+              "file": "vs-exp-compose-params-not-in-expansion.json",
+              "description": "The value set declares activeOnly = true, but the expansion doesn't say it was made with it, so they can't be compared",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-compose-params-not-in-expansion-base.json"
+            },
+            {
+              "name": "vs-exp-version-other-system",
+              "file": "vs-exp-version-other-system.json",
+              "description": "The value set declares system-version for SNOMED CT, which it has no codes from, and the expansion doesn't say it was made with it: that parameter doesn't apply, so the expansion is checked against the compose",
+              "supporting": [
+                "vs-exp-cs.json"
+              ],
+              "java": "java/R4.vs-exp-version-other-system-base.json"
+            },
+            {
               "name": "params-edqm-en",
               "file": "params-edqm.json",
               "description": "EN requests are routed to tx.fhir.org",
@@ -12329,6 +13363,36 @@
         {
           "version": "5.0",
           "tests": [
+            {
+              "name": "capstmt-format-mimetypes",
+              "file": "capstmt-format-mimetypes-r5.json",
+              "documentation": "R5 (as R4) CapabilityStatement.format is xml | json | ttl | a mime type, but is bound to the mimetypes value set, which can't include xml, json or ttl. The validator accepts them in R5 and earlier",
+              "java": "java/R5.capstmt-format-mimetypes-base.json"
+            },
+            {
+              "name": "capstmt-format-mimetypes-stub",
+              "file": "capstmt-format-mimetypes-r5.json",
+              "supporting": [
+                "codesystem-mimetypes-stub.json"
+              ],
+              "documentation": "As capstmt-format-mimetypes, when the only definition of urn:ietf:bcp:13 is one without codes (as a terminology server returns): xml and json are still accepted",
+              "java": "java/R5.capstmt-format-mimetypes-stub-base.json"
+            },
+            {
+              "name": "parameters-attachment-mimetype-json",
+              "file": "parameters-attachment-mimetype-json.json",
+              "documentation": "xml, json and ttl are only accepted as mime types in CapabilityStatement.format (R5 and earlier). Attachment.contentType is also bound to mimetypes, and 'json' isn't a mime type there",
+              "java": "java/R5.parameters-attachment-mimetype-json-base.json"
+            },
+            {
+              "name": "parameters-attachment-mimetype-json-stub",
+              "file": "parameters-attachment-mimetype-json.json",
+              "supporting": [
+                "codesystem-mimetypes-stub.json"
+              ],
+              "documentation": "As parameters-attachment-mimetype-json, when the only definition of urn:ietf:bcp:13 is one without codes (as a terminology server returns): 'json' is still an error",
+              "java": "java/R5.parameters-attachment-mimetype-json-stub-base.json"
+            },
             {
               "name": "medication-atc",
               "file": "medication-atc.json",
@@ -12432,6 +13496,60 @@
               "java": "java/R5.vs-display-mixed-base.json"
             },
             {
+              "name": "vs-duplicate-codes",
+              "file": "vs-duplicate-codes.json",
+              "description": "A value set that enumerates the same code more than once in its includes: a repeat with the same display, or where either has no display, is a warning, a repeat where both have a display and they differ is an error (the expansion only has the first), and the same code from another version of the code system is not a duplicate",
+              "java": "java/R5.vs-duplicate-codes-base.json"
+            },
+            {
+              "name": "vs-duplicate-codes-valueset",
+              "file": "vs-duplicate-codes-valueset.json",
+              "description": "Includes that list the same code and import value sets (include.valueSet), which filter the codes listed: male listed under #vs1 and under #vs2 is not a duplicate (which of the two is in the expansion depends on what is in the value sets), and nor is male listed with no value set; female listed twice under #vs1 is a duplicate (a warning)",
+              "java": "java/R5.vs-duplicate-codes-valueset-base.json"
+            },
+            {
+              "name": "vs-expansion-cs-display",
+              "file": "vs-expansion-cs-display.json",
+              "description": "A value set that gives its own displays, with designations giving the code system's display (use SNOMED CT 900000000000549004, acceptable), in the compose and the expansion: a designation that isn't the code system's display is an error, and a designation where the display is already valid is not needed (hint)",
+              "supporting": ["vs-expansion-cs-display-cs.json"],
+              "java": "java/R5.vs-expansion-cs-display-base.json"
+            },
+            {
+              "name": "vs-expansion-own-display",
+              "file": "vs-expansion-own-display.json",
+              "description": "A value set that gives its own display for a code, with no designation giving the code system's display, in the compose and in the expansion (as a server copies it there): in the compose that is allowed (a hint, in case it is the wrong code), but in the expansion the code system's display must be given as a designation, so it is an error. code3, with the code system's display, is fine in both",
+              "supporting": ["vs-expansion-cs-display-cs.json"],
+              "java": "java/R5.vs-expansion-own-display-base.json"
+            },
+            {
+              "name": "vs-expansion-display-language",
+              "file": "vs-expansion-display-language.json",
+              "description": "The displays in an expansion are checked in the language the expansion says they are in (its displayLanguage parameter: German here), not the language of the validation (English). The German displays of the code system are right, a display that isn't one of the code's German displays is an error, and for a code with no German display the code system's own display is accepted",
+              "supporting": [
+                "vs-expansion-display-language-cs.json"
+              ],
+              "java": "java/R5.vs-expansion-display-language-base.json"
+            },
+            {
+              "name": "vs-compose-acceptable-default-lang",
+              "file": "vs-compose-acceptable-default-lang.json",
+              "description": "Validated in German, a compose concept with a designation giving the code system's display, for a code (code2aI) that has no German display: the code system's own display is accepted for it (the server says so with an invalid-display issue that is only information), so the designation is not an error. As the display is valid, the designation is not needed (hint). The expansion check already read the issue this way",
+              "language": "de",
+              "supporting": [
+                "vs-expansion-display-language-cs.json"
+              ],
+              "java": "java/R5.vs-compose-acceptable-default-lang-base.json"
+            },
+            {
+              "name": "vs-expansion-display-language-none",
+              "file": "vs-expansion-display-language-none.json",
+              "description": "As vs-expansion-display-language, but the expansion is in a language (French) that the code system has no displays for at all: the code system's own displays are accepted (the terminology engine notes that there's no display for the language, which isn't an error)",
+              "supporting": [
+                "vs-expansion-display-language-cs.json"
+              ],
+              "java": "java/R5.vs-expansion-display-language-none-base.json"
+            },
+            {
               "name": "ns-instance",
               "file": "ns-instance.json",
               "supporting": [
@@ -12451,6 +13569,33 @@
               "file": "contained-canonical-bad-2.json",
               "explanation": "Checking that contained canonical references are correctly tracked (manual replacement of dom-3)",
               "java": "java/R5.contained-canonical-bad-2-base.json"
+            },
+            {
+              "name": "contained-vs-import",
+              "file": "contained-vs-import.json",
+              "tags": [
+                "contained-vs-import"
+              ],
+              "description": "A value set that imports a value set it contains (#id): the reference is resolved in the value set itself, and is not looked up anywhere else",
+              "java": "java/R5.contained-vs-import-base.json"
+            },
+            {
+              "name": "contained-vs-import-unknown",
+              "file": "contained-vs-import-unknown.json",
+              "tags": [
+                "contained-vs-import"
+              ],
+              "description": "A value set that imports #id, where no contained resource has that id: a warning that the value set can't be found (it isn't looked for on the terminology server)",
+              "java": "java/R5.contained-vs-import-unknown-base.json"
+            },
+            {
+              "name": "contained-vs-import-type",
+              "file": "contained-vs-import-type.json",
+              "tags": [
+                "contained-vs-import"
+              ],
+              "description": "A value set that imports #id, where the contained resource with that id is a CodeSystem: a warning that it isn't a value set",
+              "java": "java/R5.contained-vs-import-type-base.json"
             },
             {
               "name": "codesystem-example-supplement-version",
@@ -12503,6 +13648,23 @@
                 "java": "java/R5.coding-version-unpinned-profile.json"
               },
               "java": "java/R5.coding-version-unpinned-base.json"
+            },
+            {
+              "name": "vs-unknown-version-include",
+              "file": "vs-unknown-version-include.json",
+              "tags": [
+                "vs-unknown-version-include"
+              ],
+              "description": "A value set with two includes of the same code system, one for a version that is known and one for a version that isn't; the code is not in the known version, and the binding is required. Whether the code is in the value set can't be said, because the unknown version might have it",
+              "supporting": [
+                "vs-unknown-version-include-cs.json",
+                "vs-unknown-version-include-vs.json"
+              ],
+              "profile": {
+                "source": "vs-unknown-version-include-profile.json",
+                "java": "java/R5.vs-unknown-version-include-profile.json"
+              },
+              "java": "java/R5.vs-unknown-version-include-base.json"
             },
             {
               "name": "cs-order-prop-r5",
@@ -12568,6 +13730,19 @@
                 "supplement-same-url-cs.json"
               ],
               "java": "java/R5.supplement-same-url-unversioned-base.json"
+            },
+            {
+              "name": "cm-target-supplement",
+              "file": "cm-target-supplement.json",
+              "no-tx": "true",
+              "description": "https://github.com/hapifhir/org.hl7.fhir.core/pull/2914 - a ConceptMap whose targetScope value set requires a supplement to a code system that isn't loaded, with a target from a local code system. The supplement is loaded, so it's available whether or not its code system is loaded or a server may be asked, and the target is valid",
+              "supporting": [
+                "cm-target-supplement-vs.json",
+                "cm-target-supplement-supplement.json",
+                "cm-target-supplement-source-cs.json",
+                "cm-target-supplement-target-cs.json"
+              ],
+              "java": "java/R5.cm-target-supplement-base.json"
             },
             {
               "name": "graphdefinition-node-type-notx",
@@ -12791,6 +13966,144 @@
                 "batch-validate"
               ],
               "java": "java/R5.cm-batch-unknown-target-base.json"
+            },
+            {
+              "name": "tx-dependency-status/active",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "A code from a code system of each status, in an active value set that an active profile binds to: issues for the draft, retired, deprecated, withdrawn and experimental code systems. (The rule: draft content can depend on draft and active content; active content on active content; withdrawn or retired content on anything; deprecated content on anything but draft, withdrawn or retired content. Separately, only experimental content can depend on experimental content, unless what depends on it is deprecated, withdrawn or retired)",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-active.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-active.json",
+                "java": "java/R5.tx-dependency-status-active-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-active-base.json"
+            },
+            {
+              "name": "tx-dependency-status/draft",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "As dependency-status/active, in a draft value set: draft and active code systems are fine; issues for the retired, deprecated, withdrawn and experimental code systems. Nothing is said about the value set itself being draft",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-draft.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-draft.json",
+                "java": "java/R5.tx-dependency-status-draft-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-draft-base.json"
+            },
+            {
+              "name": "tx-dependency-status/retired",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "As dependency-status/active, in a retired value set: retired content can depend on anything, so nothing is said about the code systems. The active profile is told the value set it binds to is retired",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-retired.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-retired.json",
+                "java": "java/R5.tx-dependency-status-retired-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-retired-base.json"
+            },
+            {
+              "name": "tx-dependency-status/deprecated",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "As dependency-status/active, in a deprecated value set: active, deprecated and experimental code systems are fine; issues for the draft, retired and withdrawn code systems. The active profile is told the value set it binds to is deprecated",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-deprecated.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-deprecated.json",
+                "java": "java/R5.tx-dependency-status-deprecated-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-deprecated-base.json"
+            },
+            {
+              "name": "tx-dependency-status/withdrawn",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "As dependency-status/active, in a withdrawn value set: nothing is said about the code systems. The active profile is told the value set it binds to is withdrawn",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-withdrawn.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-withdrawn.json",
+                "java": "java/R5.tx-dependency-status-withdrawn-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-withdrawn-base.json"
+            },
+            {
+              "name": "tx-dependency-status/experimental",
+              "file": "tx-dependency-status/basic.json",
+              "for-publication": "true",
+              "tags": [
+                "dependency-status"
+              ],
+              "description": "As dependency-status/active, in an active, experimental value set: nothing is said about the experimental code system; issues for the draft, retired, deprecated and withdrawn code systems",
+              "supporting": [
+                "tx-dependency-status/cs-active.json",
+                "tx-dependency-status/cs-draft.json",
+                "tx-dependency-status/cs-retired.json",
+                "tx-dependency-status/cs-deprecated.json",
+                "tx-dependency-status/cs-withdrawn.json",
+                "tx-dependency-status/cs-experimental.json",
+                "tx-dependency-status/vs-experimental.json"
+              ],
+              "profile": {
+                "source": "tx-dependency-status/profile-experimental.json",
+                "java": "java/R5.tx-dependency-status-experimental-profile.json"
+              },
+              "java": "java/R5.tx-dependency-status-experimental-base.json"
             }
           ]
         }
@@ -13039,7 +14352,7 @@
             {
               "name": "observation-loinc-units-22-doc",
               "file": "observation-loinc-units-22-doc.json",
-              "description": "A document (Doc) LOINC code with a value in an Observation: warning",
+              "description": "A document (Doc) LOINC code with a short single line string value: hint that it doesn't look like the report",
               "tags": [
                 "loinc-units"
               ],
@@ -13116,6 +14429,24 @@
                 "loinc-units"
               ],
               "java": "java/R4.observation-loinc-units-30-time-24h-ok-base.json"
+            },
+            {
+              "name": "observation-loinc-units-31-doc-coded",
+              "file": "observation-loinc-units-31-doc-coded.json",
+              "description": "A document (Doc) LOINC code with a CodeableConcept value: warning",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.observation-loinc-units-31-doc-coded-base.json"
+            },
+            {
+              "name": "observation-loinc-units-32-doc-report-text",
+              "file": "observation-loinc-units-32-doc-report-text.json",
+              "description": "A document (Doc) LOINC code with the text of the report as a string value: no issue",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.observation-loinc-units-32-doc-report-text-base.json"
             },
             {
               "name": "sd-loinc-01-qn-coded",
@@ -13251,6 +14582,42 @@
                 "loinc-units"
               ],
               "java": "java/R4.sd-loinc-15-component-base.json"
+            },
+            {
+              "name": "sd-loinc-16-doc-coded",
+              "file": "sd-loinc-16-doc-coded.json",
+              "description": "Fixes a document (Doc) LOINC code but only allows a CodeableConcept value: warning",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.sd-loinc-16-doc-coded-base.json"
+            },
+            {
+              "name": "sd-loinc-17-doc-string",
+              "file": "sd-loinc-17-doc-string.json",
+              "description": "Fixes a document (Doc) LOINC code and only allows a string value (the text of the report): no warning",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.sd-loinc-17-doc-string-base.json"
+            },
+            {
+              "name": "sd-loinc-18-doc-mixed",
+              "file": "sd-loinc-18-doc-mixed.json",
+              "description": "Fixes a document (Doc) LOINC code and allows a string or a CodeableConcept value: a warning that says the string is fine and the CodeableConcept isn't",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.sd-loinc-18-doc-mixed-base.json"
+            },
+            {
+              "name": "sd-loinc-19-doc-open",
+              "file": "sd-loinc-19-doc-open.json",
+              "description": "Fixes a document (Doc) LOINC code and says nothing about the value, so every type the base allows is allowed: the same warning, listing the types",
+              "tags": [
+                "loinc-units"
+              ],
+              "java": "java/R4.sd-loinc-19-doc-open-base.json"
             },
             {
               "name": "sct-rules-01-condition-procedure-proxy",
@@ -13859,6 +15226,19 @@
               "java": "java/R4.bad-markdown-no-html-base.json"
             },
             {
+              "name": "markdown-html-commonmark",
+              "file": "markdown-html-commonmark.json",
+              "description": "html in markdown is what CommonMark turns into html (tags, including ones that run script, comments, html blocks), the first one in each markdown. Not reported: text CommonMark shows as text, though a browser would read it as a tag (SMART scopes, <this|that|other>, <img/src=x onerror=...>), code spans and blocks, autolinks, escaped tags, and < or > on their own",
+              "java": "java/R4.markdown-html-commonmark-base.json"
+            },
+            {
+              "name": "markdown-html-commonmark-no-html",
+              "file": "markdown-html-commonmark.json",
+              "description": "As markdown-html-commonmark, with html in markdown an error (noHtmlInMarkdown): the same markdown is reported, and nothing else",
+              "noHtmlInMarkdown": true,
+              "java": "java/R4.markdown-html-commonmark-no-html-base.json"
+            },
+            {
               "name": "list-xhtml-empty",
               "file": "list-xhtml-empty.xml",
               "description": "Checking htmlChecks() covers non-empty xhtml",
@@ -14098,6 +15478,33 @@
                 "active-href"
               ],
               "java": "java/R5.xhtml-active-href-variants-base.json"
+            },
+            {
+              "name": "xhtml-url-attributes",
+              "file": "xhtml-url-attributes.json",
+              "description": "URLs in the other narrative attributes that hold one - img.longdesc, blockquote.cite, q.cite and area.href, as well as a.href and img.src - must be valid URLs, and an area.href with an active scheme (javascript:) is an error, as an a.href is. img.usemap is a name (#name), not a URL",
+              "tags": [
+                "active-href"
+              ],
+              "java": "java/R5.xhtml-url-attributes-base.json"
+            },
+            {
+              "name": "xhtml-active-href-references",
+              "file": "xhtml-active-href-references.json",
+              "description": "Links that are javascript: once the character references in them are read as a browser reads them - with no ; (&#115cript, &#58), with an upper case X (&#X6A;), two in a row - are an error, as a well-formed one is; and the references that aren't well-formed XML are an error too. Validators that dropped or mis-read these references passed the links",
+              "tags": [
+                "active-href"
+              ],
+              "java": "java/R5.xhtml-active-href-references-base.json"
+            },
+            {
+              "name": "xhtml-escaped-fragments",
+              "file": "xhtml-escaped-fragments.json",
+              "description": "Links to anchors in the narrative are looked up as a browser looks them up: as written, and then percent-decoded. Generated narrative escapes its links, so #step%20one is the anchor 'step one', and #caf%C3%A9 the id 'caf\u00e9'. A link that matches neither way is still an error",
+              "tags": [
+                "xhtml-fragment"
+              ],
+              "java": "java/R5.xhtml-escaped-fragments-base.json"
             }
           ]
         }

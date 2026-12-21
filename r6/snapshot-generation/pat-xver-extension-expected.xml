@@ -353,7 +353,8 @@
       <path value="Patient.extension"/>
       <sliceName value="animal"/>
       <short value="Test Extension"/>
-      <definition value="An Extension"/>
+      <definition value="STU3: `Patient.animal` (new:BackboneElement)"/>
+      <comment value="Element `Patient.animal` has a context of Patient based on following the parent source element upwards and mapping to `Patient`.&#xA;Element `Patient.animal` has no mapping targets in FHIR R5. Typically, this is because the element has been added (is a new element).&#xA;The animal element is labeled &quot;Is Modifier&quot; since patients may be non-human. Systems SHALL either handle patient details appropriately (e.g. inform users patient is not human) or reject declared animal records.   The absense of the animal element does not imply that the patient is a human. If a system requires such a positive assertion that the patient is human, an extension will be required.  (Do not use a species of homo-sapiens in animal species, as this would incorrectly infer that the patient is an animal)."/>
       <min value="0"/>
       <max value="1"/>
       <base>
@@ -390,7 +391,7 @@
       </base>
       <type>
         <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type">
-          <valueUrl value="string"/>
+          <valueUrl value="id"/>
         </extension>
         <code value="http://hl7.org/fhirpath/System.String"/>
       </type>
@@ -410,13 +411,11 @@
           <path value="url"/>
         </discriminator>
         <description value="Extensions are always sliced by (at least) url"/>
+        <ordered value="false"/>
         <rules value="open"/>
       </slicing>
-      <short value="Additional content defined by implementations"/>
-      <definition value="May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension."/>
-      <comment value="There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone."/>
-      <alias value="extensions"/>
-      <alias value="user content"/>
+      <short value="Extension"/>
+      <definition value="An Extension"/>
       <min value="1"/>
       <max value="*"/>
       <base>
@@ -432,20 +431,25 @@
         <severity value="error"/>
         <human value="All FHIR elements must have a @value or children"/>
         <expression value="hasValue() or (children().count() &gt; id.count())"/>
-        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element|5.0.0"/>
+      </constraint>
+      <constraint>
+        <key value="ext-1"/>
+        <severity value="error"/>
+        <human value="Must have either extensions or value[x], not both"/>
+        <expression value="extension.exists() != value.exists()"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Extension|5.0.0"/>
       </constraint>
       <isModifier value="false"/>
       <isSummary value="false"/>
-      <mapping>
-        <identity value="rim"/>
-        <map value="n/a"/>
-      </mapping>
     </element>
     <element id="Patient.extension:animal.extension:species">
       <path value="Patient.extension.extension"/>
       <sliceName value="species"/>
       <short value="Species extension"/>
-      <definition value="An Extension"/>
+      <definition value="STU3: `Patient.animal.species` (new:CodeableConcept)"/>
+      <comment value="Element `Patient.animal.species` is part of an existing definition because parent element `Patient.animal` requires a cross-version extension.&#xA;Element `Patient.animal.species` has a context of Patient based on following the parent source element upwards and mapping to `Patient`.&#xA;Element `Patient.animal.species` has no mapping targets in FHIR R5. Typically, this is because the element has been added (is a new element).&#xA;If the patient is non-human, at least a species SHALL be specified. Species SHALL be a widely recognised taxonomic classification.  It may or may not be Linnaean taxonomy and may or may not be at the level of species. If the level is finer than species--such as a breed code--the code system used SHALL allow inference of the species.  (The common example is that the word &quot;Hereford&quot; does not allow inference of the species Bos taurus, because there is a Hereford pig breed, but the SNOMED CT code for &quot;Hereford Cattle Breed&quot; does.)."/>
+      <requirements value="Need to know what kind of animal. Element `Patient.animal.species` is part of an existing definition because parent element `Patient.animal` requires a cross-version extension.&#xA;Element `Patient.animal.species` has a context of Patient based on following the parent source element upwards and mapping to `Patient`.&#xA;Element `Patient.animal.species` has no mapping targets in FHIR R5. Typically, this is because the element has been added (is a new element)."/>
       <min value="1"/>
       <max value="1"/>
       <base>
@@ -461,7 +465,14 @@
         <severity value="error"/>
         <human value="All FHIR elements must have a @value or children"/>
         <expression value="hasValue() or (children().count() &gt; id.count())"/>
-        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element|5.0.0"/>
+      </constraint>
+      <constraint>
+        <key value="ext-1"/>
+        <severity value="error"/>
+        <human value="Must have either extensions or value[x], not both"/>
+        <expression value="extension.exists() != value.exists()"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Extension|5.0.0"/>
       </constraint>
       <isModifier value="false"/>
       <isSummary value="false"/>
@@ -480,7 +491,7 @@
       </base>
       <type>
         <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type">
-          <valueUrl value="string"/>
+          <valueUrl value="id"/>
         </extension>
         <code value="http://hl7.org/fhirpath/System.String"/>
       </type>
@@ -502,10 +513,13 @@
         <description value="Extensions are always sliced by (at least) url"/>
         <rules value="open"/>
       </slicing>
-      <short value="Extension"/>
-      <definition value="An Extension"/>
+      <short value="Additional content defined by implementations"/>
+      <definition value="May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension."/>
+      <comment value="There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone."/>
+      <alias value="extensions"/>
+      <alias value="user content"/>
       <min value="0"/>
-      <max value="0"/>
+      <max value="*"/>
       <base>
         <path value="Element.extension"/>
         <min value="0"/>
@@ -519,10 +533,21 @@
         <severity value="error"/>
         <human value="All FHIR elements must have a @value or children"/>
         <expression value="hasValue() or (children().count() &gt; id.count())"/>
-        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element|5.0.0"/>
+      </constraint>
+      <constraint>
+        <key value="ext-1"/>
+        <severity value="error"/>
+        <human value="Must have either extensions or value[x], not both"/>
+        <expression value="extension.exists() != value.exists()"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Extension|5.0.0"/>
       </constraint>
       <isModifier value="false"/>
       <isSummary value="false"/>
+      <mapping>
+        <identity value="rim"/>
+        <map value="n/a"/>
+      </mapping>
     </element>
     <element id="Patient.extension:animal.extension:species.url">
       <path value="Patient.extension.extension.url"/>
@@ -545,7 +570,7 @@
       </type>
       <fixedUri value="species"/>
       <isModifier value="false"/>
-      <isSummary value="true"/>
+      <isSummary value="false"/>
       <mapping>
         <identity value="rim"/>
         <map value="N/A"/>
@@ -553,8 +578,9 @@
     </element>
     <element id="Patient.extension:animal.extension:species.value[x]">
       <path value="Patient.extension.extension.value[x]"/>
-      <short value="Value of extension"/>
-      <definition value="Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://build.fhir.org/extensibility.html) for a list)."/>
+      <short value="E.g. Dog, Cow"/>
+      <definition value="Identifies the high level taxonomic categorization of the kind of animal."/>
+      <comment value="If the patient is non-human, at least a species SHALL be specified. Species SHALL be a widely recognised taxonomic classification.  It may or may not be Linnaean taxonomy and may or may not be at the level of species. If the level is finer than species--such as a breed code--the code system used SHALL allow inference of the species.  (The common example is that the word &quot;Hereford&quot; does not allow inference of the species Bos taurus, because there is a Hereford pig breed, but the SNOMED CT code for &quot;Hereford Cattle Breed&quot; does.)."/>
       <min value="1"/>
       <max value="1"/>
       <base>
@@ -571,10 +597,10 @@
         <severity value="error"/>
         <human value="All FHIR elements must have a @value or children"/>
         <expression value="hasValue() or (children().count() &gt; id.count())"/>
-        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element|5.0.0"/>
       </constraint>
       <isModifier value="false"/>
-      <isSummary value="true"/>
+      <isSummary value="false"/>
       <mapping>
         <identity value="rim"/>
         <map value="N/A"/>
@@ -583,10 +609,12 @@
     <element id="Patient.extension:animal.extension:breed">
       <path value="Patient.extension.extension"/>
       <sliceName value="breed"/>
-      <short value="Extension"/>
-      <definition value="An Extension"/>
+      <short value="STU3: E.g. Poodle, Angus (new)"/>
+      <definition value="STU3: `Patient.animal.breed` (new:CodeableConcept)"/>
+      <comment value="Element `Patient.animal.breed` is part of an existing definition because parent element `Patient.animal` requires a cross-version extension.&#xA;Element `Patient.animal.breed` has a context of Patient based on following the parent source element upwards and mapping to `Patient`.&#xA;Element `Patient.animal.breed` has no mapping targets in FHIR R5. Typically, this is because the element has been added (is a new element).&#xA;Breed MAY be used to provide further taxonomic or non-taxonomic classification.  It may involve local or proprietary designation--such as commercial strain--and/or additional information such as production type."/>
+      <requirements value="May need to know the specific kind within the species. Element `Patient.animal.breed` is part of an existing definition because parent element `Patient.animal` requires a cross-version extension.&#xA;Element `Patient.animal.breed` has a context of Patient based on following the parent source element upwards and mapping to `Patient`.&#xA;Element `Patient.animal.breed` has no mapping targets in FHIR R5. Typically, this is because the element has been added (is a new element)."/>
       <min value="0"/>
-      <max value="*"/>
+      <max value="1"/>
       <base>
         <path value="Element.extension"/>
         <min value="0"/>
@@ -600,7 +628,14 @@
         <severity value="error"/>
         <human value="All FHIR elements must have a @value or children"/>
         <expression value="hasValue() or (children().count() &gt; id.count())"/>
-        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element|5.0.0"/>
+      </constraint>
+      <constraint>
+        <key value="ext-1"/>
+        <severity value="error"/>
+        <human value="Must have either extensions or value[x], not both"/>
+        <expression value="extension.exists() != value.exists()"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Extension|5.0.0"/>
       </constraint>
       <isModifier value="false"/>
       <isSummary value="false"/>
@@ -619,7 +654,7 @@
       </base>
       <type>
         <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type">
-          <valueUrl value="string"/>
+          <valueUrl value="id"/>
         </extension>
         <code value="http://hl7.org/fhirpath/System.String"/>
       </type>
@@ -641,10 +676,13 @@
         <description value="Extensions are always sliced by (at least) url"/>
         <rules value="open"/>
       </slicing>
-      <short value="Extension"/>
-      <definition value="An Extension"/>
+      <short value="Additional content defined by implementations"/>
+      <definition value="May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension."/>
+      <comment value="There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone."/>
+      <alias value="extensions"/>
+      <alias value="user content"/>
       <min value="0"/>
-      <max value="0"/>
+      <max value="*"/>
       <base>
         <path value="Element.extension"/>
         <min value="0"/>
@@ -658,10 +696,21 @@
         <severity value="error"/>
         <human value="All FHIR elements must have a @value or children"/>
         <expression value="hasValue() or (children().count() &gt; id.count())"/>
-        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element|5.0.0"/>
+      </constraint>
+      <constraint>
+        <key value="ext-1"/>
+        <severity value="error"/>
+        <human value="Must have either extensions or value[x], not both"/>
+        <expression value="extension.exists() != value.exists()"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Extension|5.0.0"/>
       </constraint>
       <isModifier value="false"/>
       <isSummary value="false"/>
+      <mapping>
+        <identity value="rim"/>
+        <map value="n/a"/>
+      </mapping>
     </element>
     <element id="Patient.extension:animal.extension:breed.url">
       <path value="Patient.extension.extension.url"/>
@@ -684,7 +733,7 @@
       </type>
       <fixedUri value="breed"/>
       <isModifier value="false"/>
-      <isSummary value="true"/>
+      <isSummary value="false"/>
       <mapping>
         <identity value="rim"/>
         <map value="N/A"/>
@@ -692,9 +741,10 @@
     </element>
     <element id="Patient.extension:animal.extension:breed.value[x]">
       <path value="Patient.extension.extension.value[x]"/>
-      <short value="Value of extension"/>
-      <definition value="Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://build.fhir.org/extensibility.html) for a list)."/>
-      <min value="1"/>
+      <short value="E.g. Poodle, Angus"/>
+      <definition value="Identifies the detailed categorization of the kind of animal."/>
+      <comment value="Breed MAY be used to provide further taxonomic or non-taxonomic classification.  It may involve local or proprietary designation--such as commercial strain--and/or additional information such as production type."/>
+      <min value="0"/>
       <max value="1"/>
       <base>
         <path value="Extension.value[x]"/>
@@ -710,10 +760,10 @@
         <severity value="error"/>
         <human value="All FHIR elements must have a @value or children"/>
         <expression value="hasValue() or (children().count() &gt; id.count())"/>
-        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element|5.0.0"/>
       </constraint>
       <isModifier value="false"/>
-      <isSummary value="true"/>
+      <isSummary value="false"/>
       <mapping>
         <identity value="rim"/>
         <map value="N/A"/>
@@ -722,10 +772,12 @@
     <element id="Patient.extension:animal.extension:genderStatus">
       <path value="Patient.extension.extension"/>
       <sliceName value="genderStatus"/>
-      <short value="Extension"/>
-      <definition value="An Extension"/>
+      <short value="STU3: E.g. Neutered, Intact (new)"/>
+      <definition value="STU3: `Patient.animal.genderStatus` (new:CodeableConcept)"/>
+      <comment value="Element `Patient.animal.genderStatus` is part of an existing definition because parent element `Patient.animal` requires a cross-version extension.&#xA;Element `Patient.animal.genderStatus` has a context of Patient based on following the parent source element upwards and mapping to `Patient`.&#xA;Element `Patient.animal.genderStatus` has no mapping targets in FHIR R5. Typically, this is because the element has been added (is a new element)."/>
+      <requirements value="Gender status can affect housing and animal behavior. Element `Patient.animal.genderStatus` is part of an existing definition because parent element `Patient.animal` requires a cross-version extension.&#xA;Element `Patient.animal.genderStatus` has a context of Patient based on following the parent source element upwards and mapping to `Patient`.&#xA;Element `Patient.animal.genderStatus` has no mapping targets in FHIR R5. Typically, this is because the element has been added (is a new element)."/>
       <min value="0"/>
-      <max value="*"/>
+      <max value="1"/>
       <base>
         <path value="Element.extension"/>
         <min value="0"/>
@@ -739,7 +791,14 @@
         <severity value="error"/>
         <human value="All FHIR elements must have a @value or children"/>
         <expression value="hasValue() or (children().count() &gt; id.count())"/>
-        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element|5.0.0"/>
+      </constraint>
+      <constraint>
+        <key value="ext-1"/>
+        <severity value="error"/>
+        <human value="Must have either extensions or value[x], not both"/>
+        <expression value="extension.exists() != value.exists()"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Extension|5.0.0"/>
       </constraint>
       <isModifier value="false"/>
       <isSummary value="false"/>
@@ -758,7 +817,7 @@
       </base>
       <type>
         <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type">
-          <valueUrl value="string"/>
+          <valueUrl value="id"/>
         </extension>
         <code value="http://hl7.org/fhirpath/System.String"/>
       </type>
@@ -780,10 +839,13 @@
         <description value="Extensions are always sliced by (at least) url"/>
         <rules value="open"/>
       </slicing>
-      <short value="Extension"/>
-      <definition value="An Extension"/>
+      <short value="Additional content defined by implementations"/>
+      <definition value="May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension."/>
+      <comment value="There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone."/>
+      <alias value="extensions"/>
+      <alias value="user content"/>
       <min value="0"/>
-      <max value="0"/>
+      <max value="*"/>
       <base>
         <path value="Element.extension"/>
         <min value="0"/>
@@ -797,10 +859,21 @@
         <severity value="error"/>
         <human value="All FHIR elements must have a @value or children"/>
         <expression value="hasValue() or (children().count() &gt; id.count())"/>
-        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element|5.0.0"/>
+      </constraint>
+      <constraint>
+        <key value="ext-1"/>
+        <severity value="error"/>
+        <human value="Must have either extensions or value[x], not both"/>
+        <expression value="extension.exists() != value.exists()"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Extension|5.0.0"/>
       </constraint>
       <isModifier value="false"/>
       <isSummary value="false"/>
+      <mapping>
+        <identity value="rim"/>
+        <map value="n/a"/>
+      </mapping>
     </element>
     <element id="Patient.extension:animal.extension:genderStatus.url">
       <path value="Patient.extension.extension.url"/>
@@ -823,7 +896,7 @@
       </type>
       <fixedUri value="genderStatus"/>
       <isModifier value="false"/>
-      <isSummary value="true"/>
+      <isSummary value="false"/>
       <mapping>
         <identity value="rim"/>
         <map value="N/A"/>
@@ -831,9 +904,9 @@
     </element>
     <element id="Patient.extension:animal.extension:genderStatus.value[x]">
       <path value="Patient.extension.extension.value[x]"/>
-      <short value="Value of extension"/>
-      <definition value="Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://build.fhir.org/extensibility.html) for a list)."/>
-      <min value="1"/>
+      <short value="E.g. Neutered, Intact"/>
+      <definition value="Indicates the current state of the animal's reproductive organs."/>
+      <min value="0"/>
       <max value="1"/>
       <base>
         <path value="Extension.value[x]"/>
@@ -849,10 +922,15 @@
         <severity value="error"/>
         <human value="All FHIR elements must have a @value or children"/>
         <expression value="hasValue() or (children().count() &gt; id.count())"/>
-        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element|5.0.0"/>
       </constraint>
       <isModifier value="false"/>
-      <isSummary value="true"/>
+      <isSummary value="false"/>
+      <binding>
+        <strength value="example"/>
+        <description value="The state of the animal's reproductive organs."/>
+        <valueSet value="http://terminology.hl7.org/ValueSet/v3-GenderStatus|2.0.0"/>
+      </binding>
       <mapping>
         <identity value="rim"/>
         <map value="N/A"/>
@@ -879,7 +957,7 @@
       </type>
       <fixedUri value="http://hl7.org/fhir/3.0/StructureDefinition/extension-Patient.animal"/>
       <isModifier value="false"/>
-      <isSummary value="true"/>
+      <isSummary value="false"/>
       <mapping>
         <identity value="rim"/>
         <map value="N/A"/>
@@ -888,7 +966,7 @@
     <element id="Patient.extension:animal.value[x]">
       <path value="Patient.extension.value[x]"/>
       <short value="Value of extension"/>
-      <definition value="Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://build.fhir.org/extensibility.html) for a list)."/>
+      <definition value="Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R5/extensibility.html) for a list)."/>
       <min value="0"/>
       <max value="0"/>
       <base>
@@ -1053,9 +1131,6 @@
         <code value="ExtendedContactDetail"/>
       </type>
       <type>
-        <code value="VirtualServiceDetail"/>
-      </type>
-      <type>
         <code value="Dosage"/>
       </type>
       <type>
@@ -1067,10 +1142,10 @@
         <severity value="error"/>
         <human value="All FHIR elements must have a @value or children"/>
         <expression value="hasValue() or (children().count() &gt; id.count())"/>
-        <source value="http://hl7.org/fhir/StructureDefinition/Element"/>
+        <source value="http://hl7.org/fhir/StructureDefinition/Element|5.0.0"/>
       </constraint>
       <isModifier value="false"/>
-      <isSummary value="true"/>
+      <isSummary value="false"/>
       <mapping>
         <identity value="rim"/>
         <map value="N/A"/>

@@ -46,6 +46,118 @@
         <expression value="(address.line[0].extension('http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName').value as String) = 'Musterstr.'" />
         <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
       </constraint>
+      <constraint>
+        <key value="pat-types-as-fhir-lower" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="(address.line[0].extension('http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName').value as string) = 'Musterstr.'" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-as-fhir-qualified" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="(address.line[0].extension('http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName').value as FHIR.string) = 'Musterstr.'" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-as-function-String" />
+        <severity value="error" />
+        <human value="FHIRPath type names: fails as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="address.line[0].extension('http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName').value.as(String) = 'Musterstr.'" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-is-fhir-qualified" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="name.given.first().is(FHIR.string)" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-is-system-qualified" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="name.given.first().is(System.String).not()" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-is-String" />
+        <severity value="error" />
+        <human value="FHIRPath type names: fails as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="name.given.first() is String" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-is-String-not" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), fails with fhirpath-types-case-insensitive" />
+        <expression value="(name.given.first() is String).not()" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-ofType-String" />
+        <severity value="error" />
+        <human value="FHIRPath type names: fails as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="name.given.ofType(String).exists()" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-ofType-system" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="name.given.ofType(System.String).empty()" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-ofType-fhir" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="name.given.ofType(FHIR.string).count() = 1" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-is-fhir-case" />
+        <severity value="error" />
+        <human value="FHIRPath type names: fails as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="name.given.first().is(FHIR.sTRING)" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-is-date" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="birthDate is date" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-is-Date-not" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), fails with fhirpath-types-case-insensitive" />
+        <expression value="(birthDate is Date).not()" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-literal-is-String" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), fails with fhirpath-types-case-insensitive" />
+        <expression value="'abc' is String" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-literal-is-system-quantity" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="(4 'mg') is System.Quantity" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
+      <constraint>
+        <key value="pat-types-literal-is-Quantity-not" />
+        <severity value="error" />
+        <human value="FHIRPath type names: passes as FHIRPath says (case sensitive, FHIR then System), passes with fhirpath-types-case-insensitive" />
+        <expression value="((4 'mg') is Quantity).not()" />
+        <source value="https://fhir.kbv.de/StructureDefinition/Patient" />
+      </constraint>
     </element>
         <element id="Patient.address.extension">
             <path value="Patient.address.extension" />
