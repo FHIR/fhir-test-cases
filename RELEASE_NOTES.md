@@ -1,1 +1,2 @@
 * Add validator test cm-target-supplement (tx, R5, no server): a ConceptMap whose targetScope value set requires a supplement to a code system that isn't loaded, with a target from a local code system. The supplement is loaded, so the target is valid and there are no issues
+* Add validator test viewdefinition-logical-conformsto (R5): a valid ViewDefinition whose definition is a logical model, with an invariant that uses conformsTo() on the identifier. There are no issues
