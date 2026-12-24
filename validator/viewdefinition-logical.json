@@ -1,0 +1,138 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "viewdefinition-logical",
+  "url": "http://hl7.org/fhir/uv/sql-on-fhir/StructureDefinition/ViewDefinition",
+  "name": "ViewDefinition",
+  "status": "draft",
+  "description": "ViewDefinition as a logical model, as in SQL on FHIR before it was an additional resource, with only what the test uses. The identifier has an invariant that validates it by itself",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "http://hl7.org/fhir/uv/sql-on-fhir/StructureDefinition/ViewDefinition",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "ViewDefinition",
+        "path": "ViewDefinition",
+        "short": "A view of FHIR resources as a table",
+        "definition": "A view of FHIR resources as a table",
+        "min": 0,
+        "max": "*"
+      },
+      {
+        "id": "ViewDefinition.identifier",
+        "path": "ViewDefinition.identifier",
+        "short": "Identifies the view",
+        "definition": "Identifies the view",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Identifier"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "vd-id",
+            "severity": "error",
+            "human": "The identifier is a valid Identifier",
+            "expression": "conformsTo('http://hl7.org/fhir/StructureDefinition/Identifier')"
+          }
+        ]
+      },
+      {
+        "id": "ViewDefinition.name",
+        "path": "ViewDefinition.name",
+        "short": "The name of the view",
+        "definition": "The name of the view",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ViewDefinition.status",
+        "path": "ViewDefinition.status",
+        "short": "draft | active | retired | unknown",
+        "definition": "draft | active | retired | unknown",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "ViewDefinition.resource",
+        "path": "ViewDefinition.resource",
+        "short": "The resource the view is of",
+        "definition": "The resource the view is of",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "ViewDefinition.select",
+        "path": "ViewDefinition.select",
+        "short": "The columns",
+        "definition": "The columns",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ViewDefinition.select.column",
+        "path": "ViewDefinition.select.column",
+        "short": "A column",
+        "definition": "A column",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ViewDefinition.select.column.name",
+        "path": "ViewDefinition.select.column.name",
+        "short": "The name of the column",
+        "definition": "The name of the column",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ViewDefinition.select.column.path",
+        "path": "ViewDefinition.select.column.path",
+        "short": "The FHIRPath expression for the value",
+        "definition": "The FHIRPath expression for the value",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}
