@@ -17,7 +17,7 @@
     " * 'tags': an array of tags, used to select which tests run (see readme.md)",
     "",
     "Setting up the validation:",
-    " * 'packages': an array of packages to load: either id#version (the version part is optional) or the name of a .tgz package file in this folder",
+    " * 'packages': an array of packages to load: either id#version (the version part is optional) or the name of a .tgz package file in this folder (the same in a profile or logical section)",
     " * 'package-map': an object of id#version : .tgz file in this folder. When the validator asks for that package, it gets that file",
     " * 'supporting': an array of files (code systems, value sets, IGs etc) to load before doing the validation. They are in the test's FHIR version",
     " * 'supporting5': as for 'supporting', but the files are always R5, whatever the test's version",
@@ -5513,6 +5513,38 @@
         {
           "version": "4.0",
           "tests": [
+            {
+              "name": "package-no-snapshots-before-seal",
+              "file": "package-no-snapshots/patient.json",
+              "explanation": "A package whose profiles have no snapshots, and in which the first profile is based on the last. It is loaded before the validator's context is sealed, so sealing generates the snapshots, in whatever order they need. The patient has no gender (required by the base profile) and no birthDate (required by the derived profile), so validating against the derived profile shows both snapshots are right",
+              "tags": [
+                "sealed-package"
+              ],
+              "packages": [
+                "package-no-snapshots/hl7.fhir.test.nosnapshots#0.1.0.tgz"
+              ],
+              "profile": {
+                "source": "http://hl7.org/fhir/test/nosnapshots/StructureDefinition/a-derived-patient",
+                "java": "java/R4.package-no-snapshots-before-seal-profile.json"
+              },
+              "java": "java/R4.package-no-snapshots-before-seal-base.json"
+            },
+            {
+              "name": "package-no-snapshots-after-seal",
+              "file": "package-no-snapshots/patient.json",
+              "explanation": "The same package and the same validation as package-no-snapshots-before-seal, but the package is loaded after the first validation, when the validator's context is already sealed: what a server does when it loads a package on the fly. The outcome has to be the same - the package has to be loaded as a set, so that the snapshot of the first profile can be generated from the last",
+              "tags": [
+                "sealed-package"
+              ],
+              "profile": {
+                "packages": [
+                  "package-no-snapshots/hl7.fhir.test.nosnapshots#0.1.0.tgz"
+                ],
+                "source": "http://hl7.org/fhir/test/nosnapshots/StructureDefinition/a-derived-patient",
+                "java": "java/R4.package-no-snapshots-after-seal-profile.json"
+              },
+              "java": "java/R4.package-no-snapshots-after-seal-base.json"
+            },
             {
               "name": "package-versioning-simple-0.1.0-good",
               "file": "nested-package-version-dependencies/obs-sct.json",
