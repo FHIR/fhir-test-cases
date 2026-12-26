@@ -1,0 +1,35 @@
+{
+  "resourceType" : "StructureMap",
+  "resourceDefinition" : "http://hl7.org/fhir/StructureDefinition/StructureMap|0.1.0",
+  "id" : "cleanup-listmode",
+  "url" : "http://example.org/fhir/StructureMap/cleanup-listmode",
+  "name" : "CleanupListMode",
+  "status" : "draft",
+  "group" : [{
+    "name" : "main",
+    "input" : [{
+      "name" : "src",
+      "mode" : "source"
+    },
+    {
+      "name" : "tgt",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "r1",
+      "source" : [{
+        "context" : "src"
+      }],
+      "target" : [{
+        "context" : "tgt",
+        "element" : ["name"],
+        "variable" : "v",
+        "listMode" : ["first"],
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "src"
+        }]
+      }]
+    }]
+  }]
+}
