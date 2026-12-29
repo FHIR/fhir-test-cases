@@ -487,4 +487,16 @@
     <rule text="order-select keeps the base type when the type-specifier has no type" fhirpath="fixture('tspec-ignored-output').snapshot.element.where(path = 'CDSHooksRequest.context').extension.where(url = 'http://hl7.org/fhir/tools/StructureDefinition/type-specifier').where(extension('condition').value = '%resource.hook = \'order-select\'').extension('type').value = 'http://hl7.org/fhir/tools/StructureDefinition/CDSHookOrderSelectContext'"/>
     <rule text="the base's seven type-specifiers, and no more" fhirpath="fixture('tspec-ignored-output').snapshot.element.where(path = 'CDSHooksRequest.context').extension.where(url = 'http://hl7.org/fhir/tools/StructureDefinition/type-specifier').count() = 7"/>
   </test>
+  <test gen="true" id="jv-circle" register="jv-circle-input,jv-circle-b" fail="true" regex=".*[Cc]ircular.*" description="Two profiles without snapshots that are each other's base: an error about the circle, not a stack overflow"/>
+  <test gen="true" id="jv-additional-base-not-under-root" register="jv-additional-base-not-under-root-ab" fail="true" description="An additional base whose differential begins with an element of another type: an error, not a loop without end"/>
+  <test gen="true" id="jv-path-too-deep" fail="true" regex=".*more than 100 levels.*" description="A differential path with 120 steps through a content reference: an error, not a stack overflow"/>
+  <test gen="true" id="jv-base-extension-no-url" register="jv-base-extension-no-url-base" description="The base profile has an extension without a url: the snapshot of the derived profile is still generated">
+    <rule text="The snapshot is generated" fhirpath="fixture('jv-base-extension-no-url-output').snapshot.element.exists()"/>
+  </test>
+  <test gen="true" id="jv-alias-no-value" description="An alias with no value (only an extension), followed by another alias: the snapshot is still generated">
+    <rule text="The alias that has a value is in the snapshot" fhirpath="fixture('jv-alias-no-value-output').snapshot.element.where(path = 'Patient.name').alias.where($this = 'c').exists()"/>
+  </test>
+  <test gen="true" id="jv-logical-untyped-parent" description="A logical model with an element that has children and no type: the snapshot doesn't give it an empty type">
+    <rule text="Model.a has no type in the snapshot" fhirpath="fixture('jv-logical-untyped-parent-output').snapshot.element.where(path = 'Model.a').type.empty()"/>
+  </test>
 </snapshot-generation-tests>

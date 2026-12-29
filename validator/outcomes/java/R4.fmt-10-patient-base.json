@@ -1,0 +1,60 @@
+{
+  "resourceType" : "OperationOutcome",
+  "issue" : [{
+    "severity" : "fatal",
+    "code" : "invalid",
+    "details" : {
+      "text" : "Contained resource does not appear to be a FHIR resource (unknown name 'Person1')"
+    },
+    "diagnostics" : "[2,23]",
+    "expression" : ["/f:Patient/f:contained"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+    }],
+    "severity" : "error",
+    "code" : "invalid",
+    "details" : {
+      "text" : "Resource requires an id, but none is present"
+    },
+    "diagnostics" : "[2,14]",
+    "expression" : ["Patient.contained[0]/*Resource/null*/"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+    }],
+    "severity" : "error",
+    "code" : "not-found",
+    "details" : {
+      "text" : "The System URI could not be determined for the code 'nope' in the ValueSet 'http://hl7.org/fhir/ValueSet/administrative-gender|4.0.1'"
+    },
+    "diagnostics" : "[3,25]",
+    "expression" : ["Patient.gender"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+    }],
+    "severity" : "error",
+    "code" : "code-invalid",
+    "details" : {
+      "text" : "The value provided ('nope') is not in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/administrative-gender|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'nope' in the ValueSet 'http://hl7.org/fhir/ValueSet/administrative-gender|4.0.1'; The provided code '#nope' is not in the value set 'http://hl7.org/fhir/ValueSet/administrative-gender|4.0.1')"
+    },
+    "diagnostics" : "[3,25]",
+    "expression" : ["Patient.gender"]
+  },
+  {
+    "severity" : "error",
+    "code" : "invalid",
+    "details" : {
+      "text" : "The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)"
+    },
+    "diagnostics" : "[2,14]",
+    "expression" : ["Patient.contained[0]"]
+  }]
+}

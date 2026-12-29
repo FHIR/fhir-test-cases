@@ -1,0 +1,69 @@
+{
+  "resourceType" : "OperationOutcome",
+  "issue" : [{
+    "severity" : "fatal",
+    "code" : "invalid",
+    "details" : {
+      "text" : "The resource 'http://example.com/c' is contained more than once. A resource is in one place in the resource that contains it"
+    },
+    "diagnostics" : "[9,59]",
+    "expression" : ["/Patient/contained/contained"]
+  },
+  {
+    "severity" : "fatal",
+    "code" : "invalid",
+    "details" : {
+      "text" : "The resource 'http://example.com/b' is contained more than once. A resource is in one place in the resource that contains it"
+    },
+    "diagnostics" : "[6,59]",
+    "expression" : ["/Patient/contained"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+    }],
+    "severity" : "error",
+    "code" : "invalid",
+    "details" : {
+      "text" : "Resource requires an id, but none is present"
+    },
+    "diagnostics" : "[4,24]",
+    "expression" : ["null.contained[0]/*Patient/null*/"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+    }],
+    "severity" : "error",
+    "code" : "invalid",
+    "details" : {
+      "text" : "Resource requires an id, but none is present"
+    },
+    "diagnostics" : "[8,24]",
+    "expression" : ["null.contained[0]/*Patient/null*/.contained[0]/*Patient/null*/"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+    }],
+    "severity" : "error",
+    "code" : "invalid",
+    "details" : {
+      "text" : "The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)"
+    },
+    "diagnostics" : "[8,24]",
+    "expression" : ["null.contained[0]/*Patient/null*/.contained[0]"]
+  },
+  {
+    "severity" : "error",
+    "code" : "invalid",
+    "details" : {
+      "text" : "The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)"
+    },
+    "diagnostics" : "[4,24]",
+    "expression" : ["null.contained[0]"]
+  }]
+}

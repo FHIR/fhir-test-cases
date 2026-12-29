@@ -765,6 +765,8 @@ Any text enclosed within is ignored
 		<test name="testRepeat4" testing="children" inputfile="questionnaire-example.xml"><expression>Questionnaire.children().code.count() = 2</expression><output type="boolean">true</output></test>
 		<test name="testRepeat5" testing="repeat" inputfile="patient-example.xml"><expression>Patient.name.repeat('test')</expression><output type="string">test</output></test>
 		<test name="testRepeat6" testing="repeat" description="$this is the item the expression is evaluated for" inputfile="patient-example.xml"><expression>(1 | 2).repeat($this).count() = 2</expression><output type="boolean">true</output></test>
+		<test name="testRepeatEmptyFocus" testing="repeat" description="a focus with no type: checking the types of the expression must end" inputfile="patient-example.xml"><expression>({}).repeat(extension).empty()</expression><output type="boolean">true</output></test>
+		<test name="testRepeatTypes" testing="repeat" description="the types of what repeat() finds are those of every round, not only the first: a lowerLimit is only in a SampledData, which is not found in the first round" inputfile="patient-example.xml"><expression>Patient.repeat(children()).lowerLimit.count() &gt;= 0</expression><output type="boolean">true</output></test>
 	</group>
 
 	<group name="testContentReference" description="An element reached through a contentReference keeps its own cardinality: Questionnaire.item.item.linkId is a single value, so comparing it is not a possible collection">
@@ -1056,11 +1058,15 @@ Any text enclosed within is ignored
 		<test name="testEncodeHex" testing="encode" version="2.1.0" inputfile="patient-example.xml"><expression>'test'.encode('hex')</expression><output type="string">74657374</output></test>
 		<test name="testEncodeBase64B" testing="encode" version="2.1.0" inputfile="patient-example.xml"><expression>'subjects?_d'.encode('base64')</expression><output type="string">c3ViamVjdHM/X2Q=</output></test>
 		<test name="testEncodeUrlBase64" testing="encode" version="2.1.0" inputfile="patient-example.xml"><expression>'subjects?_d'.encode('urlbase64')</expression><output type="string">c3ViamVjdHM_X2Q=</output></test>
+		<test name="testEncodeHexUtf8" testing="encode" description="the bytes of a string are its UTF-8 bytes, whatever the character set of the host" inputfile="patient-example.xml"><expression>'&#233;'.encode('hex')</expression><output type="string">C3A9</output></test>
+		<test name="testEncodeBase64Utf8" testing="encode" description="the bytes of a string are its UTF-8 bytes, whatever the character set of the host" inputfile="patient-example.xml"><expression>'&#233;'.encode('base64')</expression><output type="string">w6k=</output></test>
 
 		<test name="testDecodeBase64A" testing="decode" version="2.1.0" inputfile="patient-example.xml"><expression>'dGVzdA=='.decode('base64')</expression><output type="string">test</output></test>
 		<test name="testDecodeHex" testing="decode" version="2.1.0" inputfile="patient-example.xml"><expression>'74657374'.decode('hex')</expression><output type="string">test</output></test>
 		<test name="testDecodeBase64B" testing="decode" version="2.1.0" inputfile="patient-example.xml"><expression>'c3ViamVjdHM/X2Q='.decode('base64')</expression><output type="string">subjects?_d</output></test>
 		<test name="testDecodeUrlBase64" testing="decode" version="2.1.0" inputfile="patient-example.xml"><expression>'c3ViamVjdHM_X2Q='.decode('urlbase64')</expression><output type="string">subjects?_d</output></test>
+		<test name="testDecodeHexUtf8" testing="decode" description="the decoded bytes are read as UTF-8, whatever the character set of the host" inputfile="patient-example.xml"><expression>'c3a9'.decode('hex')</expression><output type="string">&#233;</output></test>
+		<test name="testDecodeBase64Utf8" testing="decode" description="the decoded bytes are read as UTF-8, whatever the character set of the host" inputfile="patient-example.xml"><expression>'w6k='.decode('base64')</expression><output type="string">&#233;</output></test>
 	</group>
 
 	<group name="testEscapeUnescape">
@@ -2230,6 +2236,10 @@ Any text enclosed within is ignored
 	  <test name="txTest01" testing="expand" mode="tx" inputfile="patient-example.xml"><expression>%terminologies.expand('http://hl7.org/fhir/ValueSet/administrative-gender').expansion.contains.count()</expression><output type="integer">4</output></test>
 	  <test name="txTest02" testing="validateVS" mode="tx" inputfile="patient-example.xml"><expression>%terminologies.validateVS('http://hl7.org/fhir/ValueSet/administrative-gender', $this.gender).parameter.where(name = 'result').value</expression><output type="boolean">true</output></test>
 	  <test name="txTest03" testing="translate" mode="tx" inputfile="patient-example.xml"><expression>%terminologies.translate('http://hl7.org/fhir/ConceptMap/cm-address-use-v2', $this.address.use).parameter.where(name = 'match').part.where(name = 'concept').value.code</expression><output type="code">H</output></test>
+	  <test name="txTest04" testing="validateVS" mode="tx" inputfile="patient-example.xml"><expression>%terminologies.validateVS('http://hl7.org/fhir/ValueSet/identifier-type', $this.identifier.type.coding.first()).parameter.where(name = 'result').value</expression><output type="boolean">true</output></test>
+	  <test name="txTest05" testing="validateVS" mode="tx" inputfile="patient-example.xml"><expression>%terminologies.validateVS('http://hl7.org/fhir/ValueSet/identifier-type', $this.identifier.type.first()).parameter.where(name = 'result').value</expression><output type="boolean">true</output></test>
+	  <test name="txTest06" testing="validateVS" mode="tx" inputfile="patient-example.xml"><expression>%terminologies.validateVS('http://hl7.org/fhir/ValueSet/identifier-type', $this.contact.relationship.coding.first()).parameter.where(name = 'result').value</expression><output type="boolean">false</output></test>
+	  <test name="txTest07" testing="validateVS" mode="tx" inputfile="patient-example.xml"><expression>%terminologies.validateVS('http://hl7.org/fhir/ValueSet/identifier-type', $this.contact.relationship.first()).parameter.where(name = 'result').value</expression><output type="boolean">false</output></test>
 	</group>
 	
 	<group name="HTMLChecks">

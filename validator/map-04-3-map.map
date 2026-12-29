@@ -1,0 +1,14 @@
+map "http://example.org/StructureMap/m" = "M"
+
+uses "http://hl7.org/fhir/StructureDefinition/Patient" alias P as source
+uses "http://hl7.org/fhir/StructureDefinition/Person" alias Q as target
+uses "http://hl7.org/fhir/StructureDefinition/HumanName" alias HS as source
+uses "http://hl7.org/fhir/StructureDefinition/HumanName" alias HT as target
+
+group main(source s : P, target t : Q) {
+  s.name -> t.name;
+}
+
+group names(source a : HumanName, target b : HumanName) <<types>> {
+  a.family as f -> b.family = f;
+}
