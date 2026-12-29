@@ -492,4 +492,10 @@
   <test gen="true" id="jv-logical-untyped-parent" description="A logical model with an element that has children and no type: the snapshot doesn't give it an empty type">
     <rule text="Model.a has no type in the snapshot" fhirpath="fixture('jv-logical-untyped-parent-output').snapshot.element.where(path = 'Model.a').type.empty()"/>
   </test>
+  <test gen="true" id="jv-additional-base-min-date" register="jv-additional-base-min-date-ab" description="A profile and its additional base both have minValueDate and maxValueDate: the snapshot has the stricter of each (was a ClassCastException)">
+    <rule text="The later minimum is kept" fhirpath="fixture('jv-additional-base-min-date-output').snapshot.element.where(path = 'Patient.birthDate').minValue.toString() = '1910-01-01'"/>
+    <rule text="The earlier maximum is kept" fhirpath="fixture('jv-additional-base-min-date-output').snapshot.element.where(path = 'Patient.birthDate').maxValue.toString() = '2020-12-31'"/>
+  </test>
+  <test gen="true" id="jv-fixed-period-precision" register="jv-fixed-period-precision-base" fail="true" regex=".*is not consistent with the fixed value inherited from the base.*" description="Error: a fixed Period with start 2020-01-01 where the base has a fixed Period with start 2020 (dates inside a fixed value are compared as they are written)"/>
+  <test gen="true" id="jv-pattern-choice-type" register="jv-pattern-choice-type-base" fail="true" regex=".*does not conform to the pattern inherited from the base.*" description="Error: a fixed value with an extension that has valueCode 'a' where the pattern of the base has valueString 'a'"/>
 </snapshot-generation-tests>
