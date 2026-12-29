@@ -2000,6 +2000,15 @@ Any text enclosed within is ignored
 		<test name="LowBoundaryTimeHour" testing="lowBoundary"><expression>@T10:30.lowBoundary(2)</expression><output type="time">@T10</output></test>
 		<test name="LowBoundaryTimeMinute" testing="lowBoundary"><expression>@T10:30:15.lowBoundary(4)</expression><output type="time">@T10:30</output></test>
 		<test name="LowBoundaryTimeSecond" testing="lowBoundary"><expression>@T10:30.lowBoundary(6)</expression><output type="time">@T10:30:00</output></test>
+		<test name="LowBoundaryDateDefault" testing="lowBoundary" description="the default precision for a date is the day (8 digits)"><expression>@2014-03.lowBoundary()</expression><output type="dateTime">@2014-03-01</output></test>
+		<test name="LowBoundaryDateYear" testing="lowBoundary" description="the precision is the number of digits: 4 is the year"><expression>@2014-03-15.lowBoundary(4)</expression><output type="dateTime">@2014</output></test>
+		<test name="LowBoundaryDateDay" testing="lowBoundary" description="8 is the day"><expression>@2014.lowBoundary(8)</expression><output type="dateTime">@2014-01-01</output></test>
+		<test name="LowBoundaryDateTimeHour" testing="lowBoundary" description="10 is the hour (not the day, which has 10 characters but 8 digits)"><expression>@2014-03-15T10:30+02:00.lowBoundary(10)</expression><output type="dateTime">@2014-03-15T10:00+02:00</output></test> <!-- the hour: FHIR has no dateTime that stops at the hour, so it is shown as T10:00, as the constant @2014-03-15T10 is -->
+		<test name="LowBoundaryDateHour" testing="lowBoundary" description="10 is the hour: for a date, the first hour it could be, in the earliest timezone"><expression>@2014-03.lowBoundary(10)</expression><output type="dateTime">@2014-03-01T00:00+14:00</output></test> <!-- the hour, shown as T00:00 (see above) -->
+		<test name="LowBoundaryDateTimeMinute" testing="lowBoundary" description="12 is the minute"><expression>@2014-03-15T10:30:20+02:00.lowBoundary(12)</expression><output type="dateTime">@2014-03-15T10:30+02:00</output></test>
+		<test name="LowBoundaryDateMinute" testing="lowBoundary" description="12 is the minute: for a date, the first minute it could be, in the earliest timezone"><expression>@2014.lowBoundary(12)</expression><output type="dateTime">@2014-01-01T00:00+14:00</output></test>
+		<test name="LowBoundaryDateNotDigits7" testing="lowBoundary" description="7 is the length of yyyy-MM, not a number of digits a date can have"><expression invalid="execution">@2014-03.lowBoundary(7)</expression></test>
+		<test name="LowBoundaryDateNotDigits5" testing="lowBoundary" description="5 is not a number of digits a date can have"><expression invalid="execution">@2014-03-15.lowBoundary(5)</expression></test>
 	</group>
 
 	<group name="HighBoundary">
@@ -2040,6 +2049,15 @@ Any text enclosed within is ignored
 		<test name="HighBoundaryTimeHour" testing="highBoundary"><expression>@T10:30.highBoundary(2)</expression><output type="time">@T10</output></test>
 		<test name="HighBoundaryTimeMinute" testing="highBoundary"><expression>@T10:30:15.highBoundary(4)</expression><output type="time">@T10:30</output></test>
 		<test name="HighBoundaryTimeSecond" testing="highBoundary"><expression>@T10:30.highBoundary(6)</expression><output type="time">@T10:30:59</output></test>
+		<test name="HighBoundaryDateDefault" testing="highBoundary" description="the default precision for a date is the day (8 digits)"><expression>@2014-02.highBoundary()</expression><output type="dateTime">@2014-02-28</output></test>
+		<test name="HighBoundaryDateYear" testing="highBoundary" description="the precision is the number of digits: 4 is the year"><expression>@2014-03-15.highBoundary(4)</expression><output type="dateTime">@2014</output></test>
+		<test name="HighBoundaryDateDay" testing="highBoundary" description="8 is the day"><expression>@2016-02.highBoundary(8)</expression><output type="dateTime">@2016-02-29</output></test>
+		<test name="HighBoundaryDateTimeHour" testing="highBoundary" description="10 is the hour (not the day, which has 10 characters but 8 digits)"><expression>@2014-03-15T10:30+02:00.highBoundary(10)</expression><output type="dateTime">@2014-03-15T10:00+02:00</output></test> <!-- the hour: FHIR has no dateTime that stops at the hour, so it is shown as T10:00, as the constant @2014-03-15T10 is -->
+		<test name="HighBoundaryDateHour" testing="highBoundary" description="10 is the hour: for a date, the last hour it could be, in the latest timezone"><expression>@2016-02.highBoundary(10)</expression><output type="dateTime">@2016-02-29T23:00-12:00</output></test> <!-- the hour, shown as T23:00 (see above) -->
+		<test name="HighBoundaryDateTimeMinute" testing="highBoundary" description="12 is the minute"><expression>@2014-03-15T10:30:20+02:00.highBoundary(12)</expression><output type="dateTime">@2014-03-15T10:30+02:00</output></test>
+		<test name="HighBoundaryDateMinute" testing="highBoundary" description="12 is the minute: for a date, the last minute it could be, in the latest timezone"><expression>@2014.highBoundary(12)</expression><output type="dateTime">@2014-12-31T23:59-12:00</output></test>
+		<test name="HighBoundaryDateNotDigits7" testing="highBoundary" description="7 is the length of yyyy-MM, not a number of digits a date can have"><expression invalid="execution">@2014-03.highBoundary(7)</expression></test>
+		<test name="HighBoundaryDateNotDigits5" testing="highBoundary" description="5 is not a number of digits a date can have"><expression invalid="execution">@2014-03-15.highBoundary(5)</expression></test>
 	</group>
 
   <group name="Comparable">
