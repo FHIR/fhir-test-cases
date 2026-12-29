@@ -1,0 +1,48 @@
+{
+ "resourceType": "StructureDefinition",
+ "url": "http://example.org/fhir/StructureDefinition/with-its-own-codes",
+ "name": "WithItsOwnCodes",
+ "status": "active",
+ "fhirVersion": "4.0.1",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Observation",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+ "derivation": "constraint",
+ "contained": [
+  {
+   "resourceType": "Basic",
+   "code": {
+    "text": "x"
+   }
+  },
+  {
+   "resourceType": "ValueSet",
+   "id": "codes",
+   "status": "active",
+   "compose": {
+    "include": [
+     {
+      "system": "http://hl7.org/fhir/administrative-gender"
+     }
+    ]
+   }
+  }
+ ],
+ "differential": {
+  "element": [
+   {
+    "id": "Observation",
+    "path": "Observation"
+   },
+   {
+    "id": "Observation.code",
+    "path": "Observation.code",
+    "binding": {
+     "strength": "required",
+     "valueSet": "#codes"
+    }
+   }
+  ]
+ }
+}

@@ -589,6 +589,7 @@ Any text enclosed within is ignored
 		<test name="testRepeat4" inputfile="questionnaire-example.xml"><expression>Questionnaire.children().code.count() = 2</expression><output type="boolean">true</output></test>
 		<test name="testRepeat5" inputfile="patient-example.xml"><expression>Patient.name.repeat('test')</expression><output type="string">test</output></test>
 		<test name="testRepeat6" testing="repeat" description="$this is the item the expression is evaluated for" inputfile="patient-example.xml"><expression>(1 | 2).repeat($this).count() = 2</expression><output type="boolean">true</output></test>
+		<test name="testRepeatEmptyFocus" testing="repeat" description="a focus with no type: checking the types of the expression must end" inputfile="patient-example.xml"><expression>({}).repeat(extension).empty()</expression><output type="boolean">true</output></test>
 	</group>
 
 	<group name="testContentReference" description="An element reached through a contentReference keeps its own cardinality: Questionnaire.item.item.linkId is a single value, so comparing it is not a possible collection">
@@ -865,11 +866,15 @@ Any text enclosed within is ignored
 		<test name="testEncodeHex" version="2.1.0" inputfile="patient-example.xml"><expression>'test'.encode('hex')</expression><output type="string">74657374</output></test>
 		<test name="testEncodeBase64B" version="2.1.0" inputfile="patient-example.xml"><expression>'subjects?_d'.encode('base64')</expression><output type="string">c3ViamVjdHM/X2Q=</output></test>
 		<test name="testEncodeUrlBase64" version="2.1.0" inputfile="patient-example.xml"><expression>'subjects?_d'.encode('urlbase64')</expression><output type="string">c3ViamVjdHM_X2Q=</output></test>
+		<test name="testEncodeHexUtf8" description="the bytes of a string are its UTF-8 bytes, whatever the character set of the host" inputfile="patient-example.xml"><expression>'&#233;'.encode('hex')</expression><output type="string">C3A9</output></test>
+		<test name="testEncodeBase64Utf8" description="the bytes of a string are its UTF-8 bytes, whatever the character set of the host" inputfile="patient-example.xml"><expression>'&#233;'.encode('base64')</expression><output type="string">w6k=</output></test>
 
 		<test name="testDecodeBase64A" version="2.1.0" inputfile="patient-example.xml"><expression>'dGVzdA=='.decode('base64')</expression><output type="string">test</output></test>
 		<test name="testDecodeHex" version="2.1.0" inputfile="patient-example.xml"><expression>'74657374'.decode('hex')</expression><output type="string">test</output></test>
 		<test name="testDecodeBase64B" version="2.1.0" inputfile="patient-example.xml"><expression>'c3ViamVjdHM/X2Q='.decode('base64')</expression><output type="string">subjects?_d</output></test>
 		<test name="testDecodeUrlBase64" version="2.1.0" inputfile="patient-example.xml"><expression>'c3ViamVjdHM_X2Q='.decode('urlbase64')</expression><output type="string">subjects?_d</output></test>
+		<test name="testDecodeHexUtf8" description="the decoded bytes are read as UTF-8, whatever the character set of the host" inputfile="patient-example.xml"><expression>'c3a9'.decode('hex')</expression><output type="string">&#233;</output></test>
+		<test name="testDecodeBase64Utf8" description="the decoded bytes are read as UTF-8, whatever the character set of the host" inputfile="patient-example.xml"><expression>'w6k='.decode('base64')</expression><output type="string">&#233;</output></test>
 	</group>
 
 	<group name="testEscapeUnescape">
