@@ -1,0 +1,42 @@
+{
+  "resourceType": "StructureMap", "url": "http://example.org/StructureMap/m", "name": "M", "status": "draft",
+  "structure": [
+    {"url": "http://hl7.org/fhir/StructureDefinition/Patient", "mode": "source", "alias": "P"},
+    {"url": "http://hl7.org/fhir/StructureDefinition/Person", "mode": "target", "alias": "Q"},
+    {"url": "http://hl7.org/fhir/StructureDefinition/HumanName", "mode": "source", "alias": "HS"},
+    {"url": "http://hl7.org/fhir/StructureDefinition/HumanName", "mode": "target", "alias": "HT"}
+  ],
+  "group": [
+    {
+      "name": "main", "typeMode": "none",
+      "input": [{"name": "s", "type": "P", "mode": "source"}, {"name": "t", "type": "Q", "mode": "target"}],
+      "rule": [
+        {
+          "name": "names", "source": [{"context": "s", "element": "name", "variable": "vvv"}],
+          "target": [
+            {
+              "context": "t", "contextType": "variable", "element": "name", "variable": "vvv",
+              "transform": "create"
+            }
+          ],
+          "dependent": [{"name": "DefaultMappingGroupAnonymousAlias", "variable": ["vvv", "vvv"]}]
+        }
+      ]
+    },
+    {
+      "name": "names", "typeMode": "types",
+      "input": [{"name": "a", "type": "HS", "mode": "source"}, {"name": "b", "type": "HT", "mode": "target"}],
+      "rule": [
+        {
+          "name": "f", "source": [{"context": "a", "element": "family", "variable": "f"}],
+          "target": [
+            {
+              "context": "b", "contextType": "variable", "element": "family", "transform": "copy",
+              "parameter": [{"valueId": "f"}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
