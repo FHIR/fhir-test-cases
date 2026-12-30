@@ -7247,6 +7247,40 @@
           "version": "3.0",
           "tests": [
             {
+              "name": "xv-dosage-r3-ok",
+              "file": "xv-dosage-r3-ok.json",
+              "description": "A pattern for a Dosage in an STU3 profile, with elements that are different in R5 and in R6 (asNeededCodeableConcept, doseQuantity, maxDosePerPeriod), and STU3 content that has them: valid. STU3 is converted by way of R5, and the pattern as it was written in STU3 goes with it",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-dosage-r3-ig-profile.json"
+              ],
+              "java": "java/R3.xv-dosage-r3-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-dosage-r3",
+                "java": "java/R3.xv-dosage-r3-ok-profile.json"
+              }
+            },
+            {
+              "name": "xv-dosage-r3-bad",
+              "file": "xv-dosage-r3-bad.json",
+              "description": "A pattern for a Dosage in an STU3 profile, and STU3 content with a different doseQuantity: an error, by its STU3 name",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-dosage-r3-ig-profile.json"
+              ],
+              "java": "java/R3.xv-dosage-r3-bad-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-dosage-r3",
+                "java": "java/R3.xv-dosage-r3-bad-profile.json"
+              }
+            },
+            {
               "name": "bug824/bug824-resource",
               "file": "bug824/bug824-resource.json",
               "supporting": [
@@ -7378,6 +7412,548 @@
         {
           "version": "4.0",
           "tests": [
+            {
+              "name": "slice-two-profiles-ext-a",
+              "file": "slice-two-profiles-ext-a.json",
+              "description": "Extensions are sliced by url, and the slice x (1..1) has a type with two profiles, each for an extension with its own url. Content is in the slice if it has the url of either. The first extension: valid. It was reported that the slicing cannot be evaluated, because the type has 2 profiles",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "two-profiles-ext-a-ig-profile.json",
+                "two-profiles-ext-b-ig-profile.json",
+                "two-profiles-ext-ig-profile.json"
+              ],
+              "java": "java/R4.slice-two-profiles-ext-a-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/two-profiles-ext",
+                "java": "java/R4.slice-two-profiles-ext-a-profile.json"
+              }
+            },
+            {
+              "name": "slice-two-profiles-ext-b",
+              "file": "slice-two-profiles-ext-b.json",
+              "description": "Extensions are sliced by url, and the slice x (1..1) has a type with two profiles, each for an extension with its own url. Content is in the slice if it has the url of either. The second extension: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "two-profiles-ext-a-ig-profile.json",
+                "two-profiles-ext-b-ig-profile.json",
+                "two-profiles-ext-ig-profile.json"
+              ],
+              "java": "java/R4.slice-two-profiles-ext-b-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/two-profiles-ext",
+                "java": "java/R4.slice-two-profiles-ext-b-profile.json"
+              }
+            },
+            {
+              "name": "slice-two-profiles-ext-both",
+              "file": "slice-two-profiles-ext-both.json",
+              "description": "Extensions are sliced by url, and the slice x (1..1) has a type with two profiles, each for an extension with its own url. Content is in the slice if it has the url of either. One of each: both are in the slice, which allows one: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "two-profiles-ext-a-ig-profile.json",
+                "two-profiles-ext-b-ig-profile.json",
+                "two-profiles-ext-ig-profile.json"
+              ],
+              "java": "java/R4.slice-two-profiles-ext-both-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/two-profiles-ext",
+                "java": "java/R4.slice-two-profiles-ext-both-profile.json"
+              }
+            },
+            {
+              "name": "slice-two-profiles-id-b",
+              "file": "slice-two-profiles-id-b.json",
+              "description": "Identifiers are sliced by system, and the slice x (1..1) has a type with two profiles of Identifier, each with a fixed system. An identifier with the system of the second profile: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "two-profiles-id-a-ig-profile.json",
+                "two-profiles-id-b-ig-profile.json",
+                "two-profiles-id-ig-profile.json"
+              ],
+              "java": "java/R4.slice-two-profiles-id-b-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/two-profiles-id",
+                "java": "java/R4.slice-two-profiles-id-b-profile.json"
+              }
+            },
+            {
+              "name": "slice-two-profiles-id-none",
+              "file": "slice-two-profiles-id-none.json",
+              "description": "Identifiers are sliced by system, and the slice x (1..1) has a type with two profiles of Identifier, each with a fixed system. An identifier with another system: it is in no slice, and x is required: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "two-profiles-id-a-ig-profile.json",
+                "two-profiles-id-b-ig-profile.json",
+                "two-profiles-id-ig-profile.json"
+              ],
+              "java": "java/R4.slice-two-profiles-id-none-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/two-profiles-id",
+                "java": "java/R4.slice-two-profiles-id-none-profile.json"
+              }
+            },
+            {
+              "name": "slice-two-profiles-nofix",
+              "file": "slice-two-profiles-nofix.json",
+              "description": "Identifiers are sliced by system, and the slice x has a type with two profiles of Identifier, of which only one has a fixed system. The system can't say whether content is in the slice, so the slicing cannot be evaluated: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "two-profiles-id-a-ig-profile.json",
+                "two-profiles-id-c-ig-profile.json",
+                "two-profiles-nofix-ig-profile.json"
+              ],
+              "java": "java/R4.slice-two-profiles-nofix-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/two-profiles-nofix",
+                "java": "java/R4.slice-two-profiles-nofix-profile.json"
+              }
+            },
+            {
+              "name": "slice-nodisc-a",
+              "file": "slice-nodisc-a.json",
+              "description": "A slicing with no discriminator, with a slice a (1..1, a fixed system) and a slice b (0..1, another fixed system, and use is required). Content is in a slice if it meets all the rules of the slice. One identifier with the system of a: valid, it is in a. It was reported that a is missing: nothing was ever matched to a slice when there is no discriminator",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-nodisc-open-ig-profile.json"
+              ],
+              "java": "java/R4.slice-nodisc-a-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-nodisc-open",
+                "java": "java/R4.slice-nodisc-a-profile.json"
+              }
+            },
+            {
+              "name": "slice-nodisc-both",
+              "file": "slice-nodisc-both.json",
+              "description": "A slicing with no discriminator, with a slice a (1..1, a fixed system) and a slice b (0..1, another fixed system, and use is required). Content is in a slice if it meets all the rules of the slice. One identifier for a, and one for b with a use: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-nodisc-open-ig-profile.json"
+              ],
+              "java": "java/R4.slice-nodisc-both-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-nodisc-open",
+                "java": "java/R4.slice-nodisc-both-profile.json"
+              }
+            },
+            {
+              "name": "slice-nodisc-not-b",
+              "file": "slice-nodisc-not-b.json",
+              "description": "A slicing with no discriminator, with a slice a (1..1, a fixed system) and a slice b (0..1, another fixed system, and use is required). Content is in a slice if it meets all the rules of the slice. One identifier for a, and one with the system of b and no use: that one doesn't meet the rules of b, so it is in no slice, which is allowed (the slicing is open). The hint says why it is not in b",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-nodisc-open-ig-profile.json"
+              ],
+              "java": "java/R4.slice-nodisc-not-b-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-nodisc-open",
+                "java": "java/R4.slice-nodisc-not-b-profile.json"
+              }
+            },
+            {
+              "name": "slice-nodisc-no-a",
+              "file": "slice-nodisc-no-a.json",
+              "description": "A slicing with no discriminator, with a slice a (1..1, a fixed system) and a slice b (0..1, another fixed system, and use is required). Content is in a slice if it meets all the rules of the slice. One identifier, for b: an error, a is required",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-nodisc-open-ig-profile.json"
+              ],
+              "java": "java/R4.slice-nodisc-no-a-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-nodisc-open",
+                "java": "java/R4.slice-nodisc-no-a-profile.json"
+              }
+            },
+            {
+              "name": "slice-nodisc-two-a",
+              "file": "slice-nodisc-two-a.json",
+              "description": "A slicing with no discriminator, with a slice a (1..1, a fixed system) and a slice b (0..1, another fixed system, and use is required). Content is in a slice if it meets all the rules of the slice. Two identifiers for a: an error, a is 1..1",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-nodisc-open-ig-profile.json"
+              ],
+              "java": "java/R4.slice-nodisc-two-a-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-nodisc-open",
+                "java": "java/R4.slice-nodisc-two-a-profile.json"
+              }
+            },
+            {
+              "name": "slice-nodisc-closed-ok",
+              "file": "slice-nodisc-closed-ok.json",
+              "description": "The same slicing, closed. One identifier for a, and one for b: valid. Every one was rejected",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-nodisc-closed-ig-profile.json"
+              ],
+              "java": "java/R4.slice-nodisc-closed-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-nodisc-closed",
+                "java": "java/R4.slice-nodisc-closed-ok-profile.json"
+              }
+            },
+            {
+              "name": "slice-nodisc-closed-other",
+              "file": "slice-nodisc-closed-other.json",
+              "description": "The same slicing, closed. One identifier for a, and one that meets the rules of neither slice: an error for that one",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-nodisc-closed-ig-profile.json"
+              ],
+              "java": "java/R4.slice-nodisc-closed-other-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-nodisc-closed",
+                "java": "java/R4.slice-nodisc-closed-other-profile.json"
+              }
+            },
+            {
+              "name": "slicing-openatend-end",
+              "file": "slicing-openatend-end.json",
+              "description": "An ordered slicing that is openAtEnd, with slices a and b: an identifier in a, one in b, and then one that is in no slice: valid, content that is in no slice is allowed at the end",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slicing-openatend-ig-profile.json"
+              ],
+              "java": "java/R4.slicing-openatend-end-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slicing-openatend",
+                "java": "java/R4.slicing-openatend-end-profile.json"
+              }
+            },
+            {
+              "name": "slicing-openatend-first",
+              "file": "slicing-openatend-first.json",
+              "description": "An ordered slicing that is openAtEnd: an identifier that is in no slice, and then one in slice a: an error for the first, content that is in no slice is only allowed at the end. openAtEnd was treated as open",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slicing-openatend-ig-profile.json"
+              ],
+              "java": "java/R4.slicing-openatend-first-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slicing-openatend",
+                "java": "java/R4.slicing-openatend-first-profile.json"
+              }
+            },
+            {
+              "name": "slicing-openatend-middle",
+              "file": "slicing-openatend-middle.json",
+              "description": "An ordered slicing that is openAtEnd: an identifier in slice a, one that is in no slice, and then one in slice b: an error for the one in the middle",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slicing-openatend-ig-profile.json"
+              ],
+              "java": "java/R4.slicing-openatend-middle-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slicing-openatend",
+                "java": "java/R4.slicing-openatend-middle-profile.json"
+              }
+            },
+            {
+              "name": "slicing-openatend-two",
+              "file": "slicing-openatend-two.json",
+              "description": "An ordered slicing that is openAtEnd: an identifier in slice a, and then two that are in no slice: valid, both are at the end",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slicing-openatend-ig-profile.json"
+              ],
+              "java": "java/R4.slicing-openatend-two-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slicing-openatend",
+                "java": "java/R4.slicing-openatend-two-profile.json"
+              }
+            },
+            {
+              "name": "slicing-ordered-open-gap-ok",
+              "file": "slicing-ordered-open-gap-ok.json",
+              "description": "An ordered slicing that is open, with slices a and b: an identifier in a, one that is in no slice, and then one in b: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slicing-ordered-open-ig-profile.json"
+              ],
+              "java": "java/R4.slicing-ordered-open-gap-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slicing-ordered-open",
+                "java": "java/R4.slicing-ordered-open-gap-ok-profile.json"
+              }
+            },
+            {
+              "name": "slicing-ordered-open-gap",
+              "file": "slicing-ordered-open-gap.json",
+              "description": "An ordered slicing that is open, with slices a and b: an identifier in b, one that is in no slice, and then one in a: the slices are out of order. The one in between hid that",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slicing-ordered-open-ig-profile.json"
+              ],
+              "java": "java/R4.slicing-ordered-open-gap-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slicing-ordered-open",
+                "java": "java/R4.slicing-ordered-open-gap-profile.json"
+              }
+            },
+            {
+              "name": "default-slice-only-a",
+              "file": "default-slice-only-a.json",
+              "description": "A closed slicing with a slice a and a default slice (@default, 0..1, use is required). One identifier, in slice a, without a use: valid. It was reported that the slicing can't be evaluated, for the default slice",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "default-slice-closed-ig-profile.json"
+              ],
+              "java": "java/R4.default-slice-only-a-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/default-slice-closed",
+                "java": "java/R4.default-slice-only-a-profile.json"
+              }
+            },
+            {
+              "name": "default-slice-ok",
+              "file": "default-slice-ok.json",
+              "description": "A closed slicing with a slice a and a default slice (use is required): an identifier in slice a, and another that is in no slice and has a use: valid - the other one is in the default slice",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "default-slice-closed-ig-profile.json"
+              ],
+              "java": "java/R4.default-slice-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/default-slice-closed",
+                "java": "java/R4.default-slice-ok-profile.json"
+              }
+            },
+            {
+              "name": "default-slice-rule",
+              "file": "default-slice-rule.json",
+              "description": "A closed slicing with a slice a and a default slice (use is required): an identifier that is in no other slice and has no use is an error, by the rule of the default slice",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "default-slice-closed-ig-profile.json"
+              ],
+              "java": "java/R4.default-slice-rule-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/default-slice-closed",
+                "java": "java/R4.default-slice-rule-profile.json"
+              }
+            },
+            {
+              "name": "default-slice-max",
+              "file": "default-slice-max.json",
+              "description": "A closed slicing with a slice a and a default slice (0..1): two identifiers that are in no other slice are one more than the default slice allows",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "default-slice-closed-ig-profile.json"
+              ],
+              "java": "java/R4.default-slice-max-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/default-slice-closed",
+                "java": "java/R4.default-slice-max-profile.json"
+              }
+            },
+            {
+              "name": "default-slice-open",
+              "file": "default-slice-open.json",
+              "description": "An open slicing with a slice a and a slice @default (1..1, use is required): a default slice is only allowed when the slicing is closed, so it is ignored. An identifier in no slice, with no use, is valid, and there is no error that the @default slice is missing",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "default-slice-open-ig-profile.json"
+              ],
+              "java": "java/R4.default-slice-open-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/default-slice-open",
+                "java": "java/R4.default-slice-open-profile.json"
+              }
+            },
+            {
+              "name": "xv-merge-r4-ok",
+              "file": "xv-merge-r4-ok.json",
+              "description": "An R4 profile with a pattern for a Dosage (route), and an additional base with another pattern for it (method): the two are merged, and content with both is valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-merge-r4-ab-ig-profile.json",
+                "xv-merge-r4-ig-profile.json"
+              ],
+              "java": "java/R4.xv-merge-r4-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-merge-r4",
+                "java": "java/R4.xv-merge-r4-ok-profile.json"
+              }
+            },
+            {
+              "name": "xv-merge-r4-bad",
+              "file": "xv-merge-r4-bad.json",
+              "description": "An R4 profile with a pattern for a Dosage (route), and an additional base with another pattern for it (method): content with the route and no method is an error. The merged pattern is what is checked - the R4 form of the pattern of the profile alone, which has no method, is not used in place of it",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-merge-r4-ab-ig-profile.json",
+                "xv-merge-r4-ig-profile.json"
+              ],
+              "java": "java/R4.xv-merge-r4-bad-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-merge-r4",
+                "java": "java/R4.xv-merge-r4-bad-profile.json"
+              }
+            },
+            {
+              "name": "xv-dosage-r4-ok",
+              "file": "xv-dosage-r4-ok.json",
+              "description": "A pattern for a Dosage in an R4 profile, with elements that R6 names or structures differently (asNeededCodeableConcept, site, maxDosePerPeriod), and R4 content that has them, with more: valid. The pattern is compared as it was written in R4, not as it was converted to",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-dosage-r4-ig-profile.json"
+              ],
+              "java": "java/R4.xv-dosage-r4-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-dosage-r4",
+                "java": "java/R4.xv-dosage-r4-ok-profile.json"
+              }
+            },
+            {
+              "name": "xv-dosage-r4-bad",
+              "file": "xv-dosage-r4-bad.json",
+              "description": "A pattern for a Dosage in an R4 profile, and R4 content with a different asNeededCodeableConcept and no maxDosePerPeriod: an error for each, by their R4 names",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-dosage-r4-ig-profile.json"
+              ],
+              "java": "java/R4.xv-dosage-r4-bad-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-dosage-r4",
+                "java": "java/R4.xv-dosage-r4-bad-profile.json"
+              }
+            },
+            {
+              "name": "xv-dosage-r4-child-bad",
+              "file": "xv-dosage-r4-child-bad.json",
+              "description": "A profile on the R4 profile with the Dosage pattern, with its snapshot generated here: the pattern is still compared as it was written in R4, so the same two errors",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-dosage-r4-ig-profile.json",
+                "xv-dosage-r4-child-ig-profile.json"
+              ],
+              "java": "java/R4.xv-dosage-r4-child-bad-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-dosage-r4-child",
+                "java": "java/R4.xv-dosage-r4-child-bad-profile.json"
+              }
+            },
+            {
+              "name": "xv-sampled-r4-ok",
+              "file": "xv-sampled-r4-ok.json",
+              "description": "A fixed SampledData in an R4 profile (period is interval and intervalUnit in R6), and R4 content that is the same: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-sampled-r4-ig-profile.json"
+              ],
+              "java": "java/R4.xv-sampled-r4-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-sampled-r4",
+                "java": "java/R4.xv-sampled-r4-ok-profile.json"
+              }
+            },
+            {
+              "name": "xv-sampled-r4-bad",
+              "file": "xv-sampled-r4-bad.json",
+              "description": "A fixed SampledData in an R4 profile, and R4 content with a different period and an element more (factor): an error for each",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-sampled-r4-ig-profile.json"
+              ],
+              "java": "java/R4.xv-sampled-r4-bad-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-sampled-r4",
+                "java": "java/R4.xv-sampled-r4-bad-profile.json"
+              }
+            },
             {
               "name": "fixed-complex-ok",
               "file": "fixed-complex-ok.json",
@@ -10289,6 +10865,40 @@
         {
           "version": "5.0",
           "tests": [
+            {
+              "name": "xv-dosage-r5-ok",
+              "file": "xv-dosage-r5-ok.json",
+              "description": "A pattern for a Dosage in an R5 profile, with an element that R6 structures differently (maxDosePerPeriod), and R5 content that has it: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-dosage-r5-ig-profile.json"
+              ],
+              "java": "java/R5.xv-dosage-r5-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-dosage-r5",
+                "java": "java/R5.xv-dosage-r5-ok-profile.json"
+              }
+            },
+            {
+              "name": "xv-dosage-r5-bad",
+              "file": "xv-dosage-r5-bad.json",
+              "description": "A pattern for a Dosage in an R5 profile, and R5 content with no maxDosePerPeriod: an error, by its R5 name",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-dosage-r5-ig-profile.json"
+              ],
+              "java": "java/R5.xv-dosage-r5-bad-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-dosage-r5",
+                "java": "java/R5.xv-dosage-r5-bad-profile.json"
+              }
+            },
             {
               "name": "reslice-three-levels-ok",
               "file": "reslice-three-levels-ok.json",
@@ -14939,6 +15549,159 @@
               "file": "sd-root-extension.xml",
               "description": "Root element of an extension: meaningWhenMissing, isModifier and isModifierReason are allowed",
               "java": "java/R5.sd-root-extension-base.json"
+            },
+            {
+              "name": "sd-slicing-openatend-unordered",
+              "file": "sd-slicing-openatend-unordered.json",
+              "description": "A slicing that is openAtEnd and not ordered: an error, since openAtEnd only allows content that is in none of the slices after the slices, and that needs the slices to be in order",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-slicing-openatend-unordered-base.json"
+            },
+            {
+              "name": "sd-slicing-openatend-ordered",
+              "file": "sd-slicing-openatend-ordered.json",
+              "description": "A slicing that is openAtEnd and ordered: valid",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-slicing-openatend-ordered-base.json"
+            },
+            {
+              "name": "sd-default-slice-ok",
+              "file": "sd-default-slice-ok.json",
+              "description": "A closed slicing with a slice and a default slice (@default) that has a rule for use, and no value for the discriminator: valid",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-default-slice-ok-base.json"
+            },
+            {
+              "name": "sd-default-slice-open",
+              "file": "sd-default-slice-open.json",
+              "description": "A default slice (@default) in a slicing that is open: an error, since a default slice is only allowed when the slicing is closed, and its rules are ignored when content is validated",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-default-slice-open-base.json"
+            },
+            {
+              "name": "sd-default-slice-discriminator",
+              "file": "sd-default-slice-discriminator.json",
+              "description": "A default slice (@default) that has a fixed value for the discriminator of the slicing: an error, since the default slice is for the content that is in none of the other slices",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-default-slice-discriminator-base.json"
+            },
+            {
+              "name": "sd-default-slice-resliced",
+              "file": "sd-default-slice-resliced.json",
+              "description": "A default slice (@default) that has a slicing of its own, and a reslice (@default/official): errors, since a default slice can't be resliced",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-default-slice-resliced-base.json"
+            },
+            {
+              "name": "sd-default-slice-type",
+              "file": "sd-default-slice-type.json",
+              "description": "A default slice (@default) on an element that is sliced by type: an error, since type slicing has a slice for every type",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-default-slice-type-base.json"
+            },
+            {
+              "name": "sd-reslice-no-parent",
+              "file": "sd-reslice-no-parent.json",
+              "description": "A reslice (phone/work) of a slice that is not defined (phone): an error from the snapshot generator, which goes on and makes the slice as any other slice",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-reslice-no-parent-base.json"
+            },
+            {
+              "name": "sd-reslice-min-exceeds",
+              "file": "sd-reslice-min-exceeds.json",
+              "description": "The phone slice is 0..1, and its reslices phone/work and phone/home are both 1..1: an error, since the reslices need two repetitions and the slice they reslice allows one",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-reslice-min-exceeds-base.json"
+            },
+            {
+              "name": "sd-reslice-closed-max",
+              "file": "sd-reslice-closed-max.json",
+              "description": "The phone slice is 3..*, and it is resliced, closed, into phone/work (0..1) and phone/home (0..1): an error, since every phone has to be in a reslice and they allow two between them",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-reslice-closed-max-base.json"
+            },
+            {
+              "name": "sd-reslice-contradicts",
+              "file": "sd-reslice-contradicts.json",
+              "description": "The phone slice has system = phone, and its reslice phone/work has system = email: an error, since content is in a reslice only if it is in the slice that is resliced",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-reslice-contradicts-base.json"
+            },
+            {
+              "name": "sd-slice-no-discriminator",
+              "file": "sd-slice-no-discriminator.json",
+              "description": "A slice (b) with no value for the discriminator of the slicing: an error in the profile. It was only reported when content for the slicer was validated, as slicing that cannot be evaluated",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-slice-no-discriminator-base.json"
+            },
+            {
+              "name": "sd-slice-same-discriminator",
+              "file": "sd-slice-same-discriminator.json",
+              "description": "Two slices (a and b) with the same value for the discriminator of the slicing: an error in the profile, since anything in one of them is in the other. It was only reported for content that matched both",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-slice-same-discriminator-base.json"
+            },
+            {
+              "name": "sd-slice-decimal-precision",
+              "file": "sd-slice-decimal-precision.json",
+              "description": "Two slices with the same number for a decimal discriminator, written with a different precision (2.5 and 2.50): a hint, since a decimal is matched as it is written and these are different slices",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-slice-decimal-precision-base.json"
+            },
+            {
+              "name": "sd-element-id-path",
+              "file": "sd-element-id-path.json",
+              "description": "Ids in a differential that don't agree with the element: an id that doesn't follow the path (warning), an id for one slice with the sliceName of another (error), an id for a slice with no sliceName (warning), and a sliceName that isn't in the id (warning)",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "suppress": [
+                "Same id 'Patient.telecom' on multiple elements"
+              ],
+              "java": "java/R5.sd-element-id-path-base.json"
             },
             {
               "name": "sd-slices-ms",

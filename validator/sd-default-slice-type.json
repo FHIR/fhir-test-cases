@@ -1,0 +1,48 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "sddefault-slice-type",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/sddefault-slice-type",
+  "name": "Sddefault_slice_type",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Observation",
+        "path": "Observation"
+      },
+      {
+        "id": "Observation.value[x]",
+        "path": "Observation.value[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "rules": "closed"
+        }
+      },
+      {
+        "id": "Observation.value[x]:valueQuantity",
+        "path": "Observation.value[x]",
+        "sliceName": "valueQuantity",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ]
+      },
+      {
+        "id": "Observation.value[x]:@default",
+        "path": "Observation.value[x]",
+        "sliceName": "@default"
+      }
+    ]
+  }
+}

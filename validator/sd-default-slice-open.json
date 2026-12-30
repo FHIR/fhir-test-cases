@@ -1,0 +1,58 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "sddefault-slice-open",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/sddefault-slice-open",
+  "name": "Sddefault_slice_open",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.identifier",
+        "path": "Patient.identifier",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.identifier:a",
+        "path": "Patient.identifier",
+        "sliceName": "a",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Patient.identifier:a.system",
+        "path": "Patient.identifier.system",
+        "min": 1,
+        "fixedUri": "http://example.org/a"
+      },
+      {
+        "id": "Patient.identifier:@default",
+        "path": "Patient.identifier",
+        "sliceName": "@default",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Patient.identifier:@default.use",
+        "path": "Patient.identifier.use",
+        "min": 1
+      }
+    ]
+  }
+}

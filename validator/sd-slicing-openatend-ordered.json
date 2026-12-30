@@ -1,0 +1,46 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "sdslicingopenatendordered",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/sdslicingopenatendordered",
+  "name": "Sdslicingopenatendordered",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.identifier",
+        "path": "Patient.identifier",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "ordered": true,
+          "rules": "openAtEnd"
+        }
+      },
+      {
+        "id": "Patient.identifier:a",
+        "path": "Patient.identifier",
+        "sliceName": "a",
+        "max": "1"
+      },
+      {
+        "id": "Patient.identifier:a.system",
+        "path": "Patient.identifier.system",
+        "min": 1,
+        "fixedUri": "http://example.org/a"
+      }
+    ]
+  }
+}

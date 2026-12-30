@@ -1,0 +1,78 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "sdreslice-closed-max",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/sdreslice-closed-max",
+  "name": "Sdreslice_closed_max",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.telecom",
+        "path": "Patient.telecom",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.telecom:phone",
+        "path": "Patient.telecom",
+        "sliceName": "phone",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "use"
+            }
+          ],
+          "rules": "closed"
+        },
+        "min": 3
+      },
+      {
+        "id": "Patient.telecom:phone.system",
+        "path": "Patient.telecom.system",
+        "min": 1,
+        "fixedCode": "phone"
+      },
+      {
+        "id": "Patient.telecom:phone/work",
+        "path": "Patient.telecom",
+        "sliceName": "phone/work",
+        "max": "1"
+      },
+      {
+        "id": "Patient.telecom:phone/work.use",
+        "path": "Patient.telecom.use",
+        "min": 1,
+        "fixedCode": "work"
+      },
+      {
+        "id": "Patient.telecom:phone/home",
+        "path": "Patient.telecom",
+        "sliceName": "phone/home",
+        "max": "1"
+      },
+      {
+        "id": "Patient.telecom:phone/home.use",
+        "path": "Patient.telecom.use",
+        "min": 1,
+        "fixedCode": "home"
+      }
+    ]
+  }
+}
