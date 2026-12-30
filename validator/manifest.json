@@ -10205,6 +10205,308 @@
           "version": "5.0",
           "tests": [
             {
+              "name": "sparse-slice-unknown-sd",
+              "file": "sparse-slice-unknown-ig-profile.json",
+              "description": "A profile with rules for content in a slice that is defined nowhere (identifier:zzz), with no element for the slice: one warning for the slice, on the first of the rules. The rule for content in the inherited slice a gets no warning",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "sparse-slice-base-ig-profile.json"
+              ],
+              "java": "java/R5.sparse-slice-unknown-sd-base.json"
+            },
+            {
+              "name": "sparse-slice-child-ok",
+              "file": "sparse-slice-child-ok.json",
+              "description": "A profile has a rule for a child of an inherited slice (identifier:a.value is required) and no element for the slice. An identifier in slice a with a value, and one outside the slice without a value: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "sparse-slice-base-ig-profile.json",
+                "sparse-slice-child-ig-profile.json"
+              ],
+              "java": "java/R5.sparse-slice-child-ok-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/sparseslicechild",
+                "java": "java/R5.sparse-slice-child-ok-profile.json"
+              }
+            },
+            {
+              "name": "sparse-slice-child-missing",
+              "file": "sparse-slice-child-missing.json",
+              "description": "A profile has a rule for a child of an inherited slice (identifier:a.value is required) and no element for the slice. The identifier in slice a has no value: an error for that one, and not for the one outside the slice",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "sparse-slice-base-ig-profile.json",
+                "sparse-slice-child-ig-profile.json"
+              ],
+              "java": "java/R5.sparse-slice-child-missing-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/sparseslicechild",
+                "java": "java/R5.sparse-slice-child-missing-profile.json"
+              }
+            },
+            {
+              "name": "reslice-same-profile-ok",
+              "file": "reslice-same-profile-ok.json",
+              "description": "Reslicing defined in one profile (FHIR-60572): telecom is sliced by system, and the phone slice is resliced by use in the same profile. A work, a home and a mobile phone and an email: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-same-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-same-profile-ok-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/reslicesameprofile",
+                "java": "java/R5.reslice-same-profile-ok-profile.json"
+              }
+            },
+            {
+              "name": "reslice-same-profile-two-work",
+              "file": "reslice-same-profile-two-work.json",
+              "description": "Reslicing defined in one profile: two work phones, and phone/work is 1..1: an error. The email with use = work is not in phone/work",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-same-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-same-profile-two-work-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/reslicesameprofile",
+                "java": "java/R5.reslice-same-profile-two-work-profile.json"
+              }
+            },
+            {
+              "name": "reslice-same-profile-sd",
+              "file": "reslice-same-ig-profile.json",
+              "description": "The profile that defines a slice and its reslices in one profile is valid: no message that the slice tries to redefine the slicing",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.reslice-same-profile-sd-base.json"
+            },
+            {
+              "name": "reslice-not-reslicing-sd",
+              "file": "reslice-not-reslicing-ig-profile.json",
+              "description": "A profile where a slice has a slicing that adds a discriminator, and no reslices: a warning that the slicing has no effect, since a slice cannot change the slicing it is part of",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.reslice-not-reslicing-sd-base.json"
+            },
+            {
+              "name": "reslice-not-reslicing",
+              "file": "reslice-not-reslicing.json",
+              "description": "Content for the profile where a slice adds a discriminator that is not used for reslicing: the slices are all matched by system alone, so every email matches both email and emailwork, whatever its use",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-not-reslicing-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-not-reslicing-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/reslicenotreslicing",
+                "java": "java/R5.reslice-not-reslicing-profile.json"
+              }
+            },
+            {
+              "name": "reslice-ok",
+              "file": "reslice-ok.json",
+              "description": "Reslicing: telecom is sliced by system (phone, email), and the phone slice is resliced by use (phone/work 1..1, phone/home 0..1). A work phone, a home phone, a mobile phone (in phone, in no reslice), an email and a fax (in no slice): valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-ok-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceconstrained",
+                "java": "java/R5.reslice-ok-profile.json"
+              }
+            },
+            {
+              "name": "reslice-two-work",
+              "file": "reslice-two-work.json",
+              "description": "Reslicing: two work phones, and phone/work is 1..1: an error for the reslice, and nothing else",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-two-work-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceconstrained",
+                "java": "java/R5.reslice-two-work-profile.json"
+              }
+            },
+            {
+              "name": "reslice-no-work",
+              "file": "reslice-no-work.json",
+              "description": "Reslicing: a home phone and no work phone, and phone/work is 1..1: an error for the missing reslice",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-no-work-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceconstrained",
+                "java": "java/R5.reslice-no-work-profile.json"
+              }
+            },
+            {
+              "name": "reslice-not-in-slice",
+              "file": "reslice-not-in-slice.json",
+              "description": "Reslicing: an email with use = work is not in the phone slice, so it is not in phone/work either: an error for the missing phone/work, and email is satisfied",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-not-in-slice-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceconstrained",
+                "java": "java/R5.reslice-not-in-slice-profile.json"
+              }
+            },
+            {
+              "name": "reslice-no-email",
+              "file": "reslice-no-email.json",
+              "description": "Reslicing: a work phone and no email: an error for the missing email slice only",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-no-email-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceconstrained",
+                "java": "java/R5.reslice-no-email-profile.json"
+              }
+            },
+            {
+              "name": "reslice-inherited-ok",
+              "file": "reslice-inherited-ok.json",
+              "description": "Reslicing, in a profile on the profile that reslices: phone is 1..*, and the work phone needs a value. A work phone with a value and an email: valid - the work phone counts for the phone slice too",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json",
+                "reslice-inherited-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-inherited-ok-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceinheritedconstrained",
+                "java": "java/R5.reslice-inherited-ok-profile.json"
+              }
+            },
+            {
+              "name": "reslice-inherited-no-value",
+              "file": "reslice-inherited-no-value.json",
+              "description": "Reslicing, in a profile on the profile that reslices: the work phone has no value (an error), and the home phone doesn't need one",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json",
+                "reslice-inherited-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-inherited-no-value-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceinheritedconstrained",
+                "java": "java/R5.reslice-inherited-no-value-profile.json"
+              }
+            },
+            {
+              "name": "reslice-closed-ok",
+              "file": "reslice-closed-ok.json",
+              "description": "Closed reslicing: the phone slice is resliced by use, closed, into phone/work and phone/home. A work phone, a home phone and an email: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-closed-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-closed-ok-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceclosed",
+                "java": "java/R5.reslice-closed-ok-profile.json"
+              }
+            },
+            {
+              "name": "reslice-closed-other",
+              "file": "reslice-closed-other.json",
+              "description": "Closed reslicing: a mobile phone is in the phone slice and in none of its reslices: an error. An email with use = mobile is fine, the email slice is not resliced",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-closed-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-closed-other-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceclosed",
+                "java": "java/R5.reslice-closed-other-profile.json"
+              }
+            },
+            {
+              "name": "reslice-closed-parent-rule",
+              "file": "reslice-closed-parent-rule.json",
+              "description": "Closed reslicing: the phone slice says value is required, and that applies to its reslices: a work phone with no value is an error. An email with no value is fine",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-closed-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-closed-parent-rule-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceclosed",
+                "java": "java/R5.reslice-closed-parent-rule-profile.json"
+              }
+            },
+            {
               "name": "fix-01-14-observation",
               "file": "fix-01-14-observation.json",
               "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 14)",

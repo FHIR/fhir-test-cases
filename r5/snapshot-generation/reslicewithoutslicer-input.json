@@ -1,0 +1,46 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "reslicewithoutslicer",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/reslicewithoutslicer",
+  "name": "Reslicewithoutslicer",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "derivation": "constraint",
+  "baseDefinition": "http://hl7.org/fhir/test/StructureDefinition/inherited-reslicing-base",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.telecom:phone",
+        "path": "Patient.telecom",
+        "sliceName": "phone",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "use"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.telecom:phone/work",
+        "path": "Patient.telecom",
+        "sliceName": "phone/work",
+        "max": "1"
+      },
+      {
+        "id": "Patient.telecom:phone/work.use",
+        "path": "Patient.telecom.use",
+        "min": 1,
+        "fixedCode": "work"
+      }
+    ]
+  }
+}
