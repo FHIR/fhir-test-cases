@@ -7663,6 +7663,145 @@
               }
             },
             {
+              "name": "slicing-openatend-unordered-first",
+              "file": "slicing-openatend-unordered-first.json",
+              "description": "A slicing that is openAtEnd and not ordered: an identifier that is in no slice, and then one in slice a: valid. openAtEnd requires that the slicing is ordered, which is an error when the profile is validated, and for content the slicing is treated as open",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slicing-openatend-unordered-ig-profile.json"
+              ],
+              "java": "java/R4.slicing-openatend-unordered-first-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slicing-openatend-unordered",
+                "java": "java/R4.slicing-openatend-unordered-first-profile.json"
+              }
+            },
+            {
+              "name": "slice-nodisc-overlap-both",
+              "file": "slice-nodisc-overlap-both.json",
+              "description": "A slicing with no discriminator, with a slice a (use is required) and a slice b (value is required): an identifier with a use and a value meets the rules of both slices, which is an error",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-nodisc-overlap-ig-profile.json"
+              ],
+              "java": "java/R4.slice-nodisc-overlap-both-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-nodisc-overlap",
+                "java": "java/R4.slice-nodisc-overlap-both-profile.json"
+              }
+            },
+            {
+              "name": "slice-pattern-on-slice-ok",
+              "file": "slice-pattern-on-slice-ok.json",
+              "description": "A slicing by system, where the slice says what its system is with a pattern for the Identifier on the slice itself, not with a fixed value on system. An identifier with that system and a value, and one with another system and no value: valid. It was reported that the slicing cannot be evaluated",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-pattern-on-slice-ig-profile.json"
+              ],
+              "java": "java/R4.slice-pattern-on-slice-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-pattern-on-slice",
+                "java": "java/R4.slice-pattern-on-slice-ok-profile.json"
+              }
+            },
+            {
+              "name": "slice-pattern-on-slice-two",
+              "file": "slice-pattern-on-slice-two.json",
+              "description": "The same profile: two identifiers with the system of the slice, which is 1..1, and one of them has no value, which the slice requires: an error for each",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-pattern-on-slice-ig-profile.json"
+              ],
+              "java": "java/R4.slice-pattern-on-slice-two-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-pattern-on-slice",
+                "java": "java/R4.slice-pattern-on-slice-two-profile.json"
+              }
+            },
+            {
+              "name": "slice-pattern-on-slice-none",
+              "file": "slice-pattern-on-slice-none.json",
+              "description": "The same profile: no identifier with the system of the slice, which is 1..1: an error",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-pattern-on-slice-ig-profile.json"
+              ],
+              "java": "java/R4.slice-pattern-on-slice-none-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-pattern-on-slice",
+                "java": "java/R4.slice-pattern-on-slice-none-profile.json"
+              }
+            },
+            {
+              "name": "slice-pattern-on-slice-sd",
+              "file": "slice-pattern-on-slice-ig-profile.json",
+              "description": "The profile where the slice says what its system is with a pattern on the slice itself: valid, the slice can be matched",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.slice-pattern-on-slice-sd-base.json"
+            },
+            {
+              "name": "slice-prohibited-this-ok",
+              "file": "slice-prohibited-this-ok.json",
+              "description": "A profile that prohibits an inherited slice that is matched by a pattern on the element itself (category a, max = 0). Categories b and c: valid",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-prohibited-this-base-ig-profile.json",
+                "slice-prohibited-this-ig-profile.json"
+              ],
+              "java": "java/R4.slice-prohibited-this-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-prohibited-this",
+                "java": "java/R4.slice-prohibited-this-ok-profile.json"
+              }
+            },
+            {
+              "name": "slice-prohibited-this-bad",
+              "file": "slice-prohibited-this-bad.json",
+              "description": "The same profile, and a category a: an error, the slice is prohibited. Nothing was matched to a prohibited slice like this, so the content was accepted",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "slice-prohibited-this-base-ig-profile.json",
+                "slice-prohibited-this-ig-profile.json"
+              ],
+              "java": "java/R4.slice-prohibited-this-bad-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/slice-prohibited-this",
+                "java": "java/R4.slice-prohibited-this-bad-profile.json"
+              }
+            },
+            {
               "name": "slicing-openatend-first",
               "file": "slicing-openatend-first.json",
               "description": "An ordered slicing that is openAtEnd: an identifier that is in no slice, and then one in slice a: an error for the first, content that is in no slice is only allowed at the end. openAtEnd was treated as open",
@@ -7883,6 +8022,24 @@
               "profile": {
                 "source": "http://example.org/StructureDefinition/xv-dosage-r4",
                 "java": "java/R4.xv-dosage-r4-ok-profile.json"
+              }
+            },
+            {
+              "name": "xv-dosage-r4-many",
+              "file": "xv-dosage-r4-many.json",
+              "description": "The R4 Dosage pattern, and R4 content that meets it and has 22 additionalInstruction repeats as well, so the Dosage has more than 20 children: valid. The elements of the pattern that are choices (asNeededCodeableConcept) were not found in content with that many children",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-dosage-r4-ig-profile.json"
+              ],
+              "java": "java/R4.xv-dosage-r4-many-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/xv-dosage-r4",
+                "java": "java/R4.xv-dosage-r4-many-profile.json"
               }
             },
             {
@@ -15319,6 +15476,62 @@
               "java": "java/R4.profile-default-value-base.json"
             },
             {
+              "name": "sd-fixed-derived-ok",
+              "file": "sd-fixed-derived-ok.json",
+              "description": "A profile on a profile that has a fixed HumanName and a pattern for an Address: this one restates the fixed value, and adds to the pattern: valid. These types are compared with the fixed value as it was written (the R4 form)",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "sd-fixed-derived-base-ig-profile.json"
+              ],
+              "java": "java/R4.sd-fixed-derived-ok-base.json"
+            },
+            {
+              "name": "sd-fixed-derived-bad",
+              "file": "sd-fixed-derived-bad.json",
+              "description": "A profile on a profile that has a fixed HumanName and a pattern for an Address: this one has another family name, and another country in the pattern: an error for each",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "sd-fixed-derived-base-ig-profile.json"
+              ],
+              "java": "java/R4.sd-fixed-derived-bad-base.json"
+            },
+            {
+              "name": "sd-dosage-derived-ok",
+              "file": "sd-dosage-derived-ok.json",
+              "description": "A profile on the R4 profile with a pattern for a Dosage, that restates the pattern: valid. The pattern is compared as it was written in R4 (asNeededCodeableConcept), not as it was converted to",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-dosage-r4-ig-profile.json"
+              ],
+              "java": "java/R4.sd-dosage-derived-ok-base.json"
+            },
+            {
+              "name": "sd-dosage-derived-bad",
+              "file": "sd-dosage-derived-bad.json",
+              "description": "A profile on the R4 profile with a pattern for a Dosage, with another asNeededCodeableConcept in the pattern: an error, by its R4 name",
+              "tags": [
+                "jv-findings",
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "xv-dosage-r4-ig-profile.json"
+              ],
+              "java": "java/R4.sd-dosage-derived-bad-base.json"
+            },
+            {
               "name": "ext-derived",
               "file": "ext-derived.json",
               "supporting": [
@@ -15549,6 +15762,78 @@
               "file": "sd-root-extension.xml",
               "description": "Root element of an extension: meaningWhenMissing, isModifier and isModifierReason are allowed",
               "java": "java/R5.sd-root-extension-base.json"
+            },
+            {
+              "name": "sd-slice-prohibited",
+              "file": "sd-slice-prohibited.json",
+              "description": "A profile that prohibits two inherited slices that are matched by a pattern on the element itself (max = 0 for both): valid. They were reported as having the same values for the discriminators",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "sd-slice-prohibited-base-ig-profile.json"
+              ],
+              "java": "java/R5.sd-slice-prohibited-base.json"
+            },
+            {
+              "name": "sd-slice-type-narrowed",
+              "file": "sd-slice-type-narrowed.json",
+              "description": "A profile that narrows value[x] to one type, where the profile it is based on has type slices for other types: the snapshot generator sets those to max = 0, and that is valid. They were reported as having the same values for the discriminators",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "sd-slice-type-narrowed-base-ig-profile.json"
+              ],
+              "java": "java/R5.sd-slice-type-narrowed-base.json"
+            },
+            {
+              "name": "sd-default-slice-binding",
+              "file": "sd-default-slice-binding.json",
+              "description": "A default slice (@default) that states nothing for the discriminator, where the discriminator element has a required binding (ContactPoint.system): valid. The binding was taken for a value for the discriminator",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-default-slice-binding-base.json"
+            },
+            {
+              "name": "sd-reslice-position",
+              "file": "sd-reslice-position.json",
+              "description": "A slice that is resliced by position (the first phone, the second phone), with another slice after it: valid. The reslices were reported as not matchable, since the slices they were checked with were all the slices of the slicer, not the reslices",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.sd-reslice-position-base.json"
+            },
+            {
+              "name": "sd-slice-inherited",
+              "file": "sd-slice-inherited.json",
+              "description": "A profile on a profile that has a slice that can't be matched, where this profile says nothing about the slicing: valid. The problem is reported for the profile that has it, not for every profile that inherits it",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "sd-slice-no-discriminator.json"
+              ],
+              "java": "java/R5.sd-slice-inherited-base.json"
+            },
+            {
+              "name": "sd-slice-inherited-touched",
+              "file": "sd-slice-inherited-touched.json",
+              "description": "A profile on a profile that has a slice that can't be matched, where this profile makes that slice required: the error is reported here too, for the slice",
+              "tags": [
+                "sd-slicing"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "sd-slice-no-discriminator.json"
+              ],
+              "java": "java/R5.sd-slice-inherited-touched-base.json"
             },
             {
               "name": "sd-slicing-openatend-unordered",
@@ -17416,6 +17701,66 @@
               "java": "java/R4.practitioner-role-example-base.json",
               "firely-sdk-current": "firely-sdk-current/R4.practitioner-role-example-base.json",
               "firely-sdk-wip": "firely-sdk-wip/R4.practitioner-role-example-base.json"
+            },
+            {
+              "name": "sct-edition-vs-us-only",
+              "file": "sct-edition-vs-us-only.json",
+              "description": "The binding is to all of the US edition of SNOMED CT (http://snomed.info/sct/731000124108?fhir_vs), and the code is only in the US edition: it is in the value set. It was reported as not in the value set, because the value set was checked against the server's default edition. The coding itself names no edition, so it is still unknown in the default edition",
+              "tags": [
+                "jv-findings"
+              ],
+              "profiles": [
+                "sct-edition-us-all-profile.json"
+              ],
+              "java": "java/R4.sct-edition-vs-us-only-base.json"
+            },
+            {
+              "name": "sct-edition-vs-us-intl",
+              "file": "sct-edition-vs-us-intl.json",
+              "description": "The binding is to all of the US edition of SNOMED CT, and the code is in the international edition, which the US edition contains: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "profiles": [
+                "sct-edition-us-all-profile.json"
+              ],
+              "java": "java/R4.sct-edition-vs-us-intl-base.json"
+            },
+            {
+              "name": "sct-edition-vs-us-other",
+              "file": "sct-edition-vs-us-other.json",
+              "description": "The binding is to all of the US edition of SNOMED CT, and the code is only in the Australian edition: not in the value set",
+              "tags": [
+                "jv-findings"
+              ],
+              "profiles": [
+                "sct-edition-us-all-profile.json"
+              ],
+              "java": "java/R4.sct-edition-vs-us-other-base.json"
+            },
+            {
+              "name": "sct-edition-vs-us-isa-ok",
+              "file": "sct-edition-vs-us-isa-ok.json",
+              "description": "The binding is to the descendants of 64572001 (Disease) in the US edition of SNOMED CT (http://snomed.info/sct/731000124108?fhir_vs=isa/64572001), and the code is a disease: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "profiles": [
+                "sct-edition-us-isa-profile.json"
+              ],
+              "java": "java/R4.sct-edition-vs-us-isa-ok-base.json"
+            },
+            {
+              "name": "sct-edition-vs-us-isa-bad",
+              "file": "sct-edition-vs-us-isa-bad.json",
+              "description": "The binding is to the descendants of 64572001 (Disease) in the US edition of SNOMED CT, and the code is a procedure: not in the value set",
+              "tags": [
+                "jv-findings"
+              ],
+              "profiles": [
+                "sct-edition-us-isa-profile.json"
+              ],
+              "java": "java/R4.sct-edition-vs-us-isa-bad-base.json"
             },
             {
               "name": "snomed-ca",

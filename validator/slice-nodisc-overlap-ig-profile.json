@@ -1,0 +1,48 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "slice-nodisc-overlap",
+  "url": "http://example.org/StructureDefinition/slice-nodisc-overlap",
+  "name": "slice_nodisc_overlap",
+  "status": "active",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.identifier",
+        "path": "Patient.identifier",
+        "slicing": {
+          "rules": "open",
+          "description": "no discriminator"
+        }
+      },
+      {
+        "id": "Patient.identifier:a",
+        "path": "Patient.identifier",
+        "sliceName": "a"
+      },
+      {
+        "id": "Patient.identifier:a.use",
+        "path": "Patient.identifier.use",
+        "min": 1
+      },
+      {
+        "id": "Patient.identifier:b",
+        "path": "Patient.identifier",
+        "sliceName": "b"
+      },
+      {
+        "id": "Patient.identifier:b.value",
+        "path": "Patient.identifier.value",
+        "min": 1
+      }
+    ]
+  }
+}

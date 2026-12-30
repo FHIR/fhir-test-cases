@@ -1,0 +1,48 @@
+{
+  "resourceType" : "OperationOutcome",
+  "issue" : [{
+    "extension" : [{
+      "extension" : [{
+        "url" : "severity",
+        "valueCode" : "information"
+      },
+      {
+        "url" : "type",
+        "valueCode" : "structure"
+      },
+      {
+        "url" : "path",
+        "valueString" : "Patient.identifier[0]"
+      },
+      {
+        "url" : "message",
+        "valueString" : "Does not match slice 'mrn' (discriminator: system.where(value = 'http://hospital.example.org/mrn').exists())"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/operationoutcome-inner-message"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://example.org/StructureDefinition/slice-pattern-on-slice"
+    }],
+    "severity" : "information",
+    "code" : "informational",
+    "details" : {
+      "text" : "This element does not match any known slice defined in the profile http://example.org/StructureDefinition/slice-pattern-on-slice (this may not be a problem, but you should check that it's not intended to match a slice)"
+    },
+    "diagnostics" : "[5,6]",
+    "expression" : ["Patient.identifier[0]"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://example.org/StructureDefinition/slice-pattern-on-slice"
+    }],
+    "severity" : "error",
+    "code" : "structure",
+    "details" : {
+      "text" : "Slice 'Patient.identifier:mrn': a matching slice is required, but not found (from http://example.org/StructureDefinition/slice-pattern-on-slice). Note that other slices are allowed in addition to this required slice"
+    },
+    "diagnostics" : "[1,2]",
+    "expression" : ["Patient"]
+  }]
+}
