@@ -1,0 +1,51 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "reslicenoparent",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/reslicenoparent",
+  "name": "Reslicenoparent",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.telecom",
+        "path": "Patient.telecom",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.telecom:phone/work",
+        "path": "Patient.telecom",
+        "sliceName": "phone/work",
+        "max": "1"
+      },
+      {
+        "id": "Patient.telecom:phone/work.system",
+        "path": "Patient.telecom.system",
+        "min": 1,
+        "fixedCode": "phone"
+      },
+      {
+        "id": "Patient.telecom:phone/work.use",
+        "path": "Patient.telecom.use",
+        "min": 1,
+        "fixedCode": "work"
+      }
+    ]
+  }
+}

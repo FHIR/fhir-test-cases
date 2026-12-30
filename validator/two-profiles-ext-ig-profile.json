@@ -1,0 +1,46 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "two-profiles-ext",
+  "url": "http://example.org/StructureDefinition/two-profiles-ext",
+  "name": "two_profiles_ext",
+  "status": "active",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient.extension",
+        "path": "Patient.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.extension:x",
+        "path": "Patient.extension",
+        "sliceName": "x",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://example.org/StructureDefinition/two-profiles-ext-a",
+              "http://example.org/StructureDefinition/two-profiles-ext-b"
+            ]
+          }
+        ],
+        "min": 1,
+        "max": "1"
+      }
+    ]
+  }
+}
