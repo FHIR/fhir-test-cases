@@ -1533,6 +1533,38 @@ Any text enclosed within is ignored
 		<test name="testCombine3" testing="combine" inputfile="patient-example.xml"><expression>name.given.combine($this.name.family).exclude('Jim')</expression><output type="string">Peter</output><output type="string">James</output><output type="string">Peter</output><output type="string">James</output><output type="string">Chalmers</output><output type="string">Windsor</output></test>
 	</group>
 
+	<group name="testTimeEquality" description="equality and equivalence of times, and the functions that use them (in, union, distinct)">
+		<test name="testTimeEquality1" testing="=" description="seconds and milliseconds are one precision" inputfile="patient-example.xml"><expression>@T10:30:00 = @T10:30:00.0</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality2" testing="!=" inputfile="patient-example.xml"><expression>@T10:30:00 != @T10:30:00.0</expression><output type="boolean">false</output></test>
+		<test name="testTimeEquality3" testing="=" inputfile="patient-example.xml"><expression>@T10:30:00.5 = @T10:30:00.50</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality4" testing="=" inputfile="patient-example.xml"><expression>@T10:30:00.5 = @T10:30:00.6</expression><output type="boolean">false</output></test>
+		<test name="testTimeEquality5" testing="=" description="the seconds are compared as decimals" inputfile="patient-example.xml"><expression>@T10:30:59.000001 = @T10:30:59</expression><output type="boolean">false</output></test>
+		<test name="testTimeEquality6" testing="!=" inputfile="patient-example.xml"><expression>@T10:30:59.000001 != @T10:30:59</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality7" testing="=" description="times with minute precision" inputfile="patient-example.xml"><expression>@T10:30 = @T10:30</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality8" testing="=" description="times with different precision, but the minutes differ" inputfile="patient-example.xml"><expression>@T10:30 = @T10:31:00</expression><output type="boolean">false</output></test>
+		<test name="testTimeEquality9" testing="!=" inputfile="patient-example.xml"><expression>@T10:30 != @T10:31:00</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality10" testing="=" description="times with different precision" inputfile="patient-example.xml"><expression>@T10:30 = @T10:30:00</expression></test>
+		<test name="testTimeEquality11" testing="!=" inputfile="patient-example.xml"><expression>@T10:30 != @T10:30:00</expression></test>
+		<test name="testTimeEquality12" testing="~" description="times with minute precision" inputfile="patient-example.xml"><expression>@T12:00 ~ @T12:00</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality13" testing="!~" inputfile="patient-example.xml"><expression>@T12:00 !~ @T12:01</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality14" testing="~" inputfile="patient-example.xml"><expression>@T10:30:00 ~ @T10:30:00.0</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality15" testing="~" inputfile="patient-example.xml"><expression>@T10:30:59.000001 ~ @T10:30:59</expression><output type="boolean">false</output></test>
+		<test name="testTimeEquality16" testing="~" description="times with different precision are not equivalent" inputfile="patient-example.xml"><expression>@T10:30 ~ @T10:30:00</expression><output type="boolean">false</output></test>
+		<test name="testTimeEquality17" testing="!~" inputfile="patient-example.xml"><expression>@T10:30 !~ @T10:30:00</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality18" testing="~" description="a time and a date" inputfile="patient-example.xml"><expression>@T10:30 ~ @2015-02-04</expression><output type="boolean">false</output></test>
+		<test name="testTimeEquality19" testing="in" inputfile="patient-example.xml"><expression>@T10:30:00 in (@T10:30:00.0 | @T11:00)</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality20" testing="|" inputfile="patient-example.xml"><expression>(@T10:30:00 | @T10:30:00.0).count()</expression><output type="integer">1</output></test>
+		<test name="testTimeEquality21" testing="|" inputfile="patient-example.xml"><expression>(@T10:30:59.000001 | @T10:30:59).count()</expression><output type="integer">2</output></test>
+		<test name="testTimeEquality22" testing="isDistinct" inputfile="patient-example.xml"><expression>@T10:30:00.combine(@T10:30:00.0).isDistinct()</expression><output type="boolean">false</output></test>
+		<test name="testTimeEquality23" testing="distinct" inputfile="patient-example.xml"><expression>@T10:30:00.combine(@T10:30:00.0).distinct().count()</expression><output type="integer">1</output></test>
+		<test name="testTimeEquality24" testing="distinct" inputfile="patient-example.xml"><expression>@T10:30.combine(@T10:30).distinct().count()</expression><output type="integer">1</output></test>
+		<test name="testTimeEquality25" testing="distinct" description="times with different precision" inputfile="patient-example.xml"><expression>@T10:30.combine(@T10:30:00).distinct().count()</expression><output type="integer">0</output></test>
+		<test name="testTimeEquality26" testing="isDistinct" inputfile="patient-example.xml"><expression>@T10:30.combine(@T10:30:00).isDistinct()</expression></test>
+		<test name="testTimeEquality27" testing="=" description="elements of type time" inputfile="observation-time.json"><expression>Observation.value = Observation.component[0].value</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality28" testing="~" inputfile="observation-time.json"><expression>Observation.value ~ Observation.component[0].value</expression><output type="boolean">true</output></test>
+		<test name="testTimeEquality29" testing="=" inputfile="observation-time.json"><expression>Observation.value = @T10:30</expression></test>
+	</group>
+
 	<group name="testUnion">
 		<test name="testUnion1" testing="|" inputfile="patient-example.xml"><expression>(1 | 2 | 3).count() = 3</expression><output type="boolean">true</output></test>
 		<test name="testUnion2" testing="|" inputfile="patient-example.xml"><expression>(1 | 2 | 2).count() = 2</expression><output type="boolean">true</output></test> <!-- merge duplicates -->
