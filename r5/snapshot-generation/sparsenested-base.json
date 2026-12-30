@@ -1,0 +1,80 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "sparsenested-base",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/sparsenested-base",
+  "name": "Sparsenestedbase",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "derivation": "constraint",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+  "differential": {
+    "element": [
+      {
+        "id": "Observation",
+        "path": "Observation"
+      },
+      {
+        "id": "Observation.component",
+        "path": "Observation.component",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "interpretation.text"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Observation.component:sys",
+        "path": "Observation.component",
+        "sliceName": "sys",
+        "max": "1"
+      },
+      {
+        "id": "Observation.component:sys.code",
+        "path": "Observation.component.code"
+      },
+      {
+        "id": "Observation.component:sys.code.coding",
+        "path": "Observation.component.code.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Observation.component:sys.code.coding:loinc",
+        "path": "Observation.component.code.coding",
+        "sliceName": "loinc",
+        "max": "1"
+      },
+      {
+        "id": "Observation.component:sys.code.coding:loinc.system",
+        "path": "Observation.component.code.coding.system",
+        "min": 1,
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Observation.component:sys.interpretation",
+        "path": "Observation.component.interpretation",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Observation.component:sys.interpretation.text",
+        "path": "Observation.component.interpretation.text",
+        "min": 1,
+        "fixedString": "sys"
+      }
+    ]
+  }
+}

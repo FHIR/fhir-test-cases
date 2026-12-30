@@ -6,12 +6,12 @@
       "valueString" : "http://example.org/StructureDefinition/decimal-slice-fixed-bounds"
     }],
     "severity" : "error",
-    "code" : "structure",
+    "code" : "invalid",
     "details" : {
-      "text" : "Observation.referenceRange:tenBillion: max allowed = 1, but found 2 (from http://example.org/StructureDefinition/decimal-slice-fixed-bounds)"
+      "text" : "This element does not match any known slice defined in the profile http://example.org/StructureDefinition/decimal-slice-fixed-bounds and slicing is CLOSED: Observation.referenceRange[5]: Does not match slice 'tenBillion' (discriminator: (true) and ('1e10' in low.value.select($this.toString()))), Observation.referenceRange[5]: Does not match slice 'huge' (discriminator: (true) and ('1e400' in low.value.select($this.toString()))), Observation.referenceRange[5]: Does not match slice 'tiny' (discriminator: (true) and ('1e-400' in low.value.select($this.toString()))), Observation.referenceRange[5]: Does not match slice 'long' (discriminator: (true) and ('1000000000000000000000000000000000000000000000000000000000000' in low.value.select($this.toString()))), Observation.referenceRange[5]: Does not match slice 'precise' (discriminator: (true) and ('0.1234567890123456789012345678901234567890' in low.value.select($this.toString())))"
     },
-    "diagnostics" : "[1,2]",
-    "expression" : ["Observation"]
+    "diagnostics" : "[9,101]",
+    "expression" : ["Observation.referenceRange[5]"]
   },
   {
     "extension" : [{
@@ -116,18 +116,5 @@
     },
     "diagnostics" : "[9,100]",
     "expression" : ["Observation.referenceRange[5].low"]
-  },
-  {
-    "extension" : [{
-      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
-      "valueString" : "http://example.org/StructureDefinition/decimal-slice-fixed-bounds"
-    }],
-    "severity" : "error",
-    "code" : "value",
-    "details" : {
-      "text" : "Value is '10000000000' but is fixed to '1e10' in the profile http://example.org/StructureDefinition/decimal-slice-fixed-bounds#Observation.referenceRange:tenBillion.low.value"
-    },
-    "diagnostics" : "[9,34]",
-    "expression" : ["Observation.referenceRange[5].low.value"]
   }]
 }

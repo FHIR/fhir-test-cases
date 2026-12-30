@@ -6,12 +6,12 @@
       "valueString" : "http://example.org/StructureDefinition/decimal-slice-pattern-exponent"
     }],
     "severity" : "error",
-    "code" : "structure",
+    "code" : "invalid",
     "details" : {
-      "text" : "Observation.referenceRange:thousand: max allowed = 1, but found 2 (from http://example.org/StructureDefinition/decimal-slice-pattern-exponent)"
+      "text" : "This element does not match any known slice defined in the profile http://example.org/StructureDefinition/decimal-slice-pattern-exponent and slicing is CLOSED: Observation.referenceRange[2]: Does not match slice 'thousand' (discriminator: ('1e3' in low.value.select($this.toString()))), Observation.referenceRange[2]: Does not match slice 'half' (discriminator: ('5e-1' in low.value.select($this.toString())))"
     },
-    "diagnostics" : "[1,2]",
-    "expression" : ["Observation"]
+    "diagnostics" : "[6,94]",
+    "expression" : ["Observation.referenceRange[2]"]
   },
   {
     "extension" : [{
@@ -51,18 +51,5 @@
     },
     "diagnostics" : "[6,93]",
     "expression" : ["Observation.referenceRange[2].low"]
-  },
-  {
-    "extension" : [{
-      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
-      "valueString" : "http://example.org/StructureDefinition/decimal-slice-pattern-exponent"
-    }],
-    "severity" : "error",
-    "code" : "value",
-    "details" : {
-      "text" : "Value is '1000' but is fixed to '1e3' in the profile http://example.org/StructureDefinition/decimal-slice-pattern-exponent#Observation.referenceRange:thousand.low.value"
-    },
-    "diagnostics" : "[6,27]",
-    "expression" : ["Observation.referenceRange[2].low.value"]
   }]
 }
