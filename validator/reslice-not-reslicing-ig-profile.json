@@ -1,0 +1,86 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "reslicenotreslicing",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/reslicenotreslicing",
+  "name": "Reslicenotreslicing",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "derivation": "constraint",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.telecom",
+        "path": "Patient.telecom",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.telecom:phone",
+        "path": "Patient.telecom",
+        "sliceName": "phone"
+      },
+      {
+        "id": "Patient.telecom:phone.system",
+        "path": "Patient.telecom.system",
+        "min": 1,
+        "fixedCode": "phone"
+      },
+      {
+        "id": "Patient.telecom:email",
+        "path": "Patient.telecom",
+        "sliceName": "email",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            },
+            {
+              "type": "value",
+              "path": "use"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.telecom:email.system",
+        "path": "Patient.telecom.system",
+        "min": 1,
+        "fixedCode": "email"
+      },
+      {
+        "id": "Patient.telecom:emailwork",
+        "path": "Patient.telecom",
+        "sliceName": "emailwork",
+        "max": "1"
+      },
+      {
+        "id": "Patient.telecom:emailwork.system",
+        "path": "Patient.telecom.system",
+        "min": 1,
+        "fixedCode": "email"
+      },
+      {
+        "id": "Patient.telecom:emailwork.use",
+        "path": "Patient.telecom.use",
+        "min": 1,
+        "fixedCode": "work"
+      }
+    ]
+  }
+}

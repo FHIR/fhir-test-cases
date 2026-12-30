@@ -1,0 +1,14 @@
+{
+  "resourceType": "StructureDefinition", "id": "decimal-slice-minvalue", "url": "http://example.org/StructureDefinition/decimal-slice-minvalue", "name": "decimal_slice_minvalue",
+  "status": "active", "kind": "resource", "abstract": false, "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation", "derivation": "constraint",
+  "differential": {"element": [
+    {"id": "Observation.referenceRange", "path": "Observation.referenceRange", "slicing": {"discriminator": [{"type": "value", "path": "low.value"}], "rules": "closed"}},
+    {"id": "Observation.referenceRange:high", "path": "Observation.referenceRange", "sliceName": "high", "max": "1"},
+    {"id": "Observation.referenceRange:high.low", "path": "Observation.referenceRange.low", "min": 1},
+    {"id": "Observation.referenceRange:high.low.value", "path": "Observation.referenceRange.low.value", "min": 1, "minValueDecimal": 100},
+    {"id": "Observation.referenceRange:low", "path": "Observation.referenceRange", "sliceName": "low", "max": "1"},
+    {"id": "Observation.referenceRange:low.low", "path": "Observation.referenceRange.low", "min": 1},
+    {"id": "Observation.referenceRange:low.low.value", "path": "Observation.referenceRange.low.value", "min": 1, "maxValueDecimal": 99.99}
+  ]}
+}

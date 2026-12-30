@@ -4855,6 +4855,26 @@
               "name": "patient-id-extensions",
               "file": "patient-id-extensions.json",
               "java": "java/R4.patient-id-extensions-base.json"
+            },
+            {
+              "name": "quantity-types-good",
+              "file": "quantity-types/quantity-types-good.json",
+              "tags": [
+                "quantity-types"
+              ],
+              "description": "The types that specialize Quantity - Age, Duration, Distance and Count (in extensions) - with values that meet their rules: nothing to report",
+              "allowed-extension-domain": "http://example.org/fhir/",
+              "java": "java/R4.quantity-types-good-base.json"
+            },
+            {
+              "name": "quantity-types-bad",
+              "file": "quantity-types/quantity-types-bad.json",
+              "tags": [
+                "quantity-types"
+              ],
+              "description": "The types that specialize Quantity - Age, Duration, Distance and Count (in extensions) - are validated as Quantity is, and by their own rules. For each: a code that isn't a valid UCUM code; a valid UCUM code that isn't a unit of the right kind (the type's maximum value set: 74 barns is not an age); a unit of the right kind that isn't in the type's extensible value set; a system that isn't UCUM; and the other rules in the type's invariant (age-1, drt-1, dis-1, cnt-3)",
+              "allowed-extension-domain": "http://example.org/fhir/",
+              "java": "java/R4.quantity-types-bad-base.json"
             }
           ]
         },
@@ -5880,6 +5900,26 @@
               ],
               "description": "The regex in a SearchParameter's expression (replaceMatches()) is checked: nested quantifiers can backtrack catastrophically (a warning)",
               "java": "java/R5.regex-searchparameter-base.json"
+            },
+            {
+              "name": "quantity-types-good",
+              "file": "quantity-types/quantity-types-good.json",
+              "tags": [
+                "quantity-types"
+              ],
+              "description": "The types that specialize Quantity - Age, Duration, Distance and Count (in extensions) - with values that meet their rules: nothing to report",
+              "allowed-extension-domain": "http://example.org/fhir/",
+              "java": "java/R5.quantity-types-good-base.json"
+            },
+            {
+              "name": "quantity-types-bad",
+              "file": "quantity-types/quantity-types-bad.json",
+              "tags": [
+                "quantity-types"
+              ],
+              "description": "The types that specialize Quantity - Age, Duration, Distance and Count (in extensions) - are validated as Quantity is, and by their own rules. For each: a code that isn't a valid UCUM code; a valid UCUM code that isn't a unit of the right kind (the type's maximum value set: 74 barns is not an age); a unit of the right kind that isn't in the type's extensible value set; a system that isn't UCUM; and the other rules in the type's invariant (age-1, drt-1, dis-1, cnt-3)",
+              "allowed-extension-domain": "http://example.org/fhir/",
+              "java": "java/R5.quantity-types-bad-base.json"
             }
           ]
         }
@@ -7338,6 +7378,611 @@
         {
           "version": "4.0",
           "tests": [
+            {
+              "name": "fixed-complex-ok",
+              "file": "fixed-complex-ok.json",
+              "description": "A fixed HumanName and a fixed Address, and content that is the same: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fixed-complex-ig-profile.json"
+              ],
+              "java": "java/R4.fixed-complex-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/fixed-complex",
+                "java": "java/R4.fixed-complex-ok-profile.json"
+              }
+            },
+            {
+              "name": "fixed-complex-count",
+              "file": "fixed-complex-count.json",
+              "description": "A fixed HumanName with two given names and a fixed Address with two lines, and content with one of each: an error for each count",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fixed-complex-ig-profile.json"
+              ],
+              "java": "java/R4.fixed-complex-count-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/fixed-complex",
+                "java": "java/R4.fixed-complex-count-profile.json"
+              }
+            },
+            {
+              "name": "fixed-complex-order",
+              "file": "fixed-complex-order.json",
+              "description": "A fixed HumanName and a fixed Address, and content with the given names and the lines in the other order: errors, a fixed value is compared in order",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fixed-complex-ig-profile.json"
+              ],
+              "java": "java/R4.fixed-complex-order-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/fixed-complex",
+                "java": "java/R4.fixed-complex-order-profile.json"
+              }
+            },
+            {
+              "name": "fixed-complex-extra",
+              "file": "fixed-complex-extra.json",
+              "description": "A fixed HumanName and a fixed Address, and content with an element more than the fixed value has (use, state): errors, nothing else is allowed with a fixed value",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fixed-complex-ig-profile.json"
+              ],
+              "java": "java/R4.fixed-complex-extra-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/fixed-complex",
+                "java": "java/R4.fixed-complex-extra-profile.json"
+              }
+            },
+            {
+              "name": "decimal-very-long",
+              "file": "decimal-very-long.json",
+              "description": "Decimals with thousands of digits, against a profile with minValue -1, maxValue 1 and at most 2 decimal places. They are checked without parsing all the digits: 1.000...0 is within the limits, 1.000...01 is over the maximum, 0.000...01 is within them, -1.000...01 is under the minimum, 1 with 3000 zeros is over the maximum, and 100.000...0e-2 is 1. All but the last (0.5) have too many decimal places",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "decimal-very-long-ig-profile.json"
+              ],
+              "java": "java/R4.decimal-very-long-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/decimal-very-long",
+                "java": "java/R4.decimal-very-long-profile.json"
+              }
+            },
+            {
+              "name": "decimal-slice-fixed-bounds",
+              "file": "decimal-slice-fixed-bounds.json",
+              "description": "Slicing by fixed decimal values at the edges: beyond the integer range (1e10), very large (1e400), very small (1e-400), 61 digits, and 40 decimal places. Each value is in its slice; 10000000000 is not an exact match for 1e10, so it is in no slice",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "decimal-slice-fixed-bounds-ig-profile.json"
+              ],
+              "java": "java/R4.decimal-slice-fixed-bounds-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/decimal-slice-fixed-bounds",
+                "java": "java/R4.decimal-slice-fixed-bounds-profile.json"
+              }
+            },
+            {
+              "name": "decimal-slice-fixed-oversize",
+              "file": "decimal-slice-fixed-oversize.json",
+              "description": "Slicing by fixed decimal values that are far too large to be numbers in the validator (1e5000, 1e999999999): they are compared as text, so 1e5000 is in its slice, and 5 is in no slice",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "decimal-slice-fixed-oversize-ig-profile.json"
+              ],
+              "java": "java/R4.decimal-slice-fixed-oversize-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/decimal-slice-fixed-oversize",
+                "java": "java/R4.decimal-slice-fixed-oversize-profile.json"
+              }
+            },
+            {
+              "name": "decimal-slice-pattern-exponent",
+              "file": "decimal-slice-pattern-exponent.json",
+              "description": "Slicing by a decimal pattern written with an exponent: slices with patterns 1e3 and 5e-1, content 1e3, 5e-1 and 1000 (which is in no slice: it is not an exact match for 1e3)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "decimal-slice-pattern-exponent-ig-profile.json"
+              ],
+              "java": "java/R4.decimal-slice-pattern-exponent-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/decimal-slice-pattern-exponent",
+                "java": "java/R4.decimal-slice-pattern-exponent-profile.json"
+              }
+            },
+            {
+              "name": "decimal-fixed-exact",
+              "file": "decimal-fixed-exact.json",
+              "description": "A fixed decimal is an exact character match: for a value fixed to 1e3, only 1e3 is accepted, and 1000, 1E3, 10e2, 1000.0 and 1.0e3 are errors",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "decimal-fixed-exact-ig-profile.json"
+              ],
+              "java": "java/R4.decimal-fixed-exact-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/decimal-fixed-exact",
+                "java": "java/R4.decimal-fixed-exact-profile.json"
+              }
+            },
+            {
+              "name": "decimal-pattern-exact",
+              "file": "decimal-pattern-exact.json",
+              "description": "A decimal in a pattern is an exact character match: for a pattern of 1e3, only 1e3 is accepted, and 1000, 1E3, 10e2, 1000.0 and 1.0e3 are errors",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "decimal-pattern-exact-ig-profile.json"
+              ],
+              "java": "java/R4.decimal-pattern-exact-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/decimal-pattern-exact",
+                "java": "java/R4.decimal-pattern-exact-profile.json"
+              }
+            },
+            {
+              "name": "decimal-slice-fixed",
+              "file": "decimal-slice-fixed.json",
+              "description": "Slicing by a fixed decimal value: slices fixed to 0.5 and 2.50, content 0.5, 2.50, 2.5 and 7. A slice is matched by exact text, so 2.5 is not in the 2.50 slice: like 7, it is in no slice",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "decimal-slice-fixed-ig-profile.json"
+              ],
+              "java": "java/R4.decimal-slice-fixed-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/decimal-slice-fixed",
+                "java": "java/R4.decimal-slice-fixed-profile.json"
+              }
+            },
+            {
+              "name": "decimal-slice-fixed-exponent",
+              "file": "decimal-slice-fixed-exponent.json",
+              "description": "Slicing by a fixed decimal value written with an exponent: slices fixed to 1e3 and 5e-1, content 1e3, 5e-1 and 1000 (which is in no slice: it is not an exact match for 1e3)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "decimal-slice-fixed-exponent-ig-profile.json"
+              ],
+              "java": "java/R4.decimal-slice-fixed-exponent-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/decimal-slice-fixed-exponent",
+                "java": "java/R4.decimal-slice-fixed-exponent-profile.json"
+              }
+            },
+            {
+              "name": "decimal-slice-minvalue",
+              "file": "decimal-slice-minvalue.json",
+              "description": "Slicing by a minimum decimal value: a value discriminator on an element whose slices only set minValue and maxValue",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "decimal-slice-minvalue-ig-profile.json"
+              ],
+              "java": "java/R4.decimal-slice-minvalue-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/decimal-slice-minvalue",
+                "java": "java/R4.decimal-slice-minvalue-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-patient",
+              "file": "fix-01-patient.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-patient-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-patient-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-2-patient",
+              "file": "fix-01-2-patient.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 2)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-2-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-2-patient-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-2-patient-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-3-patient",
+              "file": "fix-01-3-patient.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 3)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-3-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-3-patient-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-3-patient-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-4-patient",
+              "file": "fix-01-4-patient.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 4)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-4-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-4-patient-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-4-patient-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-5-patient",
+              "file": "fix-01-5-patient.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 5)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-5-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-5-patient-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-5-patient-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-6-patient",
+              "file": "fix-01-6-patient.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 6)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-6-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-6-patient-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-6-patient-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-7-observation",
+              "file": "fix-01-7-observation.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 7)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-7-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-7-observation-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-7-observation-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-8-bundle",
+              "file": "fix-01-8-bundle.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 8)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-8-ig-profile.json",
+                "fix-01-8-ig-bundle-profile.json"
+              ],
+              "java": "java/R4.fix-01-8-bundle-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/b",
+                "java": "java/R4.fix-01-8-bundle-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-9-patient",
+              "file": "fix-01-9-patient.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 9)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-9-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-9-patient-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-9-patient-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-10-patient",
+              "file": "fix-01-10-patient.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 10)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-10-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-10-patient-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-10-patient-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-11-patient",
+              "file": "fix-01-11-patient.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 11)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-11-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-11-patient-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-11-patient-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-12-observation",
+              "file": "fix-01-12-observation.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 12)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-12-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-12-observation-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-12-observation-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-13-observation",
+              "file": "fix-01-13-observation.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 13)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-13-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-13-observation-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-13-observation-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-15-observation",
+              "file": "fix-01-15-observation.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 15)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-15-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-15-observation-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-15-observation-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-16-claim",
+              "file": "fix-01-16-claim.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 16)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-16-ig-profile.json"
+              ],
+              "java": "java/R4.fix-01-16-claim-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-01-16-claim-profile.json"
+              }
+            },
+            {
+              "name": "fix-02-patient",
+              "file": "fix-02-patient.json",
+              "description": "'maxValueDate', 'maxValueDateTime' and 'maxValueInstant' accept any value (finding FIX-02, example 1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-02-ig-profile.json"
+              ],
+              "java": "java/R4.fix-02-patient-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-02-patient-profile.json"
+              }
+            },
+            {
+              "name": "fix-02-3-observation",
+              "file": "fix-02-3-observation.json",
+              "description": "'maxValueDate', 'maxValueDateTime' and 'maxValueInstant' accept any value (finding FIX-02, example 3)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-02-3-ig-profile.json"
+              ],
+              "java": "java/R4.fix-02-3-observation-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-02-3-observation-profile.json"
+              }
+            },
+            {
+              "name": "fix-02-4-observation",
+              "file": "fix-02-4-observation.json",
+              "description": "'maxValueDate', 'maxValueDateTime' and 'maxValueInstant' accept any value (finding FIX-02, example 4)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-02-4-ig-profile.json"
+              ],
+              "java": "java/R4.fix-02-4-observation-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-02-4-observation-profile.json"
+              }
+            },
+            {
+              "name": "fix-03-4-observation",
+              "file": "fix-03-4-observation.json",
+              "description": "Decimals with 'E+', such as '1E+3', are not compared with the limits of a profile (finding FIX-03, example 4)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-03-4-ig-profile.json"
+              ],
+              "java": "java/R4.fix-03-4-observation-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-03-4-observation-profile.json"
+              }
+            },
+            {
+              "name": "fix-06-profile",
+              "file": "fix-06-profile.json",
+              "description": "A pattern on an element whose base element has a pattern is reported as an error (finding FIX-06, example 1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-06-ig-base.json"
+              ],
+              "java": "java/R4.fix-06-profile-base.json"
+            },
+            {
+              "name": "fix-07-observation",
+              "file": "fix-07-observation.json",
+              "description": "A fixed value or pattern that contains an extension aborts the run (finding FIX-07, example 1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-07-ig-profile.json"
+              ],
+              "java": "java/R4.fix-07-observation-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-07-observation-profile.json"
+              }
+            },
+            {
+              "name": "fix-13-observation",
+              "file": "fix-13-observation.json",
+              "description": "Decimal places are counted with the exponent: '1.5e1' counts as 3 (finding FIX-13, example 1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-13-ig-profile.json"
+              ],
+              "java": "java/R4.fix-13-observation-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.fix-13-observation-profile.json"
+              }
+            },
+            {
+              "name": "prof-47-profile",
+              "file": "prof-47-profile.json",
+              "description": "A fixed 'valueCode' is accepted where the pattern of the base profile has 'valueString' (finding PROF-47, example 1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "prof-47-ig-base.json"
+              ],
+              "java": "java/R4.prof-47-profile-base.json"
+            },
             {
               "name": "prof-45-valueset",
               "file": "prof-45-valueset.json",
@@ -9644,6 +10289,524 @@
         {
           "version": "5.0",
           "tests": [
+            {
+              "name": "reslice-three-levels-ok",
+              "file": "reslice-three-levels-ok.json",
+              "description": "Three levels of reslicing: phone is resliced by use (phone/work), and phone/work by rank (phone/work/first, 1..1). One work phone of rank 1, another of rank 2, a home phone of rank 1 and a work email of rank 1: valid, only the first is in phone/work/first",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-three-levels-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-three-levels-ok-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/reslicethreelevels",
+                "java": "java/R5.reslice-three-levels-ok-profile.json"
+              }
+            },
+            {
+              "name": "reslice-three-levels-two",
+              "file": "reslice-three-levels-two.json",
+              "description": "Three levels of reslicing: two work phones of rank 1, and phone/work/first is 1..1: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-three-levels-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-three-levels-two-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/reslicethreelevels",
+                "java": "java/R5.reslice-three-levels-two-profile.json"
+              }
+            },
+            {
+              "name": "reslice-three-levels-none",
+              "file": "reslice-three-levels-none.json",
+              "description": "Three levels of reslicing: no work phone of rank 1, and phone/work/first is 1..1: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-three-levels-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-three-levels-none-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/reslicethreelevels",
+                "java": "java/R5.reslice-three-levels-none-profile.json"
+              }
+            },
+            {
+              "name": "reslice-not-reslicing-inherited-sd",
+              "file": "reslice-not-reslicing-inherited-ig-profile.json",
+              "description": "A profile gives an inherited slice a slicing of its own, and the slice has no reslices: the warning that the slicing has no effect (it was only given when the profile set up the slicing itself)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-not-reslicing-inherited-sd-base.json"
+            },
+            {
+              "name": "reslice-not-reslicing-closed",
+              "file": "reslice-not-reslicing-closed.json",
+              "description": "A slice (email) has a slicing of its own that is closed, and no reslices: the slicing has no effect, so the emails are valid - they are not reported as matching none of the reslices of a closed slicing",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-not-reslicing-closed-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-not-reslicing-closed-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/reslicenotreslicingclosed",
+                "java": "java/R5.reslice-not-reslicing-closed-profile.json"
+              }
+            },
+            {
+              "name": "reslice-not-reslicing-closed-sd",
+              "file": "reslice-not-reslicing-closed-ig-profile.json",
+              "description": "The profile where a slice has a closed slicing of its own and no reslices: the warning that the slicing has no effect",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.reslice-not-reslicing-closed-sd-base.json"
+            },
+            {
+              "name": "complies-limit-not-comparable",
+              "file": "complies-limit-not-comparable.json",
+              "description": "For 'compliesWithProfile', a limit that cannot be compared with the limit of the claimed profile (a maximum of 1000 g against 1 kg): a warning that the claim cannot be checked, not an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "complies-limit-ig-base.json"
+              ],
+              "java": "java/R5.complies-limit-not-comparable-base.json"
+            },
+            {
+              "name": "sparse-slice-unknown-sd",
+              "file": "sparse-slice-unknown-ig-profile.json",
+              "description": "A profile with rules for content in a slice that is defined nowhere (identifier:zzz), with no element for the slice: one warning for the slice, on the first of the rules. The rule for content in the inherited slice a gets no warning",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "sparse-slice-base-ig-profile.json"
+              ],
+              "java": "java/R5.sparse-slice-unknown-sd-base.json"
+            },
+            {
+              "name": "sparse-slice-child-ok",
+              "file": "sparse-slice-child-ok.json",
+              "description": "A profile has a rule for a child of an inherited slice (identifier:a.value is required) and no element for the slice. An identifier in slice a with a value, and one outside the slice without a value: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "sparse-slice-base-ig-profile.json",
+                "sparse-slice-child-ig-profile.json"
+              ],
+              "java": "java/R5.sparse-slice-child-ok-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/sparseslicechild",
+                "java": "java/R5.sparse-slice-child-ok-profile.json"
+              }
+            },
+            {
+              "name": "sparse-slice-child-missing",
+              "file": "sparse-slice-child-missing.json",
+              "description": "A profile has a rule for a child of an inherited slice (identifier:a.value is required) and no element for the slice. The identifier in slice a has no value: an error for that one, and not for the one outside the slice",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "sparse-slice-base-ig-profile.json",
+                "sparse-slice-child-ig-profile.json"
+              ],
+              "java": "java/R5.sparse-slice-child-missing-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/sparseslicechild",
+                "java": "java/R5.sparse-slice-child-missing-profile.json"
+              }
+            },
+            {
+              "name": "reslice-same-profile-ok",
+              "file": "reslice-same-profile-ok.json",
+              "description": "Reslicing defined in one profile (FHIR-60572): telecom is sliced by system, and the phone slice is resliced by use in the same profile. A work, a home and a mobile phone and an email: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-same-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-same-profile-ok-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/reslicesameprofile",
+                "java": "java/R5.reslice-same-profile-ok-profile.json"
+              }
+            },
+            {
+              "name": "reslice-same-profile-two-work",
+              "file": "reslice-same-profile-two-work.json",
+              "description": "Reslicing defined in one profile: two work phones, and phone/work is 1..1: an error. The email with use = work is not in phone/work",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-same-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-same-profile-two-work-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/reslicesameprofile",
+                "java": "java/R5.reslice-same-profile-two-work-profile.json"
+              }
+            },
+            {
+              "name": "reslice-same-profile-sd",
+              "file": "reslice-same-ig-profile.json",
+              "description": "The profile that defines a slice and its reslices in one profile is valid: no message that the slice tries to redefine the slicing",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.reslice-same-profile-sd-base.json"
+            },
+            {
+              "name": "reslice-not-reslicing-sd",
+              "file": "reslice-not-reslicing-ig-profile.json",
+              "description": "A profile where a slice has a slicing that adds a discriminator, and no reslices: a warning that the slicing has no effect, since a slice cannot change the slicing it is part of",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.reslice-not-reslicing-sd-base.json"
+            },
+            {
+              "name": "reslice-not-reslicing",
+              "file": "reslice-not-reslicing.json",
+              "description": "Content for the profile where a slice adds a discriminator that is not used for reslicing: the slices are all matched by system alone, so every email matches both email and emailwork, whatever its use",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-not-reslicing-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-not-reslicing-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/reslicenotreslicing",
+                "java": "java/R5.reslice-not-reslicing-profile.json"
+              }
+            },
+            {
+              "name": "reslice-ok",
+              "file": "reslice-ok.json",
+              "description": "Reslicing: telecom is sliced by system (phone, email), and the phone slice is resliced by use (phone/work 1..1, phone/home 0..1). A work phone, a home phone, a mobile phone (in phone, in no reslice), an email and a fax (in no slice): valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-ok-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceconstrained",
+                "java": "java/R5.reslice-ok-profile.json"
+              }
+            },
+            {
+              "name": "reslice-two-work",
+              "file": "reslice-two-work.json",
+              "description": "Reslicing: two work phones, and phone/work is 1..1: an error for the reslice, and nothing else",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-two-work-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceconstrained",
+                "java": "java/R5.reslice-two-work-profile.json"
+              }
+            },
+            {
+              "name": "reslice-no-work",
+              "file": "reslice-no-work.json",
+              "description": "Reslicing: a home phone and no work phone, and phone/work is 1..1: an error for the missing reslice",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-no-work-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceconstrained",
+                "java": "java/R5.reslice-no-work-profile.json"
+              }
+            },
+            {
+              "name": "reslice-not-in-slice",
+              "file": "reslice-not-in-slice.json",
+              "description": "Reslicing: an email with use = work is not in the phone slice, so it is not in phone/work either: an error for the missing phone/work, and email is satisfied",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-not-in-slice-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceconstrained",
+                "java": "java/R5.reslice-not-in-slice-profile.json"
+              }
+            },
+            {
+              "name": "reslice-no-email",
+              "file": "reslice-no-email.json",
+              "description": "Reslicing: a work phone and no email: an error for the missing email slice only",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-no-email-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceconstrained",
+                "java": "java/R5.reslice-no-email-profile.json"
+              }
+            },
+            {
+              "name": "reslice-inherited-ok",
+              "file": "reslice-inherited-ok.json",
+              "description": "Reslicing, in a profile on the profile that reslices: phone is 1..*, and the work phone needs a value. A work phone with a value and an email: valid - the work phone counts for the phone slice too",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json",
+                "reslice-inherited-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-inherited-ok-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceinheritedconstrained",
+                "java": "java/R5.reslice-inherited-ok-profile.json"
+              }
+            },
+            {
+              "name": "reslice-inherited-no-value",
+              "file": "reslice-inherited-no-value.json",
+              "description": "Reslicing, in a profile on the profile that reslices: the work phone has no value (an error), and the home phone doesn't need one",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-constrained-ig-profile.json",
+                "reslice-inherited-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-inherited-no-value-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceinheritedconstrained",
+                "java": "java/R5.reslice-inherited-no-value-profile.json"
+              }
+            },
+            {
+              "name": "reslice-closed-ok",
+              "file": "reslice-closed-ok.json",
+              "description": "Closed reslicing: the phone slice is resliced by use, closed, into phone/work and phone/home. A work phone, a home phone and an email: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-closed-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-closed-ok-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceclosed",
+                "java": "java/R5.reslice-closed-ok-profile.json"
+              }
+            },
+            {
+              "name": "reslice-closed-other",
+              "file": "reslice-closed-other.json",
+              "description": "Closed reslicing: a mobile phone is in the phone slice and in none of its reslices: an error. An email with use = mobile is fine, the email slice is not resliced",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-closed-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-closed-other-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceclosed",
+                "java": "java/R5.reslice-closed-other-profile.json"
+              }
+            },
+            {
+              "name": "reslice-closed-parent-rule",
+              "file": "reslice-closed-parent-rule.json",
+              "description": "Closed reslicing: the phone slice says value is required, and that applies to its reslices: a work phone with no value is an error. An email with no value is fine",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "reslice-base-ig-profile.json",
+                "reslice-closed-ig-profile.json"
+              ],
+              "java": "java/R5.reslice-closed-parent-rule-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/resliceclosed",
+                "java": "java/R5.reslice-closed-parent-rule-profile.json"
+              }
+            },
+            {
+              "name": "fix-01-14-observation",
+              "file": "fix-01-14-observation.json",
+              "description": "Fixed and pattern values of complex types are compared differently for each type (finding FIX-01, example 14)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-01-14-ig-profile.json"
+              ],
+              "java": "java/R5.fix-01-14-observation-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R5.fix-01-14-observation-profile.json"
+              }
+            },
+            {
+              "name": "fix-03-observation",
+              "file": "fix-03-observation.json",
+              "description": "Decimals with 'E+', such as '1E+3', are not compared with the limits of a profile (finding FIX-03, example 1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-03-ig-profile.json"
+              ],
+              "java": "java/R5.fix-03-observation-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R5.fix-03-observation-profile.json"
+              }
+            },
+            {
+              "name": "fix-04-profile",
+              "file": "fix-04-profile.json",
+              "description": "For 'compliesWithProfile', the limits are compared in the wrong direction or not at all (finding FIX-04, example 1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-04-ig-base.json"
+              ],
+              "java": "java/R5.fix-04-profile-base.json"
+            },
+            {
+              "name": "fix-04-2-profile",
+              "file": "fix-04-2-profile.json",
+              "description": "For 'compliesWithProfile', the limits are compared in the wrong direction or not at all (finding FIX-04, example 2)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-04-2-ig-base.json"
+              ],
+              "java": "java/R5.fix-04-2-profile-base.json"
+            },
+            {
+              "name": "fix-04-3-profile",
+              "file": "fix-04-3-profile.json",
+              "description": "For 'compliesWithProfile', the limits are compared in the wrong direction or not at all (finding FIX-04, example 3)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-04-3-ig-base.json"
+              ],
+              "java": "java/R5.fix-04-3-profile-base.json"
+            },
+            {
+              "name": "fix-04-4-profile",
+              "file": "fix-04-4-profile.json",
+              "description": "For 'compliesWithProfile', the limits are compared in the wrong direction or not at all (finding FIX-04, example 4)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-04-4-ig-base.json"
+              ],
+              "java": "java/R5.fix-04-4-profile-base.json"
+            },
+            {
+              "name": "fix-04-5-profile",
+              "file": "fix-04-5-profile.json",
+              "description": "For 'compliesWithProfile', the limits are compared in the wrong direction or not at all (finding FIX-04, example 5)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-04-5-ig-base.json"
+              ],
+              "java": "java/R5.fix-04-5-profile-base.json"
+            },
+            {
+              "name": "fix-04-6-profile",
+              "file": "fix-04-6-profile.json",
+              "description": "For 'compliesWithProfile', the limits are compared in the wrong direction or not at all (finding FIX-04, example 6)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "fix-04-6-ig-base.json"
+              ],
+              "java": "java/R5.fix-04-6-profile-base.json"
+            },
             {
               "name": "patient-au-5",
               "file": "patient-au-5.json",
@@ -13109,6 +14272,50 @@
         {
           "version": "4.0",
           "tests": [
+            {
+              "name": "snap-04-profile",
+              "file": "snap-04-profile.json",
+              "description": "The snapshot fails if a profile and its additional base both limit a date or instant (finding SNAP-04, example 1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "snap-04-ig-base.json"
+              ],
+              "java": "java/R4.snap-04-profile-base.json"
+            },
+            {
+              "name": "snap-10-patient",
+              "file": "snap-10-patient.json",
+              "description": "A change of a fixed Period from '2020' to '2020-01-01' is ignored without a message (finding SNAP-10, example 1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "snap-10-ig-base.json",
+                "snap-10-ig-profile.json"
+              ],
+              "java": "java/R4.snap-10-patient-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/p",
+                "java": "java/R4.snap-10-patient-profile.json"
+              }
+            },
+            {
+              "name": "snap-10-4-profile",
+              "file": "snap-10-4-profile.json",
+              "description": "A change of a fixed Period from '2020' to '2020-01-01' is ignored without a message (finding SNAP-10, example 4)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "snap-10-4-ig-base.json"
+              ],
+              "java": "java/R4.snap-10-4-profile-base.json"
+            },
             {
               "name": "def-03-guide",
               "file": "def-03-guide.json",

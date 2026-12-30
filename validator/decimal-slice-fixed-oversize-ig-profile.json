@@ -1,0 +1,14 @@
+{
+  "resourceType": "StructureDefinition", "id": "decimal-slice-fixed-oversize", "url": "http://example.org/StructureDefinition/decimal-slice-fixed-oversize", "name": "decimal_slice_fixed_oversize",
+  "status": "active", "kind": "resource", "abstract": false, "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation", "derivation": "constraint",
+  "differential": {"element": [
+    {"id": "Observation.referenceRange", "path": "Observation.referenceRange", "slicing": {"discriminator": [{"type": "value", "path": "low.value"}], "rules": "closed"}},
+    {"id": "Observation.referenceRange:big", "path": "Observation.referenceRange", "sliceName": "big", "max": "1"},
+    {"id": "Observation.referenceRange:big.low", "path": "Observation.referenceRange.low", "min": 1},
+    {"id": "Observation.referenceRange:big.low.value", "path": "Observation.referenceRange.low.value", "min": 1, "fixedDecimal": 1e5000},
+    {"id": "Observation.referenceRange:bigger", "path": "Observation.referenceRange", "sliceName": "bigger", "max": "1"},
+    {"id": "Observation.referenceRange:bigger.low", "path": "Observation.referenceRange.low", "min": 1},
+    {"id": "Observation.referenceRange:bigger.low.value", "path": "Observation.referenceRange.low.value", "min": 1, "fixedDecimal": 1e999999999}
+  ]}
+}

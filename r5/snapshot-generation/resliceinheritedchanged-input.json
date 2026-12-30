@@ -1,0 +1,47 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "resliceinheritedchanged",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/resliceinheritedchanged",
+  "name": "Resliceinheritedchanged",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "derivation": "constraint",
+  "baseDefinition": "http://hl7.org/fhir/test/StructureDefinition/resliceinheritedclosed",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.telecom",
+        "path": "Patient.telecom",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.telecom:phone",
+        "path": "Patient.telecom",
+        "sliceName": "phone",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "use"
+            }
+          ],
+          "rules": "open"
+        }
+      }
+    ]
+  }
+}

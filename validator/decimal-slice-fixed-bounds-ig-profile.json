@@ -1,0 +1,23 @@
+{
+  "resourceType": "StructureDefinition", "id": "decimal-slice-fixed-bounds", "url": "http://example.org/StructureDefinition/decimal-slice-fixed-bounds", "name": "decimal_slice_fixed_bounds",
+  "status": "active", "kind": "resource", "abstract": false, "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation", "derivation": "constraint",
+  "differential": {"element": [
+    {"id": "Observation.referenceRange", "path": "Observation.referenceRange", "slicing": {"discriminator": [{"type": "value", "path": "low.value"}], "rules": "closed"}},
+    {"id": "Observation.referenceRange:tenBillion", "path": "Observation.referenceRange", "sliceName": "tenBillion", "max": "1"},
+    {"id": "Observation.referenceRange:tenBillion.low", "path": "Observation.referenceRange.low", "min": 1},
+    {"id": "Observation.referenceRange:tenBillion.low.value", "path": "Observation.referenceRange.low.value", "min": 1, "fixedDecimal": 1e10},
+    {"id": "Observation.referenceRange:huge", "path": "Observation.referenceRange", "sliceName": "huge", "max": "1"},
+    {"id": "Observation.referenceRange:huge.low", "path": "Observation.referenceRange.low", "min": 1},
+    {"id": "Observation.referenceRange:huge.low.value", "path": "Observation.referenceRange.low.value", "min": 1, "fixedDecimal": 1e400},
+    {"id": "Observation.referenceRange:tiny", "path": "Observation.referenceRange", "sliceName": "tiny", "max": "1"},
+    {"id": "Observation.referenceRange:tiny.low", "path": "Observation.referenceRange.low", "min": 1},
+    {"id": "Observation.referenceRange:tiny.low.value", "path": "Observation.referenceRange.low.value", "min": 1, "fixedDecimal": 1e-400},
+    {"id": "Observation.referenceRange:long", "path": "Observation.referenceRange", "sliceName": "long", "max": "1"},
+    {"id": "Observation.referenceRange:long.low", "path": "Observation.referenceRange.low", "min": 1},
+    {"id": "Observation.referenceRange:long.low.value", "path": "Observation.referenceRange.low.value", "min": 1, "fixedDecimal": 1000000000000000000000000000000000000000000000000000000000000},
+    {"id": "Observation.referenceRange:precise", "path": "Observation.referenceRange", "sliceName": "precise", "max": "1"},
+    {"id": "Observation.referenceRange:precise.low", "path": "Observation.referenceRange.low", "min": 1},
+    {"id": "Observation.referenceRange:precise.low.value", "path": "Observation.referenceRange.low.value", "min": 1, "fixedDecimal": 0.1234567890123456789012345678901234567890}
+  ]}
+}
