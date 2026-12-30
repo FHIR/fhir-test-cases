@@ -1,0 +1,59 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "sdsliceprohibitedbase",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/sdsliceprohibitedbase",
+  "name": "Sdsliceprohibitedbase",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Observation",
+        "path": "Observation"
+      },
+      {
+        "id": "Observation.category",
+        "path": "Observation.category",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Observation.category:a",
+        "path": "Observation.category",
+        "sliceName": "a",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/cat",
+              "code": "a"
+            }
+          ]
+        }
+      },
+      {
+        "id": "Observation.category:b",
+        "path": "Observation.category",
+        "sliceName": "b",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/cat",
+              "code": "b"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

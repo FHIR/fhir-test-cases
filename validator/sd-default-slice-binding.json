@@ -1,0 +1,55 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "sddefaultslicebinding",
+  "url": "http://hl7.org/fhir/test/StructureDefinition/sddefaultslicebinding",
+  "name": "Sddefaultslicebinding",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.telecom",
+        "path": "Patient.telecom",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "closed"
+        }
+      },
+      {
+        "id": "Patient.telecom:phone",
+        "path": "Patient.telecom",
+        "sliceName": "phone",
+        "max": "1"
+      },
+      {
+        "id": "Patient.telecom:phone.system",
+        "path": "Patient.telecom.system",
+        "min": 1,
+        "fixedCode": "phone"
+      },
+      {
+        "id": "Patient.telecom:@default",
+        "path": "Patient.telecom",
+        "sliceName": "@default"
+      },
+      {
+        "id": "Patient.telecom:@default.value",
+        "path": "Patient.telecom.value",
+        "min": 1
+      }
+    ]
+  }
+}
