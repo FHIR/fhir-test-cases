@@ -1,0 +1,38 @@
+{
+  "resourceType" : "OperationOutcome",
+  "issue" : [{
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://hl7.org/fhir/StructureDefinition/StructureMap|4.0.1"
+    }],
+    "severity" : "warning",
+    "code" : "not-found",
+    "details" : {
+      "text" : "The Source Code System http://example.org/CodeSystem/ca is not fully defined and populated, and no sourceScope is specified, so the source code checking will not be performed"
+    },
+    "diagnostics" : "[12,10]",
+    "expression" : ["StructureMap.contained[0]/*ConceptMap/cm*/.group[0].source"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://hl7.org/fhir/StructureDefinition/StructureMap|4.0.1"
+    }],
+    "severity" : "warning",
+    "code" : "invalid",
+    "details" : {
+      "text" : "There was an error expanding the source value set, so this concept map can't be checked: 'Unable to expand included value set 'http://example.org/ValueSet/inner': A definition for CodeSystem 'http://example.org/CodeSystem/absent' could not be found, so the value set cannot be expanded'"
+    },
+    "diagnostics" : "[67,14]",
+    "expression" : ["StructureMap.group[0].rule[0].target[0]"]
+  },
+  {
+    "severity" : "error",
+    "code" : "invalid",
+    "details" : {
+      "text" : "The contained resource 'cm' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)"
+    },
+    "diagnostics" : "[7,6]",
+    "expression" : ["StructureMap.contained[0]"]
+  }]
+}
