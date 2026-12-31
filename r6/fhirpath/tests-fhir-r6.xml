@@ -2905,6 +2905,181 @@ Any text enclosed within is ignored
 		<test name="testQuantityUnitOnly4" testing="quantity units" inputfile="parameters-example-quantities.xml" description="with no code on either side, the units are compared (tablets and tablets)"><expression>Parameters.parameter[2].value &lt;= Parameters.parameter[3].value</expression><output type="boolean">true</output></test>
 		<test name="testQuantityUnitOnly5" testing="quantity units" inputfile="parameters-example-quantities.xml" description="different units, neither with a code"><expression>Parameters.parameter[2].value &lt; Parameters.parameter[4].value</expression></test>
 	</group>
+	<group name="testReportedCases" description="cases from a review of the engines against the specification: != on collections, equality of times, truncate(), power() and abs() of integers, white space in string equivalence, and an empty delimited name">
+		<test name="testReportedNotEqualsCollection1" testing="!=" inputfile="patient-example.xml" description="!= on collections is (A = B).not(): not equal as soon as one pair of items is not equal"><expression>(1|2) != (1|3)</expression><output type="boolean">true</output></test>
+		<test name="testReportedNotEqualsCollection2" testing="!=" inputfile="patient-example.xml"><expression>(1|2) != (1|2)</expression><output type="boolean">false</output></test>
+		<test name="testReportedNotEqualsCollection3" testing="!=" inputfile="patient-example.xml"><expression>(1|2) != (3|4)</expression><output type="boolean">true</output></test>
+		<test name="testReportedNotEqualsCollection4" testing="=" inputfile="patient-example.xml"><expression>(1|2) = (1|3)</expression><output type="boolean">false</output></test>
+		<test name="testReportedTimeEquals1" testing="=" inputfile="patient-example.xml" description="seconds and milliseconds are one precision: a trailing .0 is ignored"><expression>@T10:30:00 = @T10:30:00.0</expression><output type="boolean">true</output></test>
+		<test name="testReportedTimeEquals2" testing="=" inputfile="patient-example.xml"><expression>@T10:30:00 = @T10:30:00.5</expression><output type="boolean">false</output></test>
+		<test name="testReportedTimeEquals3" testing="!=" inputfile="patient-example.xml"><expression>@T10:30:00 != @T10:30:00.0</expression><output type="boolean">false</output></test>
+		<test name="testReportedTimeEquals4" testing="=" inputfile="patient-example.xml" description="times of different precisions can't be compared: empty"><expression>@T10:30 = @T10:30:00</expression></test>
+		<test name="testReportedTimeEquivalent1" testing="~" inputfile="patient-example.xml" description="times of different precisions are not equivalent"><expression>@T10:30 ~ @T10:30:00</expression><output type="boolean">false</output></test>
+		<test name="testReportedTimeEquivalent2" testing="~" inputfile="patient-example.xml"><expression>@T10:30:00 ~ @T10:30:00.0</expression><output type="boolean">true</output></test>
+		<test name="testReportedTimeEquivalent3" testing="~" inputfile="patient-example.xml"><expression>@T10:30 ~ @T10:30</expression><output type="boolean">true</output></test>
+		<test name="testReportedTruncate1" testing="truncate" inputfile="patient-example.xml" description="truncate() of a number between -1 and 0 is 0"><expression>(-0.5).truncate() = 0</expression><output type="boolean">true</output></test>
+		<test name="testReportedTruncate2" testing="truncate" inputfile="patient-example.xml"><expression>(-0.5).truncate()</expression><output type="integer">0</output></test>
+		<test name="testReportedTruncate3" testing="truncate" inputfile="patient-example.xml"><expression>(-1.5).truncate()</expression><output type="integer">-1</output></test>
+		<test name="testReportedPowerInteger1" testing="power" inputfile="patient-example.xml" description="an Integer to the power of an Integer is an Integer"><expression>2.power(3) is Integer</expression><output type="boolean">true</output></test>
+		<test name="testReportedPowerInteger2" testing="power" inputfile="patient-example.xml"><expression>2.power(3)</expression><output type="integer">8</output></test>
+		<test name="testReportedPowerInteger3" testing="power" inputfile="patient-example.xml"><expression>2.5.power(2) is Decimal</expression><output type="boolean">true</output></test>
+		<test name="testReportedPowerInteger4" testing="power" inputfile="patient-example.xml"><expression>(-2).power(3)</expression><output type="integer">-8</output></test>
+		<test name="testReportedAbsInteger1" testing="abs" inputfile="patient-example.xml" description="the absolute value of an Integer is an Integer"><expression>(-5).abs() is Integer</expression><output type="boolean">true</output></test>
+		<test name="testReportedAbsInteger2" testing="abs" inputfile="patient-example.xml"><expression>(-5).abs()</expression><output type="integer">5</output></test>
+		<test name="testReportedAbsInteger3" testing="abs" inputfile="patient-example.xml"><expression>(-5.5).abs() is Decimal</expression><output type="boolean">true</output></test>
+		<test name="testReportedStringEquivalentWhitespace1" testing="~" inputfile="patient-example.xml" description="string equivalence normalises white space"><expression>'a  b' ~ 'a b'</expression><output type="boolean">true</output></test>
+		<test name="testReportedStringEquivalentWhitespace2" testing="~" inputfile="patient-example.xml"><expression>' a b ' ~ 'a b'</expression><output type="boolean">true</output></test>
+		<test name="testReportedStringEquivalentWhitespace3" testing="~" inputfile="patient-example.xml"><expression>'ab' ~ 'a b'</expression><output type="boolean">false</output></test>
+		<test name="testReportedStringEquivalentWhitespace4" testing="=" inputfile="patient-example.xml" description="equality doesn't"><expression>'a  b' = 'a b'</expression><output type="boolean">false</output></test>
+		<test name="testReportedEmptyDelimitedName" testing="syntax" inputfile="patient-example.xml" description="an empty name in backticks is not a name: a syntax error"><expression invalid="syntax">``</expression></test>
+	</group>
+
+	<group name="testEqualityOfTypes" description="= != ~ !~ and the collection operations that use equality, for values of different types: they are only equal if one converts implicitly to the type of the other (the table at https://hl7.org/fhirpath/#conversion: Integer to Decimal and Quantity, Decimal to Quantity, Date to DateTime). A String converts to nothing implicitly, and nothing converts to a String implicitly: 1 = '1' is false">
+		<test name="testEqualityOfTypesBooleanInteger" testing="=" inputfile="patient-example.xml" description="Boolean and Integer: no implicit conversion"><expression>true = 1</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesBooleanDecimal" testing="=" inputfile="patient-example.xml"><expression>true = 1.0</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesBooleanString" testing="=" inputfile="patient-example.xml" description="nothing converts to or from a String implicitly"><expression>true = 'true'</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesBooleanDate" testing="=" inputfile="patient-example.xml"><expression>true = @2012</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesIntegerDecimal1" testing="=" inputfile="patient-example.xml" description="an Integer converts to a Decimal implicitly"><expression>1 = 1.0</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesIntegerDecimal2" testing="=" inputfile="patient-example.xml"><expression>1.0 = 1</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesIntegerDecimal3" testing="=" inputfile="patient-example.xml"><expression>1 = 1.5</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesIntegerString1" testing="=" inputfile="patient-example.xml"><expression>1 = '1'</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesIntegerString2" testing="=" inputfile="patient-example.xml"><expression>'1' = 1</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesIntegerDate" testing="=" inputfile="patient-example.xml"><expression>2012 = @2012</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesIntegerTime" testing="=" inputfile="patient-example.xml"><expression>10 = @T10:00</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesIntegerQuantity" testing="=" inputfile="patient-example.xml" description="an Integer converts to a Quantity implicitly"><expression>1 = 1 '1'</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesDecimalString" testing="=" inputfile="patient-example.xml"><expression>1.0 = '1.0'</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesDecimalQuantity" testing="=" inputfile="patient-example.xml" description="a Decimal converts to a Quantity implicitly"><expression>1.5 = 1.5 '1'</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesStringDate1" testing="=" inputfile="patient-example.xml"><expression>'2012' = @2012</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesStringDate2" testing="=" inputfile="patient-example.xml"><expression>@2012 = '2012'</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesStringDateTime" testing="=" inputfile="patient-example.xml"><expression>'2012-01-01T10:00:00' = @2012-01-01T10:00:00</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesStringTime" testing="=" inputfile="patient-example.xml"><expression>'10:30' = @T10:30</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesStringQuantity" testing="=" inputfile="patient-example.xml"><expression>'1 mg' = 1 'mg'</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesDateDateTime1" testing="=" inputfile="patient-example.xml" description="a Date converts to a DateTime implicitly"><expression>@2012-01-01 = @2012-01-02T10:00:00</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesDateDateTime2" testing="=" inputfile="patient-example.xml" description="a Date and a DateTime of different precisions: empty"><expression>@2012-01-01 = @2012-01-01T10:00:00</expression></test>
+		<test name="testEqualityOfTypesDateTime" testing="=" inputfile="patient-example.xml"><expression>@2012-01-01 = @T10:00</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesDateTimeTime" testing="=" inputfile="patient-example.xml"><expression>@2012-01-01T10:00:00 = @T10:00:00</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesBooleanQuantity" testing="=" inputfile="patient-example.xml"><expression>true = 1 '1'</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesNotEquals1" testing="!=" inputfile="patient-example.xml"><expression>1 != '1'</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesNotEquals2" testing="!=" inputfile="patient-example.xml"><expression>true != 'true'</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesNotEquals3" testing="!=" inputfile="patient-example.xml"><expression>1 != 1.0</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesEquivalent1" testing="~" inputfile="patient-example.xml" description="equivalence: as for equality"><expression>1 ~ '1'</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesEquivalent2" testing="~" inputfile="patient-example.xml"><expression>true ~ 'true'</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesEquivalent3" testing="~" inputfile="patient-example.xml"><expression>1 ~ 1.0</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesEquivalent4" testing="~" inputfile="patient-example.xml"><expression>@2012 ~ '2012'</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesEquivalent5" testing="!~" inputfile="patient-example.xml"><expression>1 !~ '1'</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesUnion1" testing="|" inputfile="patient-example.xml" description="values of different types are different values in a collection"><expression>(1 | '1').count() = 2</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesUnion2" testing="|" inputfile="patient-example.xml"><expression>(true | 'true').count() = 2</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesUnion3" testing="|" inputfile="patient-example.xml"><expression>(1 | 1.0).count() = 1</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesUnion4" testing="|" inputfile="patient-example.xml"><expression>(@2012 | '2012').count() = 2</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesDistinct1" testing="distinct" inputfile="patient-example.xml"><expression>(1 | '1').combine(1).distinct().count() = 2</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesDistinct2" testing="isDistinct" inputfile="patient-example.xml"><expression>('1' | 1).isDistinct()</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesIn1" testing="in" inputfile="patient-example.xml"><expression>1 in ('1' | '2')</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesIn2" testing="in" inputfile="patient-example.xml"><expression>1 in (1.0 | 2.0)</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesContains1" testing="contains" inputfile="patient-example.xml"><expression>('1' | '2') contains 1</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesIntersect" testing="intersect" inputfile="patient-example.xml"><expression>(1 | 2).intersect('1' | '2').count() = 0</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesExclude" testing="exclude" inputfile="patient-example.xml"><expression>(1 | 2).exclude('1').count() = 2</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesContent1" testing="=" inputfile="patient-example.xml" description="content: a boolean element is not equal to a string"><expression>Patient.active = 'true'</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesContent2" testing="=" inputfile="patient-example.xml"><expression>Patient.active = true</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesContent3" testing="=" inputfile="patient-example.xml" description="a code is a String"><expression>Patient.gender = 'male'</expression><output type="boolean">true</output></test>
+		<test name="testEqualityOfTypesContent4" testing="=" inputfile="patient-example.xml"><expression>Patient.birthDate = '1974-12-25'</expression><output type="boolean">false</output></test>
+		<test name="testEqualityOfTypesContent5" testing="=" inputfile="patient-example.xml"><expression>Patient.birthDate = @1974-12-25</expression><output type="boolean">true</output></test>
+	</group>
+
+	<group name="testEmptyResource" description="exists() and empty() for a resource with no content (a parameter whose resource is a Patient with nothing in it): a resource that is there exists. An element with no value and no children does not">
+		<test name="testEmptyResource1" testing="exists" inputfile="parameters-empty-resource.xml" description="a resource that is there exists, whatever is in it: no rule says that a resource has content"><expression>Parameters.parameter[0].resource.exists()</expression><output type="boolean">true</output></test>
+		<test name="testEmptyResource2" testing="empty" inputfile="parameters-empty-resource.xml"><expression>Parameters.parameter[0].resource.empty()</expression><output type="boolean">false</output></test>
+		<test name="testEmptyResource3" testing="exists" inputfile="parameters-empty-resource.xml"><expression>Parameters.parameter.resource.exists()</expression><output type="boolean">true</output></test>
+		<test name="testEmptyResource4" testing="count" inputfile="parameters-empty-resource.xml"><expression>Parameters.parameter.resource.count() = 1</expression><output type="boolean">true</output></test>
+		<test name="testEmptyResource5" testing="exists" inputfile="parameters-empty-resource.xml" description="its elements are not there"><expression>Parameters.parameter[0].resource.name.exists()</expression><output type="boolean">false</output></test>
+		<test name="testEmptyResource6" testing="empty" inputfile="parameters-empty-resource.xml"><expression>Parameters.parameter[0].resource.children().empty()</expression><output type="boolean">true</output></test>
+		<test name="testEmptyResource7" testing="exists" inputfile="parameters-empty-resource.xml" description="a parameter with no resource"><expression>Parameters.parameter[1].resource.exists()</expression><output type="boolean">false</output></test>
+		<test name="testEmptyResource8" testing="empty" inputfile="parameters-empty-resource.xml"><expression>Parameters.parameter[1].resource.empty()</expression><output type="boolean">true</output></test>
+		<test name="testEmptyResource9" testing="all" inputfile="parameters-empty-resource.xml" description="the rule inv-1 of Parameters: a value or a resource"><expression>Parameters.parameter.all(part.empty() and (value.exists() xor resource.exists()))</expression><output type="boolean">true</output></test>
+		<test name="testEmptyResource10" testing="is" inputfile="parameters-empty-resource.xml"><expression>Parameters.parameter[0].resource is Patient</expression><output type="boolean">true</output></test>
+	</group>
+
+	<group name="testReportedCases2" description="more cases from a review of the engines against the specification: $index in where(), exists() and all(); and arithmetic with a Quantity whose unit is not a UCUM code">
+		<test name="testReportedIndex1" testing="$index" inputfile="patient-example.xml" description="$index is the position of the item in where(), exists() and all(), as it is in select()"><expression>(10|20|30).where($index = 1)</expression><output type="integer">20</output></test>
+		<test name="testReportedIndex2" testing="$index" inputfile="patient-example.xml"><expression>(10|20|30).where($index = 1).exists()</expression><output type="boolean">true</output></test>
+		<test name="testReportedIndex3" testing="$index" inputfile="patient-example.xml"><expression>(10|20|30).exists($index = 2)</expression><output type="boolean">true</output></test>
+		<test name="testReportedIndex4" testing="$index" inputfile="patient-example.xml"><expression>(10|20|30).exists($index = 3)</expression><output type="boolean">false</output></test>
+		<test name="testReportedIndex5" testing="$index" inputfile="patient-example.xml"><expression>(10|20|30).all($index = 0)</expression><output type="boolean">false</output></test>
+		<test name="testReportedIndex6" testing="$index" inputfile="patient-example.xml"><expression>(10|20|30).all($index &lt; 3)</expression><output type="boolean">true</output></test>
+		<test name="testReportedIndex7" testing="$index" inputfile="patient-example.xml"><expression>(10|20|30).select($index).last()</expression><output type="integer">2</output></test>
+		<test name="testReportedIndex8" testing="$index" inputfile="patient-example.xml"><expression>Patient.name.where($index = 0).count()</expression><output type="integer">1</output></test>
+		<test name="testReportedNoUcumUnit1" testing="*" inputfile="parameters-quantity-unit-text.xml" description="a Quantity whose unit is only text (no UCUM code) does not convert to a FHIRPath Quantity: arithmetic with it has no result"><expression>(Parameters.parameter[0].value * 2).empty()</expression><output type="boolean">true</output></test>
+		<test name="testReportedNoUcumUnit2" testing="*" inputfile="parameters-quantity-unit-text.xml"><expression>(Parameters.parameter[0].value * 1 'mg').empty()</expression><output type="boolean">true</output></test>
+		<test name="testReportedNoUcumUnit3" testing="/" inputfile="parameters-quantity-unit-text.xml"><expression>(Parameters.parameter[0].value / 1 'mg').empty()</expression><output type="boolean">true</output></test>
+		<test name="testReportedNoUcumUnit4" testing="/" inputfile="parameters-quantity-unit-text.xml"><expression>(Parameters.parameter[0].value / 2).empty()</expression><output type="boolean">true</output></test>
+		<test name="testReportedNoUcumUnit5" testing="+" inputfile="parameters-quantity-unit-text.xml"><expression>(Parameters.parameter[0].value + 1).empty()</expression><output type="boolean">true</output></test>
+		<test name="testReportedNoUcumUnit6" testing="-" inputfile="parameters-quantity-unit-text.xml"><expression>(Parameters.parameter[0].value - 1 'mg/dL').empty()</expression><output type="boolean">true</output></test>
+		<test name="testReportedNoUcumUnit7" testing="+" inputfile="parameters-quantity-unit-text.xml"><expression>(1 'mg/dL' + Parameters.parameter[0].value).empty()</expression><output type="boolean">true</output></test>
+		<test name="testReportedNoUcumUnit8" testing="*" inputfile="parameters-quantity-unit-text.xml" description="the same Quantity with a UCUM code is one"><expression>(Parameters.parameter[1].value * 2) = 4 'mg/dL'</expression><output type="boolean">true</output></test>
+		<test name="testReportedNoUcumUnit9" testing="/" inputfile="parameters-quantity-unit-text.xml"><expression>(Parameters.parameter[1].value / 1 'mg/dL').exists()</expression><output type="boolean">true</output></test>
+	</group>
+
+	<group name="testDateTimeArithmetic" description="adding a time-valued quantity to a Date, DateTime or Time, and subtracting one (https://hl7.org/fhirpath/#datetime-arithmetic): the result has the time zone offset and the precision of the value; a quantity that is more precise than the value is converted to its precision; and each type takes only its own units. The results are compared as they are written (toString()), so that their precision and time zone offset are tested">
+		<test name="testDateTimeArithmeticSpec1" testing="+" inputfile="patient-example.xml" description="the examples in the specification (Date/Time Arithmetic)"><expression>(@1973-12-25 + 7 days).toString()</expression><output type="string">1974-01-01</output></test>
+		<test name="testDateTimeArithmeticSpec2" testing="+" inputfile="patient-example.xml" description="the decimal part of a quantity of days is ignored"><expression>(@1973-12-25 + 7.9 days).toString()</expression><output type="string">1974-01-01</output></test>
+		<test name="testDateTimeArithmeticSpec3" testing="+" inputfile="patient-example.xml"><expression>(@2019-03-01 + 24 months).toString()</expression><output type="string">2021-03-01</output></test>
+		<test name="testDateTimeArithmeticSpec4" testing="+" inputfile="patient-example.xml" description="a day that the month does not have is its last day"><expression>(@2026-01-31 + 1 month).toString()</expression><output type="string">2026-02-28</output></test>
+		<test name="testDateTimeArithmeticSpec5" testing="+" inputfile="patient-example.xml"><expression>(@2026-01-01T13:00:00 + 30 minutes).toString()</expression><output type="string">2026-01-01T13:30:00</output></test>
+		<test name="testDateTimeArithmeticSpec6" testing="+" inputfile="patient-example.xml" description="the decimal part of a quantity of seconds counts"><expression>(@1973-12-25T00:00:00.000+10:00 + 42.53 seconds).toString()</expression><output type="string">1973-12-25T00:00:42.530+10:00</output></test>
+		<test name="testDateTimeArithmeticSpec7" testing="+" inputfile="patient-example.xml" description="a Time wraps around the day"><expression>(@T23:30:00 + 1 hour).toString()</expression><output type="string">00:30:00</output></test>
+		<test name="testDateTimeArithmeticSpec8" testing="+" inputfile="patient-example.xml"><expression>(@T01:00:00 + 48 hour).toString()</expression><output type="string">01:00:00</output></test>
+		<test name="testDateTimeArithmeticSpec9" testing="+" inputfile="patient-example.xml" description="a quantity that is more precise than the value is converted to its precision, and the rest is dropped"><expression>(@2014 + 24 months).toString()</expression><output type="string">2016</output></test>
+		<test name="testDateTimeArithmeticSpec10" testing="+" inputfile="patient-example.xml"><expression>(@2014 + 23 months).toString()</expression><output type="string">2015</output></test>
+		<test name="testDateTimeArithmeticSpec11" testing="+" inputfile="patient-example.xml"><expression>(@2016 + 365 days).toString()</expression><output type="string">2017</output></test>
+		<test name="testDateTimeArithmeticSpec12" testing="+" inputfile="patient-example.xml"><expression>(@2014 + 11 months).toString()</expression><output type="string">2014</output></test>
+		<test name="testDateTimeArithmeticSpec13" testing="+" inputfile="patient-example.xml"><expression>(@2026-02 + 5 weeks).toString()</expression><output type="string">2026-03</output></test>
+		<test name="testDateTimeArithmeticSpec14" testing="+" inputfile="patient-example.xml"><expression>(@2026-02 + 4 weeks).toString()</expression><output type="string">2026-02</output></test>
+		<test name="testDateTimeArithmeticSpec15" testing="+" inputfile="patient-example.xml"><expression>(@T00:30:00 - 1 hour).toString()</expression><output type="string">23:30:00</output></test>
+		<test name="testDateTimeArithmeticSpec16" testing="+" inputfile="patient-example.xml"><expression>(@2014 - 24 months).toString()</expression><output type="string">2012</output></test>
+		<test name="testDateTimeArithmeticSpec17" testing="+" inputfile="patient-example.xml"><expression>(@2019-03-01 - 24 months).toString()</expression><output type="string">2017-03-01</output></test>
+		<test name="testDateTimeArithmeticSpec18" testing="+" inputfile="patient-example.xml"><expression>(@2014 - 1 month).toString()</expression><output type="string">2014</output></test>
+		<test name="testDateTimeArithmeticSpec19" testing="+" inputfile="patient-example.xml"><expression>(@2026-02 - 1 day).toString()</expression><output type="string">2026-02</output></test>
+		<test name="testDateTimeArithmeticTimeZone1" testing="+" inputfile="patient-example.xml" description="the result has the time zone offset of the value: adding does not change it, wherever it is worked out"><expression>(@2018-01-01T10:00:00+10:00 + 1 hour).toString()</expression><output type="string">2018-01-01T11:00:00+10:00</output></test>
+		<test name="testDateTimeArithmeticTimeZone2" testing="+" inputfile="patient-example.xml"><expression>(@2018-01-01T10:00:00-05:00 + 1 hour).toString()</expression><output type="string">2018-01-01T11:00:00-05:00</output></test>
+		<test name="testDateTimeArithmeticTimeZone3" testing="+" inputfile="patient-example.xml"><expression>(@2018-01-01T10:00:00Z + 1 day).toString()</expression><output type="string">2018-01-02T10:00:00Z</output></test>
+		<test name="testDateTimeArithmeticTimeZone4" testing="+" inputfile="patient-example.xml" description="a value with no time zone offset gets none"><expression>(@2018-01-01T10:00:00 + 1 hour).toString()</expression><output type="string">2018-01-01T11:00:00</output></test>
+		<test name="testDateTimeArithmeticTimeZone5" testing="+" inputfile="patient-example.xml"><expression>@2018-01-01T10:00:00 + 1 hour = @2018-01-01T11:00:00</expression><output type="boolean">true</output></test>
+		<test name="testDateTimeArithmeticTimeZone6" testing="+" inputfile="patient-example.xml"><expression>@2018-01-01T10:00:00+10:00 + 1 hour = @2018-01-01T11:00:00+10:00</expression><output type="boolean">true</output></test>
+		<test name="testDateTimeArithmeticTimeZone7" testing="+" inputfile="patient-example.xml" description="the same instant in another time zone"><expression>@2018-01-01T10:00:00+10:00 + 1 hour = @2018-01-01T01:00:00Z</expression><output type="boolean">true</output></test>
+		<test name="testDateTimeArithmeticTimeZone8" testing="+" inputfile="patient-example.xml" description="across midnight and the end of the year: the offset stays"><expression>(@2018-12-31T23:30:00+10:00 + 1 hour).toString()</expression><output type="string">2019-01-01T00:30:00+10:00</output></test>
+		<test name="testDateTimeArithmeticTimeZone9" testing="+" inputfile="patient-example.xml"><expression>(@2018-01-01T00:30:00-05:00 - 1 hour).toString()</expression><output type="string">2017-12-31T23:30:00-05:00</output></test>
+		<test name="testDateTimeArithmeticTimeZone10" testing="+" inputfile="patient-example.xml" description="a day on which clocks change somewhere: an hour is an hour"><expression>(@2018-03-11T01:30:00-05:00 + 1 hour).toString()</expression><output type="string">2018-03-11T02:30:00-05:00</output></test>
+		<test name="testDateTimeArithmeticPrecision1" testing="+" inputfile="patient-example.xml" description="the result has the precision of the value"><expression>(@T10:00 + 30 minutes).toString()</expression><output type="string">10:30</output></test>
+		<test name="testDateTimeArithmeticPrecision2" testing="+" inputfile="patient-example.xml"><expression>(@T10:00:00 + 30 minutes).toString()</expression><output type="string">10:30:00</output></test>
+		<test name="testDateTimeArithmeticPrecision3" testing="+" inputfile="patient-example.xml"><expression>(@2014-06 + 1 year).toString()</expression><output type="string">2015-06</output></test>
+		<test name="testDateTimeArithmeticPrecision4" testing="+" inputfile="patient-example.xml"><expression>(@2014-06 + 7 months).toString()</expression><output type="string">2015-01</output></test>
+		<test name="testDateTimeArithmeticPrecision5" testing="+" inputfile="patient-example.xml"><expression>(@2014-06-15T10:30 + 45 minutes).toString()</expression><output type="string">2014-06-15T11:15</output></test>
+		<test name="testDateTimeArithmeticPrecision6" testing="+" inputfile="patient-example.xml"><expression>(@2014-06-15T10:30 + 59 seconds).toString()</expression><output type="string">2014-06-15T10:30</output></test>
+		<test name="testDateTimeArithmeticPrecision7" testing="+" inputfile="patient-example.xml"><expression>(@2014-06-15T10:30 + 60 seconds).toString()</expression><output type="string">2014-06-15T10:31</output></test>
+		<test name="testDateTimeArithmeticPrecision8" testing="+" inputfile="patient-example.xml"><expression>(@2014 + 364 days).toString()</expression><output type="string">2014</output></test>
+		<test name="testDateTimeArithmeticPrecision9" testing="+" inputfile="patient-example.xml"><expression>(@2014 - 23 months).toString()</expression><output type="string">2013</output></test>
+		<test name="testDateTimeArithmeticPrecision10" testing="+" inputfile="patient-example.xml"><expression>(@2014-06 + 30 days).toString()</expression><output type="string">2014-07</output></test>
+		<test name="testDateTimeArithmeticPrecision11" testing="+" inputfile="patient-example.xml"><expression>(@T10:30 + 120 seconds).toString()</expression><output type="string">10:32</output></test>
+		<test name="testDateTimeArithmeticPrecision12" testing="+" inputfile="patient-example.xml" description="seconds and milliseconds are one precision: the result shows the milliseconds it has"><expression>(@2014-06-15T10:30:00Z + 1.5 seconds).toString()</expression><output type="string">2014-06-15T10:30:01.500Z</output></test>
+		<test name="testDateTimeArithmeticPrecision13" testing="+" inputfile="patient-example.xml"><expression>@2018-01-01T10:00:00Z + 1.5 seconds = @2018-01-01T10:00:01Z</expression><output type="boolean">false</output></test>
+		<test name="testDateTimeArithmeticPrecision14" testing="+" inputfile="patient-example.xml"><expression>(@2014-06-15T10:30:00 + 500 milliseconds).toString()</expression><output type="string">2014-06-15T10:30:00.500</output></test>
+		<test name="testDateTimeArithmeticPrecision15" testing="+" inputfile="patient-example.xml" description="the decimal part of any other unit is ignored"><expression>(@2014-06-15T10:30:00 + 1.9 hours).toString()</expression><output type="string">2014-06-15T11:30:00</output></test>
+		<test name="testDateTimeArithmeticPrecision16" testing="+" inputfile="patient-example.xml"><expression>(@T10:30:00 + 1.5 seconds).toString()</expression><output type="string">10:30:01.500</output></test>
+		<test name="testDateTimeArithmeticUnits1" testing="+" inputfile="patient-example.xml" description="a Date takes years, months, weeks and days: any other unit is an error"><expression invalid="execution">@2014-06-15 + 12 hours</expression></test>
+		<test name="testDateTimeArithmeticUnits2" testing="+" inputfile="patient-example.xml"><expression invalid="execution">today() + 12 hours</expression></test>
+		<test name="testDateTimeArithmeticUnits3" testing="+" inputfile="patient-example.xml"><expression invalid="execution">@2014-06-15 + 1 minute</expression></test>
+		<test name="testDateTimeArithmeticUnits4" testing="+" inputfile="patient-example.xml"><expression invalid="execution">@2014-06-15 - 1 second</expression></test>
+		<test name="testDateTimeArithmeticUnits5" testing="+" inputfile="patient-example.xml"><expression invalid="execution">@2014 + 1 'ms'</expression></test>
+		<test name="testDateTimeArithmeticUnits6" testing="+" inputfile="patient-example.xml" description="a Time takes hours, minutes, seconds and milliseconds"><expression invalid="execution">@T10:30 + 1 day</expression></test>
+		<test name="testDateTimeArithmeticUnits7" testing="+" inputfile="patient-example.xml"><expression invalid="execution">@T10:30 - 1 month</expression></test>
+		<test name="testDateTimeArithmeticUnits8" testing="+" inputfile="patient-example.xml"><expression invalid="execution">@T10:30 + 1 year</expression></test>
+		<test name="testDateTimeArithmeticUnits9" testing="+" inputfile="patient-example.xml" description="a unit that is not a unit of time"><expression invalid="execution">@T10:30 + 1 'mg'</expression></test>
+		<test name="testDateTimeArithmeticUnits10" testing="+" inputfile="patient-example.xml" description="a DateTime takes them all"><expression>(@2014-06-15T10:30:00 + 12 hours).toString()</expression><output type="string">2014-06-15T22:30:00</output></test>
+		<test name="testDateTimeArithmeticUnits11" testing="+" inputfile="patient-example.xml"><expression>(@2014-06-15T10:30:00 + 1 year).toString()</expression><output type="string">2015-06-15T10:30:00</output></test>
+		<test name="testDateTimeArithmeticUnits12" testing="+" inputfile="patient-example.xml" description="today() is a Date"><expression>(today() + 1 day) &gt; today()</expression><output type="boolean">true</output></test>
+		<test name="testDateTimeArithmeticEmpty1" testing="+" inputfile="patient-example.xml" description="a result outside the years 0001 to 9999: empty"><expression>(@9999-12-31 + 1 day).empty()</expression><output type="boolean">true</output></test>
+		<test name="testDateTimeArithmeticEmpty2" testing="+" inputfile="patient-example.xml"><expression>(@0001-01-01 - 1 day).empty()</expression><output type="boolean">true</output></test>
+	</group>
+
 	<!-- the hacker group: FHIRPath written to break engines - to make them run for ever, exhaust memory, or overflow the stack.
 	     It is wrapped in <hacker>, not in <tests> directly, so that a runner that reads tests/group/test doesn't run it by mistake.
 	     Run it with an execution time limit (core uses one second here), on its own thread, with a hard timeout -->

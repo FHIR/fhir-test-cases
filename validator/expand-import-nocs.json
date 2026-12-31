@@ -1,0 +1,90 @@
+{
+  "resourceType": "StructureMap",
+  "url": "http://example.org/StructureMap/m",
+  "name": "M",
+  "status": "draft",
+  "contained": [
+    {
+      "resourceType": "ConceptMap",
+      "id": "cm",
+      "status": "draft",
+      "group": [
+        {
+          "source": "http://example.org/CodeSystem/ca",
+          "target": "http://example.org/CodeSystem/cb",
+          "element": [
+            {
+              "code": "a1",
+              "target": [
+                {
+                  "code": "b1",
+                  "equivalence": "equivalent"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "structure": [
+    {
+      "url": "http://example.org/StructureDefinition/A",
+      "mode": "source"
+    },
+    {
+      "url": "http://example.org/StructureDefinition/B",
+      "mode": "target"
+    }
+  ],
+  "group": [
+    {
+      "name": "g",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "s",
+          "type": "A",
+          "mode": "source"
+        },
+        {
+          "name": "t",
+          "type": "B",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "r",
+          "source": [
+            {
+              "context": "s",
+              "element": "c",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "t",
+              "contextType": "variable",
+              "element": "c",
+              "transform": "translate",
+              "parameter": [
+                {
+                  "valueId": "v"
+                },
+                {
+                  "valueString": "#cm"
+                },
+                {
+                  "valueString": "code"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "id": "expand-import-nocs"
+}

@@ -6210,7 +6210,7 @@
                   "logicalxml-nonamespace-textprofile.xml"
                 ],
                 "expressions": [
-                  "Header.Version = '4.3'",
+                  "Header.Version = 4.3",
                   "Header.ReceivingApplication.data = '1.2.3'"
                 ],
                 "java": "java/R5.logicalxml-nonamespace-logical.json"
@@ -17487,6 +17487,16 @@
               "java": "java/R3.tx-29-practitioner-base.json"
             },
             {
+              "name": "que-7-stu3",
+              "file": "que-7-stu3.json",
+              "description": "An STU3 Questionnaire with an enableWhen that has hasAnswer: valid. que-7 is another rule in STU3 than in R4, and is not replaced there. It was reported that this was an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R3.que-7-stu3-base.json"
+            },
+            {
               "name": "vs-no-system",
               "file": "vs-no-system.json",
               "java": "java/R3.vs-no-system-base.json"
@@ -17761,6 +17771,1832 @@
                 "sct-edition-us-isa-profile.json"
               ],
               "java": "java/R4.sct-edition-vs-us-isa-bad-base.json"
+            },
+            {
+              "name": "sct-ecl-vs-ok",
+              "file": "sct-ecl-vs-ok.json",
+              "description": "The binding is to a SNOMED CT value set that is defined by an expression constraint (http://snomed.info/sct?fhir_vs=ecl/<<365581002, the findings of marital or partnership status). The code is one of them: valid. It was reported that this binding ends the validation with a NullPointerException",
+              "tags": [
+                "jv-findings"
+              ],
+              "profiles": [
+                "sct-ecl-profile.json"
+              ],
+              "java": "java/R4.sct-ecl-vs-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/sct-ecl",
+                "java": "java/R4.sct-ecl-vs-ok-profile.json"
+              }
+            },
+            {
+              "name": "sct-ecl-vs-bad",
+              "file": "sct-ecl-vs-bad.json",
+              "description": "The binding is to a SNOMED CT value set that is defined by an expression constraint (http://snomed.info/sct?fhir_vs=ecl/<<365581002, the findings of marital or partnership status). The code is a disease: not in the value set",
+              "tags": [
+                "jv-findings"
+              ],
+              "profiles": [
+                "sct-ecl-profile.json"
+              ],
+              "java": "java/R4.sct-ecl-vs-bad-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/sct-ecl",
+                "java": "java/R4.sct-ecl-vs-bad-profile.json"
+              }
+            },
+            {
+              "name": "sct-ecl-vs-encoded-ok",
+              "file": "sct-ecl-vs-encoded-ok.json",
+              "description": "As sct-ecl-vs-ok, with the expression constraint escaped in the URL, and a term in it (| in the expression is not the start of a version): valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "profiles": [
+                "sct-ecl-encoded-profile.json"
+              ],
+              "java": "java/R4.sct-ecl-vs-encoded-ok-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/sct-ecl-encoded",
+                "java": "java/R4.sct-ecl-vs-encoded-ok-profile.json"
+              }
+            },
+            {
+              "name": "sct-ecl-vs-encoded-bad",
+              "file": "sct-ecl-vs-encoded-bad.json",
+              "description": "As sct-ecl-vs-bad, with the expression constraint escaped in the URL, and a term in it: not in the value set",
+              "tags": [
+                "jv-findings"
+              ],
+              "profiles": [
+                "sct-ecl-encoded-profile.json"
+              ],
+              "java": "java/R4.sct-ecl-vs-encoded-bad-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/sct-ecl-encoded",
+                "java": "java/R4.sct-ecl-vs-encoded-bad-profile.json"
+              }
+            },
+            {
+              "name": "sct-ecl-sd",
+              "file": "sct-ecl-profile.json",
+              "description": "A profile with a binding to a SNOMED CT value set that is defined by an expression constraint: the profile is valid. It was reported that generating its snapshot fails with a NullPointerException",
+              "tags": [
+                "jv-findings"
+              ],
+              "java": "java/R4.sct-ecl-sd-base.json"
+            },
+            {
+              "name": "vs-list-nocs-not-listed",
+              "file": "vs-list-nocs-not-listed.json",
+              "description": "No terminology server. A required binding to a value set that lists the codes a and b of a code system that has no content here (not-present), and the code is x. It is not in the list, whatever the code system has: an error that it is not in the value set, and a warning that the code system could not be found. It was reported that the code only got the warning (see also the tx-ecosystem tests validation-enumerated-not-available-*)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "vs-list-nocs-codesystem.json",
+                "vs-list-nocs-valueset.json"
+              ],
+              "profiles": [
+                "vs-list-nocs-profile.json"
+              ],
+              "java": "java/R4.vs-list-nocs-not-listed-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/vs-list-nocs",
+                "java": "java/R4.vs-list-nocs-not-listed-profile.json"
+              }
+            },
+            {
+              "name": "money-currency-notx",
+              "file": "money-currency-notx.json",
+              "description": "No terminology server. Money.currency has a required binding to a value set of HL7 that includes ISO 4217, which is not a code system of HL7 and is not available. That the code system could not be found is a warning: it is only an error for a code system of HL7, and the URL of the value set does not make it one. It was reported as an error. The code is not reported as outside the value set either: without the code system, the system of the code cannot be inferred, so that is not known",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.money-currency-notx-base.json"
+            },
+            {
+              "name": "cs-nocontent-notx",
+              "file": "cs-nocontent-notx.json",
+              "description": "No terminology server. A required binding to a value set that includes all of a code system of HL7 that is loaded with no content (not-present). The code cannot be validated: one warning, that says the code system is known but has no codes here. It was reported that this gets two errors: that the code system could not be found, and that version 'null' of it could not be found",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "cs-nocontent-codesystem.json",
+                "cs-nocontent-valueset.json"
+              ],
+              "profiles": [
+                "cs-nocontent-profile.json"
+              ],
+              "java": "java/R4.cs-nocontent-notx-base.json",
+              "profile": {
+                "source": "http://example.org/StructureDefinition/cs-nocontent",
+                "java": "java/R4.cs-nocontent-notx-profile.json"
+              }
+            },
+            {
+              "name": "expand-import-nocs",
+              "file": "expand-import-nocs.json",
+              "description": "No terminology server. A StructureMap translates with a ConceptMap, and the value set of the source imports a value set that includes a code system that is not loaded. The message that the concept map cannot be checked names the code system that could not be found, as it does when the first value set includes the code system itself. It was reported that the message was 'No server available'",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "expand-import-nocs-sd-a.json",
+                "expand-import-nocs-sd-b.json",
+                "expand-import-nocs-vs-a.json",
+                "expand-import-nocs-vs-b.json",
+                "expand-import-nocs-cs-b.json",
+                "expand-import-nocs-vs-inner.json"
+              ],
+              "java": "java/R4.expand-import-nocs-base.json"
+            },
+            {
+              "name": "sd-ext-snapshot-only",
+              "file": "sd-ext-snapshot-only.json",
+              "description": "The definition of an extension that has a snapshot and no differential, with Extension.url fixed in the snapshot: no error about the url, and a warning that a definition with no differential can't be fully validated. It was reported that the url was said not to be fixed",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.sd-ext-snapshot-only-base.json"
+            },
+            {
+              "name": "sd-inv-key-other-type-pub",
+              "file": "sd-inv-key-other-type-pub.json",
+              "description": "As sd-inv-key-other-type, when validating for publication: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "for-publication": "true",
+              "java": "java/R4.sd-inv-key-other-type-pub-base.json"
+            },
+            {
+              "name": "sd-inv-key-other-type",
+              "file": "sd-inv-key-other-type.json",
+              "description": "A profile on Patient with a constraint whose key (obs-6) is a key of Observation, with another expression: a warning, since the key is not unique in the specification",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.sd-inv-key-other-type-base.json"
+            },
+            {
+              "name": "sp-derived-domainresource",
+              "file": "sp-derived-domainresource.json",
+              "description": "A search parameter for Patient derived from one whose base is DomainResource: valid. It was reported that Patient was said not to be listed as a base",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.sp-derived-domainresource-base.json"
+            },
+            {
+              "name": "sd-obligation-slice",
+              "file": "sd-obligation-slice.json",
+              "description": "An obligation profile with an obligation on a slice that the base defines (Observation.category:VSCat of vitalsigns): sliceName is allowed there. It was reported that it was an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.sd-obligation-slice-base.json"
+            },
+            {
+              "name": "sd-obligation-flag-inherit",
+              "file": "sd-obligation-flag-inherit.json",
+              "description": "A profile that inherits obligations from a profile with the published flag: no error that the profile is not marked as an obligation profile",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "sd-obligation-flag-inherit-obligations.json"
+              ],
+              "java": "java/R4.sd-obligation-flag-inherit-base.json"
+            },
+            {
+              "name": "sd-obligation-flag",
+              "file": "sd-obligation-flag.json",
+              "description": "A profile with the published flag http://hl7.org/fhir/StructureDefinition/obligation-profile-flag is an obligation profile: 'short' is not allowed in it. It was reported that the validator did not know this URL",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.sd-obligation-flag-base.json"
+            },
+            {
+              "name": "lm-json-name-old",
+              "file": "lm-json-name-old.json",
+              "description": "An element of a logical model with another name in JSON, given by the older extension elementdefinition-json-name: valid. It was reported that the profile check only read the newer extension",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "lm-json-name-old-model.json"
+              ],
+              "java": "java/R4.lm-json-name-old-base.json",
+              "profile": {
+                "source": "http://example.org/jv/lm-json-name-old/StructureDefinition/M",
+                "java": "java/R4.lm-json-name-old-profile.json"
+              }
+            },
+            {
+              "name": "ext-xver-misspelt",
+              "file": "ext-xver-misspelt.json",
+              "description": "An extension URL that looks like a cross-version one but is misspelt (exetnsion-): an unknown extension, with nothing said about FHIR 5.0. It was reported that it was treated as a cross-version extension",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.ext-xver-misspelt-base.json"
+            },
+            {
+              "name": "ext-max-exceeded",
+              "file": "ext-max-exceeded.json",
+              "description": "An extension whose definition has a max of 1, twice on a Patient: the second is an error. It was reported that the max of the definition was not checked where the extension is used",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ext-max-exceeded-extension.json"
+              ],
+              "java": "java/R4.ext-max-exceeded-base.json"
+            },
+            {
+              "name": "ext-nested-undefined",
+              "file": "ext-nested-undefined.json",
+              "description": "A complex extension with a sub-extension a that has a sub-extension b, and content with b and c inside a: c is an error, since the definition has no such sub-extension there. It was reported that this was only checked on the first level",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ext-nested-undefined-extension.json"
+              ],
+              "java": "java/R4.ext-nested-undefined-base.json"
+            },
+            {
+              "name": "ext-context-recursive-root",
+              "file": "ext-context-recursive-root.json",
+              "description": "As ext-context-recursive-above, with an extension for Questionnaire.item.item on the Questionnaire",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ext-context-recursive-root-extension.json"
+              ],
+              "java": "java/R4.ext-context-recursive-root-base.json"
+            },
+            {
+              "name": "ext-context-recursive-above",
+              "file": "ext-context-recursive-above.json",
+              "description": "questionnaireresponse-author, whose contexts are QuestionnaireResponse.item and QuestionnaireResponse.item.item, on the QuestionnaireResponse itself: an error. It was reported that a context that ends in a recursive element also matched the elements above it",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.ext-context-recursive-above-base.json"
+            },
+            {
+              "name": "ext-context-metadata",
+              "file": "ext-context-metadata.json",
+              "description": "An extension with the context MetadataResource (metadataresource-publish-date) on a Library: valid. It was reported that the context was not recognised",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.ext-context-metadata-base.json"
+            },
+            {
+              "name": "sd-ext-context-slice",
+              "file": "sd-ext-context-slice.json",
+              "description": "The definition of an extension whose context names a slice of a profile: valid. It was reported that the context was said not to be a valid element",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.sd-ext-context-slice-base.json"
+            },
+            {
+              "name": "ext-context-choice",
+              "file": "ext-context-choice.json",
+              "description": "As ext-context-slice, for a context whose id ends in [x]",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ext-context-choice-extension.json"
+              ],
+              "java": "java/R4.ext-context-choice-base.json"
+            },
+            {
+              "name": "ext-context-slice",
+              "file": "ext-context-slice.json",
+              "description": "An extension whose context is a slice of a profile (bp#Observation.component:SystolicBP), on that slice: valid. The context is compared with the ids of the element definitions that the element was matched with. It was reported that an id with a slice name never matched",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ext-context-slice-extension.json"
+              ],
+              "java": "java/R4.ext-context-slice-base.json"
+            },
+            {
+              "name": "type-profiles-single-reference",
+              "file": "type-profiles-single-reference.json",
+              "description": "As type-profiles-choice-reference, where the Reference is the only type allowed: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "type-profiles-single-reference-profile.json",
+                "type-profiles-single-reference-r.json"
+              ],
+              "java": "java/R4.type-profiles-single-reference-base.json"
+            },
+            {
+              "name": "type-profiles-choice-reference",
+              "file": "type-profiles-choice-reference.json",
+              "description": "Communication.payload.content[x] allows a Reference that conforms to a profile that requires a display, or a string, and the Reference has no display: an error. It was reported that for an element with more than one type, the profiles of a Reference were not used at all",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "type-profiles-choice-reference-profile.json",
+                "type-profiles-choice-reference-r.json"
+              ],
+              "java": "java/R4.type-profiles-choice-reference-base.json"
+            },
+            {
+              "name": "type-profiles-single-second",
+              "file": "type-profiles-single-second.json",
+              "description": "As type-profiles-choice-second, where the Quantity is the only type allowed: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "type-profiles-single-second-profile.json",
+                "type-profiles-single-second-kg.json",
+                "type-profiles-single-second-g.json"
+              ],
+              "java": "java/R4.type-profiles-single-second-base.json"
+            },
+            {
+              "name": "type-profiles-choice-second",
+              "file": "type-profiles-choice-second.json",
+              "description": "Observation.value[x] allows a Quantity that conforms to one of two profiles (kg or g), or a string, and the value is in g: valid, since it conforms to the second profile. It was reported that for an element with more than one type, only the first profile of the type was used",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "type-profiles-choice-second-profile.json",
+                "type-profiles-choice-second-kg.json",
+                "type-profiles-choice-second-g.json"
+              ],
+              "java": "java/R4.type-profiles-choice-second-base.json"
+            },
+            {
+              "name": "con-3-problem-no-status",
+              "file": "con-3-problem-no-status.json",
+              "description": "An R4 Condition that is a problem list item, is confirmed, and has no clinicalStatus: the warning of con-3. It was reported that the replacement for the published expression was always true",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.con-3-problem-no-status-base.json",
+              "best-practice": "Warning"
+            },
+            {
+              "name": "us-core-13-two-locations",
+              "file": "us-core-13-two-locations.json",
+              "description": "A profile with the expression that US Core 4.0.0 to 6.1.0 has for us-core-13 (practitioner or organization or healthcareService or location), and a PractitionerRole with two locations: valid. It was reported that the expression could not be evaluated",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "us-core-13-two-locations-profile.json"
+              ],
+              "java": "java/R4.us-core-13-two-locations-base.json",
+              "profile": {
+                "source": "http://example.org/jv/us-core-13-two-locations/StructureDefinition/p",
+                "java": "java/R4.us-core-13-two-locations-profile.json"
+              }
+            },
+            {
+              "name": "task-modified-before-authored",
+              "file": "task-modified-before-authored.json",
+              "description": "A Task last modified four days before it was authored: still an error (inv-1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.task-modified-before-authored-base.json"
+            },
+            {
+              "name": "task-modified-same-day",
+              "file": "task-modified-same-day.json",
+              "description": "A Task authored on a day, and last modified at a time on that day: valid. inv-1 compares the boundaries of the two (FHIR-60588)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.task-modified-same-day-base.json"
+            },
+            {
+              "name": "period-start-after-end",
+              "file": "period-start-after-end.json",
+              "description": "A period that starts three days after its end: still an error (per-1). (One day is not enough: the end has no time zone, and could be in a zone where it is still that day)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.period-start-after-end-base.json"
+            },
+            {
+              "name": "period-end-same-day",
+              "file": "period-end-same-day.json",
+              "description": "A period that starts at a time on the day that is its end: valid, as the definition of Period.end says. The R4 expression of per-1 can't compare the two, so the expression of R5 is used. It was reported that this was an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.period-end-same-day-base.json"
+            },
+            {
+              "name": "obs-heart-rate-method",
+              "file": "obs-heart-rate-method.json",
+              "description": "An Observation with LOINC 8886-4 (Heart rate method): not a heart rate, so the heart rate profile is not applied. It was reported that this code selected the profile",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.obs-heart-rate-method-base.json"
+            },
+            {
+              "name": "meta-profile-xver",
+              "file": "meta-profile-xver.json",
+              "description": "meta.profile names a cross-version extension: an error, since such a reference is not valid there",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.meta-profile-xver-base.json"
+            },
+            {
+              "name": "meta-profile-version-url",
+              "file": "meta-profile-version-url.json",
+              "description": "meta.profile names a profile with a URL that has the FHIR version in it (http://hl7.org/fhir/4.0/StructureDefinition/vitalsigns): an error. That form is only for the definition of the type of the resource itself",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.meta-profile-version-url-base.json"
+            },
+            {
+              "name": "choice-wrong-type-reference-first",
+              "file": "choice-wrong-type-reference-first.json",
+              "description": "Task.input.value[x] allows a Reference or a string, and the input has a valueBoolean: an error that the type is not one of those allowed. It was reported that it was taken for a Reference, because that is the first type",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "choice-wrong-type-reference-first-profile.json"
+              ],
+              "java": "java/R4.choice-wrong-type-reference-first-base.json",
+              "profile": {
+                "source": "http://example.org/jv/choice-wrong-type-reference-first/StructureDefinition/p",
+                "java": "java/R4.choice-wrong-type-reference-first-profile.json"
+              }
+            },
+            {
+              "name": "meta-profile-impose-chain",
+              "file": "meta-profile-impose-chain.json",
+              "description": "meta.profile names a profile that imposes a second one, which imposes a third that requires a gender: the Patient has none, and that is an error. It was reported that only the first imposed profile was applied",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "meta-profile-impose-chain-a.json",
+                "meta-profile-impose-chain-b.json",
+                "meta-profile-impose-chain-c.json"
+              ],
+              "java": "java/R4.meta-profile-impose-chain-base.json"
+            },
+            {
+              "name": "meta-profile-other-type",
+              "file": "meta-profile-other-type.json",
+              "description": "A Patient whose meta.profile names the definition of Organization: an error that the profile is for another type, and the profile is not applied. It was reported that the profile was applied, and the only message was about a rule of Organization",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.meta-profile-other-type-base.json"
+            },
+            {
+              "name": "prov-entity-agent-under-profile",
+              "file": "prov-entity-agent-under-profile.json",
+              "description": "A profile on Provenance that changes nothing, and an entity whose agent has no who: an error, since Provenance.entity.agent is a contentReference to Provenance.agent, where who is required",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "prov-entity-agent-under-profile-profile.json"
+              ],
+              "java": "java/R4.prov-entity-agent-under-profile-base.json",
+              "profile": {
+                "source": "http://example.org/jv/prov-entity-agent-under-profile/StructureDefinition/p",
+                "java": "java/R4.prov-entity-agent-under-profile-profile.json"
+              }
+            },
+            {
+              "name": "q-nested-under-profile-expanded",
+              "file": "q-nested-under-profile-expanded.json",
+              "description": "A profile on Questionnaire, and an item two levels down (and one three levels down) with an answerOption that has no value, an answerOption with a value of a type that is not allowed, and an enableWhen with an operator that is not in the required value set: all are errors, as they are without the profile. The profile requires a text on Questionnaire.item.item, so its snapshot has that element in full, and the items below it are a contentReference again",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "q-nested-under-profile-expanded-profile.json"
+              ],
+              "java": "java/R4.q-nested-under-profile-expanded-base.json",
+              "profile": {
+                "source": "http://example.org/jv/q-nested-under-profile-expanded/StructureDefinition/p",
+                "java": "java/R4.q-nested-under-profile-expanded-profile.json"
+              }
+            },
+            {
+              "name": "q-nested-under-profile",
+              "file": "q-nested-under-profile.json",
+              "description": "A profile on Questionnaire, and an item two levels down (and one three levels down) with an answerOption that has no value, an answerOption with a value of a type that is not allowed, and an enableWhen with an operator that is not in the required value set: all are errors, as they are without the profile. The profile changes nothing, so Questionnaire.item.item is a contentReference in its snapshot. It was reported that nothing below a backbone element of such an item was checked: its children were looked for in the profile, which does not have that element",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "q-nested-under-profile-profile.json"
+              ],
+              "java": "java/R4.q-nested-under-profile-base.json",
+              "profile": {
+                "source": "http://example.org/jv/q-nested-under-profile/StructureDefinition/p",
+                "java": "java/R4.q-nested-under-profile-profile.json"
+              }
+            },
+            {
+              "name": "bundle-fullurl-canonical-other-id",
+              "file": "bundle-fullurl-canonical-other-id.json",
+              "description": "A fullUrl that is the canonical URL of the resource and does not end with its id: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.bundle-fullurl-canonical-other-id-base.json"
+            },
+            {
+              "name": "bundle-fullurl-canonical-restful",
+              "file": "bundle-fullurl-canonical-restful.json",
+              "description": "As bundle-fullurl-canonical-not-restful, with a RESTful URL: no message",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.bundle-fullurl-canonical-restful-base.json"
+            },
+            {
+              "name": "bundle-fullurl-canonical-not-restful",
+              "file": "bundle-fullurl-canonical-not-restful.json",
+              "description": "A fullUrl that is the canonical URL of the resource and ends with its id, but is not [base]/[type]/[id]: allowed, with a warning that it is better if the canonical URL is also where the resource is found. It was reported that this was an error that said the id did not match",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.bundle-fullurl-canonical-not-restful-base.json"
+            },
+            {
+              "name": "narrative-source-warning",
+              "file": "narrative-source-warning.json",
+              "description": "As narrative-source-information, with warning: one warning, and no error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "narrative-source-warning-profile.json"
+              ],
+              "java": "java/R4.narrative-source-warning-base.json",
+              "profile": {
+                "source": "http://example.org/jv/narrative-source-warning/StructureDefinition/p",
+                "java": "java/R4.narrative-source-warning-profile.json"
+              }
+            },
+            {
+              "name": "narrative-source-information",
+              "file": "narrative-source-information.json",
+              "description": "A profile with narrative-source-control = information, and a paragraph with no class: one information message. It was reported that there was a warning and an error as well, because the cases of the switch had no break",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "narrative-source-information-profile.json"
+              ],
+              "java": "java/R4.narrative-source-information-base.json",
+              "profile": {
+                "source": "http://example.org/jv/narrative-source-information/StructureDefinition/p",
+                "java": "java/R4.narrative-source-information-profile.json"
+              }
+            },
+            {
+              "name": "narrative-source-classes",
+              "file": "narrative-source-classes.json",
+              "description": "A profile with narrative-source-control = error, and a narrative with five paragraphs: classes 'generated main', 'other original' and 'boilerplate' are accepted, since one of the classes says what the source is; class 'nonsense' and no class are errors. It was reported that any single class passed and that two classes failed, because the class attribute was compared with its own words",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "narrative-source-classes-profile.json"
+              ],
+              "java": "java/R4.narrative-source-classes-base.json",
+              "profile": {
+                "source": "http://example.org/jv/narrative-source-classes/StructureDefinition/p",
+                "java": "java/R4.narrative-source-classes-profile.json"
+              }
+            },
+            {
+              "name": "params-return-parameters",
+              "file": "params-return-parameters.json",
+              "description": "A return parameter whose resource is a Parameters: no note. It was reported that it got one that listed Parameters as allowed and found Parameters",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.params-return-parameters-base.json"
+            },
+            {
+              "name": "params-r4-types",
+              "file": "params-r4-types.json",
+              "description": "R4 Parameters with profile as a uri and chargeItem as a Reference, which are the types R4 defines for $validate and ChargeItemDefinition/$apply: no note about their types. It was reported that both got one, because the table had the types of R5, and said a Reference was a resource",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.params-r4-types-base.json"
+            },
+            {
+              "name": "mr-subjects-contained-list",
+              "file": "mr-subjects-contained-list.json",
+              "description": "A population with a count of 5 whose subjectResults is a contained List with 2 entries: an error for the mismatch. It was reported that the count could not be checked, because the report was taken as the target of the reference instead of the List",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.mr-subjects-contained-list-base.json"
+            },
+            {
+              "name": "mr-strat-text-code",
+              "file": "mr-strat-text-code.json",
+              "description": "A stratifier whose code has only a text, the same in the measure and the report: they match. It was reported that they were said to have a different code, in a message with an unfilled parameter",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "mr-strat-text-code-measure.json"
+              ],
+              "java": "java/R4.mr-strat-text-code-base.json"
+            },
+            {
+              "name": "mr-pop-id-by-code",
+              "file": "mr-pop-id-by-code.json",
+              "description": "A report whose population has an id that the measure does not have, and the code that it does: the population is found by its code. It was reported that it was said to be unknown, and that of the measure missing",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "mr-pop-id-by-code-measure.json"
+              ],
+              "java": "java/R4.mr-pop-id-by-code-base.json"
+            },
+            {
+              "name": "measure-elm-by-url",
+              "file": "measure-elm-by-url.json",
+              "description": "A measure whose library has its ELM as an attachment with a url and no data: the library is treated as having no compiled version (a warning). It was reported that this was an error with the text of a null pointer exception",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "measure-elm-by-url-library.json"
+              ],
+              "java": "java/R4.measure-elm-by-url-base.json"
+            },
+            {
+              "name": "qr-attachment-max-size",
+              "file": "qr-attachment-max-size.json",
+              "description": "An attachment of 3 bytes where maxSize is 3: valid, because the maximum is inclusive. It was reported that it was said to be too large",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "qr-attachment-max-size-q.json"
+              ],
+              "java": "java/R4.qr-attachment-max-size-base.json"
+            },
+            {
+              "name": "narrative-anchor-id-name",
+              "file": "narrative-anchor-id-name.json",
+              "description": "An anchor with the same id and name, and a link to it: one target, so no warning. It was reported that the link was said to resolve to multiple targets",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.narrative-anchor-id-name-base.json"
+            },
+            {
+              "name": "narrative-still-strict",
+              "file": "narrative-still-strict.json",
+              "description": "The rules that the relaxed ones stand next to: an anchor inside an anchor, a list in a dt, and a comma in base64 data are still errors",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.narrative-still-strict-base.json"
+            },
+            {
+              "name": "narrative-relaxed",
+              "file": "narrative-relaxed.json",
+              "description": "A narrative with nested sup and b elements, a list in a dd, nowrap on a th, an SVG image in a data: URL that is not base64 and has commas, and a data: URL with the MIME type image/vnd.microsoft.icon: all valid. It was reported that each was an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.narrative-relaxed-base.json"
+            },
+            {
+              "name": "narrative-lang-second-div",
+              "file": "narrative-lang-second-div.json",
+              "description": "A resource in English whose narrative has a section in German and then one in English: no warning, because the narrative has a section in the language of the resource. It was reported that only the first section was looked at",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.narrative-lang-second-div-base.json"
+            },
+            {
+              "name": "narrative-lang-case",
+              "file": "narrative-lang-case.json",
+              "description": "A resource in en-US whose narrative has lang en-us: no warning, because language tags are not case sensitive. It was reported that they were said to differ",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.narrative-lang-case-base.json"
+            },
+            {
+              "name": "bundle-request-put-noid",
+              "file": "bundle-request-put-noid.json",
+              "description": "A transaction entry that is a PUT to Observation with neither an id nor search parameters: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.bundle-request-put-noid-base.json"
+            },
+            {
+              "name": "bundle-request-post-type",
+              "file": "bundle-request-post-type.json",
+              "description": "A transaction entry that is a POST to Patient, with an Observation: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.bundle-request-post-type-base.json"
+            },
+            {
+              "name": "bundle-request-put-id",
+              "file": "bundle-request-put-id.json",
+              "description": "A transaction entry that is a PUT to Observation/c, with a resource whose id is b: an error, because for an update the id of the resource has to be the one in the URL. It was reported that the request was not compared with the resource",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.bundle-request-put-id-base.json"
+            },
+            {
+              "name": "bundle-search-type-escaped",
+              "file": "bundle-search-type-escaped.json",
+              "description": "A search result whose self link has _type=Patient%2CObservation: the escaped comma separates two types, and a Patient is one of them. It was reported that the Patient was said not to match the search",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.bundle-search-type-escaped-base.json"
+            },
+            {
+              "name": "bundle-tx-no-fullurl",
+              "file": "bundle-tx-no-fullurl.json",
+              "description": "A transaction whose entry has no fullUrl, and a relative reference in its resource: no error, because an entry of a transaction or a batch needs no fullUrl (it can be empty on a POST). It was reported that both the missing fullUrl and the reference were errors, because only the responses were excepted",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.bundle-tx-no-fullurl-base.json"
+            },
+            {
+              "name": "ref-data-missing",
+              "file": "ref-data-missing.json",
+              "description": "References with no reference, identifier or display. Three of them say why the data is missing - a data-absent-reason on the Reference, a data-absent-reason on its reference, and a null flavor - and get no warning. The fourth has another extension, and gets the warning that it should have a display. It was reported that a Reference with only data-absent-reason was said to need a display",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.ref-data-missing-base.json"
+            },
+            {
+              "name": "ref-core-profile-target",
+              "file": "ref-core-profile-target.json",
+              "description": "A reference whose target has to conform to the vitalsigns profile of the specification, and a target that does not (it has no category, subject or effective time): an error at the reference. It was reported that this passed, because a profile whose URL is in the namespace of the specification was treated as the definition of the type",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ref-core-profile-target-sd.json"
+              ],
+              "java": "java/R4.ref-core-profile-target-base.json"
+            },
+            {
+              "name": "ref-target-own-profile",
+              "file": "ref-target-own-profile.json",
+              "description": "A reference whose target has to conform to a profile that requires gender. The target Patient has a gender, and declares another profile that requires a birth date, which it lacks. That is an error at the Patient, and it is not a failure of the reference: the target conforms to the profile the reference requires. It was reported that the reference was reported as having no matching profile",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ref-target-own-profile-sd-birthdate.json",
+                "ref-target-own-profile-sd-gender.json",
+                "ref-target-own-profile-sd-obs.json"
+              ],
+              "java": "java/R4.ref-target-own-profile-base.json"
+            },
+            {
+              "name": "ref-identifier-type-bad",
+              "file": "ref-identifier-type-bad.json",
+              "description": "A reference with an identifier and no url, that states the type Organization where the element allows Patient and Group: an error. With no url, the stated type is all that says what the reference is to. It was reported that the type was not checked",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.ref-identifier-type-bad-base.json"
+            },
+            {
+              "name": "ref-identifier-type-good",
+              "file": "ref-identifier-type-good.json",
+              "description": "As ref-identifier-type-bad, with the type Patient: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.ref-identifier-type-good-base.json"
+            },
+            {
+              "name": "ref-url-datatype-name",
+              "file": "ref-url-datatype-name.json",
+              "description": "A reference to a web address whose path has the name of a data type in it (.../people/id/123), with the type Patient: valid. Only the name of a resource type in a URL says what kind of resource it is. It was reported that the type was taken to be 'id', which contradicted the stated type",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.ref-url-datatype-name-base.json"
+            },
+            {
+              "name": "identifier-system-scheme",
+              "file": "identifier-system-scheme.json",
+              "description": "Identifier systems with a scheme that is not one of http:, https:, urn: and ldap: (tag:), and with no scheme at all: an error for each, that says which schemes are accepted. The third (urn:oid:) is valid. It was reported that the message for the tag: URI said that it was a local reference",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.identifier-system-scheme-base.json"
+            },
+            {
+              "name": "ref-conditional-escaped",
+              "file": "ref-conditional-escaped.json",
+              "description": "A transaction with two conditional references. In the first, the value of the query ends in an escaped = (%3D%3D): valid. In the second the = is not escaped: an error, since the query is not a valid one. It was reported that the escaped form was an error, because the query was decoded before it was checked",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.ref-conditional-escaped-base.json"
+            },
+            {
+              "name": "contained-refers-to-container",
+              "file": "contained-refers-to-container.json",
+              "description": "A contained Provenance with no id, whose target is the resource that contains it (#): valid. A contained resource that refers to its container does not need an id. It was reported that the id was required",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.contained-refers-to-container-base.json"
+            },
+            {
+              "name": "contained-no-id",
+              "file": "contained-no-id.json",
+              "description": "A contained resource with no id, that does not refer to the resource that contains it: an error, since nothing can refer to it",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.contained-no-id-base.json"
+            },
+            {
+              "name": "ref-versioning-specific-bad",
+              "file": "ref-versioning-specific-bad.json",
+              "description": "A profile that requires references to a specific version (type.versioning = specific), and a reference with no version: an error. It was reported that versioning was not checked",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ref-versioning-sd-specific.json"
+              ],
+              "java": "java/R4.ref-versioning-specific-bad-base.json"
+            },
+            {
+              "name": "ref-versioning-specific-good",
+              "file": "ref-versioning-specific-good.json",
+              "description": "As ref-versioning-specific-bad, with a reference to a version: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ref-versioning-sd-specific.json"
+              ],
+              "java": "java/R4.ref-versioning-specific-good-base.json"
+            },
+            {
+              "name": "ref-versioning-independent-bad",
+              "file": "ref-versioning-independent-bad.json",
+              "description": "A profile that requires references that are not to a specific version (type.versioning = independent), and a reference to a version: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ref-versioning-sd-independent.json"
+              ],
+              "java": "java/R4.ref-versioning-independent-bad-base.json"
+            },
+            {
+              "name": "ref-versioning-independent-good",
+              "file": "ref-versioning-independent-good.json",
+              "description": "As ref-versioning-independent-bad, with a reference with no version: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ref-versioning-sd-independent.json"
+              ],
+              "java": "java/R4.ref-versioning-independent-good-base.json"
+            },
+            {
+              "name": "cs-compartment-url",
+              "file": "cs-compartment-url.json",
+              "description": "A CapabilityStatement that names the patient and relatedPerson compartment definitions of the specification by their URLs: both are known. It was reported that the correct URLs were reported as unknown (the validator knew them with a capital letter, which is not how they are written)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cs-compartment-url-base.json"
+            },
+            {
+              "name": "ws-only-values",
+              "file": "ws-only-values.json",
+              "description": "Values that are only white space: an error for a code and a date, since only a string or a markdown can be just white space; for the string, the note that this is not recommended. It was reported that white space passed as a value of any type",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.ws-only-values-base.json"
+            },
+            {
+              "name": "ws-only-values-xml",
+              "file": "ws-only-values.xml",
+              "description": "As ws-only-values, in XML: an error for the boolean and the date, and the warning for the string",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.ws-only-values-xml-base.json"
+            },
+            {
+              "name": "date-not-in-calendar",
+              "file": "date-not-in-calendar.json",
+              "description": "Dates that do not exist, in a dateTime (29 February 1500, and 31 April), and in an instant (29 February 2023): an error for each. The calendar is that of ISO 8601, the Gregorian calendar for every year, in which 1500 is not a leap year. It was reported that 29 February 1500 was accepted",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.date-not-in-calendar-base.json"
+            },
+            {
+              "name": "date-not-in-calendar-patient",
+              "file": "date-not-in-calendar-patient.json",
+              "description": "A date of 29 February 1500: an error (and the warning that the year is not a reasonable one)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.date-not-in-calendar-patient-base.json"
+            },
+            {
+              "name": "date-in-calendar",
+              "file": "date-in-calendar.json",
+              "description": "Dates that exist: 29 February 1600 and 2024 (leap years), and 10 October 1582, a day that the calendar of ISO 8601 has (it was skipped where the Gregorian calendar was introduced that month). No errors; the years before 1800 get the warning that they are not reasonable",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.date-in-calendar-base.json"
+            },
+            {
+              "name": "element-id-space",
+              "file": "element-id-space.json",
+              "description": "An element id with a space in it: an error. The id of an element can be any string that does not contain spaces, so the second id, with other punctuation, is valid. It was reported that an id with a space passed",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.element-id-space-base.json"
+            },
+            {
+              "name": "element-id-space-xml",
+              "file": "element-id-space.xml",
+              "description": "As element-id-space, in XML",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.element-id-space-xml-base.json"
+            },
+            {
+              "name": "time-fraction",
+              "file": "time-fraction.json",
+              "description": "A time with a fraction of a second (17:00:00.000): valid. It was reported that this was an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.time-fraction-base.json"
+            },
+            {
+              "name": "time-fraction-bad",
+              "file": "time-fraction-bad.json",
+              "description": "A time that ends in a point with no digits after it (17:00:00.): an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.time-fraction-bad-base.json"
+            },
+            {
+              "name": "maxlength-all-types",
+              "file": "maxlength-all-types.json",
+              "description": "A profile with maxLength on elements of the types markdown, instant, string and id (Element.id), and values that are longer: an error for each. maxLength applies to a value of any primitive type. It was reported that it was only checked for string, the URI types, dateTime, date and code",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "maxlength-sd.json"
+              ],
+              "java": "java/R4.maxlength-all-types-base.json"
+            },
+            {
+              "name": "maxlength-all-types-ok",
+              "file": "maxlength-all-types-ok.json",
+              "description": "As maxlength-all-types, with values that are as long as allowed: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "maxlength-sd.json"
+              ],
+              "java": "java/R4.maxlength-all-types-ok-base.json"
+            },
+            {
+              "name": "type-regex-on-type",
+              "file": "type-regex-on-type.json",
+              "description": "A profile with the extension regex (19.*) on the type of Patient.birthDate, and none on the element; the value is 2001-02-03: an error. The extension belongs on the element, but for historical reasons it may be on the type, and then that one applies. It was reported that the one on the type was only read if the element had one too",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "type-regex-sd-type.json"
+              ],
+              "java": "java/R4.type-regex-on-type-base.json"
+            },
+            {
+              "name": "type-regex-on-type-ok",
+              "file": "type-regex-on-type-ok.json",
+              "description": "As type-regex-on-type, with the value 1999-02-03: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "type-regex-sd-type.json"
+              ],
+              "java": "java/R4.type-regex-on-type-ok-base.json"
+            },
+            {
+              "name": "type-regex-on-both",
+              "file": "type-regex-on-both.json",
+              "description": "The extension regex on the element (19.*) and on its type (20.*); the value is 2001-02-03: an error, since the one on the element is the one that applies",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "type-regex-sd-both.json"
+              ],
+              "java": "java/R4.type-regex-on-both-base.json"
+            },
+            {
+              "name": "base64-padding-middle",
+              "file": "base64-padding-middle.json",
+              "description": "Base64 with padding (=) in the middle (AA=C): an error. Padding is only allowed at the end. It was reported that this passed in R4, where the regex of the type does not catch it",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.base64-padding-middle-base.json"
+            },
+            {
+              "name": "base64-padding-end",
+              "file": "base64-padding-end.json",
+              "description": "Base64 with padding at the end (AAA=): valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.base64-padding-end-base.json"
+            },
+            {
+              "name": "nosys-coding-required",
+              "file": "nosys-coding-required.json",
+              "description": "No terminology server. A Coding with a code and no system, under a required binding: an error. A code with no system has no defined meaning, so it is not a code from the value set. It was reported that this was only a warning, so that any code passed",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "nosys-cs.json",
+                "nosys-vs.json",
+                "nosys-sd-coding.json"
+              ],
+              "java": "java/R4.nosys-coding-required-base.json"
+            },
+            {
+              "name": "nosys-coding-required-listed",
+              "file": "nosys-coding-required-listed.json",
+              "description": "As nosys-coding-required, where the code is the same as a code that the value set lists: still an error, since it has no system",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "nosys-cs.json",
+                "nosys-vs.json",
+                "nosys-sd-coding.json"
+              ],
+              "java": "java/R4.nosys-coding-required-listed-base.json"
+            },
+            {
+              "name": "nosys-coding-with-system",
+              "file": "nosys-coding-with-system.json",
+              "description": "As nosys-coding-required-listed, with the system: valid",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "nosys-cs.json",
+                "nosys-vs.json",
+                "nosys-sd-coding.json"
+              ],
+              "java": "java/R4.nosys-coding-with-system-base.json"
+            },
+            {
+              "name": "nosys-cc-required",
+              "file": "nosys-cc-required.json",
+              "description": "No terminology server. A CodeableConcept whose only coding has a code and no system, under a required binding: an error, as for a Coding",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "nosys-cs.json",
+                "nosys-vs.json",
+                "nosys-sd-cc.json"
+              ],
+              "java": "java/R4.nosys-cc-required-base.json"
+            },
+            {
+              "name": "nosys-cc-required-listed",
+              "file": "nosys-cc-required-listed.json",
+              "description": "As nosys-cc-required, where the code is the same as a code that the value set lists: still an error. It was reported that this passed, because the code alone was compared with the listed codes",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "nosys-cs.json",
+                "nosys-vs.json",
+                "nosys-sd-cc.json"
+              ],
+              "java": "java/R4.nosys-cc-required-listed-base.json"
+            },
+            {
+              "name": "nosys-cc-with-system",
+              "file": "nosys-cc-with-system.json",
+              "description": "A CodeableConcept with a coding that has no system, and another that is in the value set: the binding is met by the second, and the first gets the warning that a code with no system has no defined meaning",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "nosys-cs.json",
+                "nosys-vs.json",
+                "nosys-sd-cc.json"
+              ],
+              "java": "java/R4.nosys-cc-with-system-base.json"
+            },
+            {
+              "name": "nosys-code-required-good",
+              "file": "nosys-code-required-good.json",
+              "description": "No terminology server. An element of type code under a required binding, with a code that the value set has: valid (a code has no system of its own: the value set says which)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "nosys-cs.json",
+                "nosys-vs.json",
+                "nosys-sd-code.json"
+              ],
+              "java": "java/R4.nosys-code-required-good-base.json"
+            },
+            {
+              "name": "nosys-code-required-bad",
+              "file": "nosys-code-required-bad.json",
+              "description": "As nosys-code-required-good, with a code that the value set does not have: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "nosys-cs.json",
+                "nosys-vs.json",
+                "nosys-sd-code.json"
+              ],
+              "java": "java/R4.nosys-code-required-bad-base.json"
+            },
+            {
+              "name": "cs-case-dup-insensitive",
+              "file": "cs-case-dup-insensitive.json",
+              "description": "A CodeSystem that says it is not case sensitive, and defines the codes a and A: an error, since they are the same code. It was reported that this passed",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cs-case-dup-insensitive-base.json"
+            },
+            {
+              "name": "cs-case-dup-sensitive",
+              "file": "cs-case-dup-sensitive.json",
+              "description": "A CodeSystem that is case sensitive, and defines the codes a and A: valid, since they are two codes",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cs-case-dup-sensitive-base.json"
+            },
+            {
+              "name": "cs-parent-outside-fragment",
+              "file": "cs-parent-outside-fragment.json",
+              "description": "A CodeSystem that is a fragment, with a concept whose parent is a code that is not in the fragment: a warning, since the code may be a code of the whole code system. It was reported that this was an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cs-parent-outside-fragment-base.json"
+            },
+            {
+              "name": "cs-parent-outside-complete",
+              "file": "cs-parent-outside-complete.json",
+              "description": "As cs-parent-outside-fragment, in a complete code system: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cs-parent-outside-complete-base.json"
+            },
+            {
+              "name": "cs-property-deprecated",
+              "file": "cs-property-deprecated.json",
+              "description": "A CodeSystem that uses the concept property deprecated (http://hl7.org/fhir/concept-properties#deprecated). The property is defined, but it is itself deprecated: a warning that says to use status. It was reported that it was an error, as an unknown property in the HL7 namespace",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cs-property-deprecated-base.json"
+            },
+            {
+              "name": "cs-supp-count-same",
+              "file": "cs-supp-count-same.json",
+              "description": "A supplement with one concept that states a count of 3, for a code system whose count is 3: valid. The count a supplement states is the count of the code system it supplements, whatever number of concepts the supplement has. It was reported that the number of concepts in the supplement was compared, with an error saying that 3 is not 3",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "cs-supp-count-base.json"
+              ],
+              "java": "java/R4.cs-supp-count-same-base.json"
+            },
+            {
+              "name": "cs-supp-count-different",
+              "file": "cs-supp-count-different.json",
+              "description": "As cs-supp-count-same, where the supplement states a count of 1: an error, since the code system's count is 3",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "cs-supp-count-base.json"
+              ],
+              "java": "java/R4.cs-supp-count-different-base.json"
+            },
+            {
+              "name": "cs-supp-count-more",
+              "file": "cs-supp-count-more.json",
+              "description": "A supplement that states a count of 2 and has three concepts, for a code system with no grammar (and no count of its own): a warning that it has more concepts than the count it states",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "cs-supp-count-nocount.json"
+              ],
+              "java": "java/R4.cs-supp-count-more-base.json"
+            },
+            {
+              "name": "cm-depends-different",
+              "file": "cm-depends-different.json",
+              "description": "No terminology server. A ConceptMap with two mappings from a code to the same target, that depend on different values (dependsOn): not a repeat, so there is no warning. It was reported that the second was reported as already defined",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "cm-depends-cs-source.json",
+                "cm-depends-cs-target.json"
+              ],
+              "java": "java/R4.cm-depends-different-base.json"
+            },
+            {
+              "name": "cm-depends-same",
+              "file": "cm-depends-same.json",
+              "description": "As cm-depends-different, where both mappings depend on the same value: the warning that the relationship has already been defined",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "cm-depends-cs-source.json",
+                "cm-depends-cs-target.json"
+              ],
+              "java": "java/R4.cm-depends-same-base.json"
+            },
+            {
+              "name": "max-vs-preferred-outside",
+              "file": "max-vs-preferred-outside.json",
+              "description": "No terminology server. A preferred binding with a maximum value set (elementdefinition-maxValueSet), and a code that is in neither value set: an error, since the maximum value set is a required binding on top of the binding, whatever its strength. It was reported that the maximum value set was only applied to extensible bindings",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "max-vs-cs.json",
+                "max-vs-vs-narrow.json",
+                "max-vs-vs-max.json",
+                "max-vs-sd-preferred.json"
+              ],
+              "java": "java/R4.max-vs-preferred-outside-base.json"
+            },
+            {
+              "name": "max-vs-preferred-inside",
+              "file": "max-vs-preferred-inside.json",
+              "description": "As max-vs-preferred-outside, with a code that is in the maximum value set and not in the preferred one: no error, only the note that the preferred value set does not have it",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "max-vs-cs.json",
+                "max-vs-vs-narrow.json",
+                "max-vs-vs-max.json",
+                "max-vs-sd-preferred.json"
+              ],
+              "java": "java/R4.max-vs-preferred-inside-base.json"
+            },
+            {
+              "name": "max-vs-example-outside",
+              "file": "max-vs-example-outside.json",
+              "description": "As max-vs-preferred-outside, with an example binding: the code is outside the maximum value set, which is an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "max-vs-cs.json",
+                "max-vs-vs-narrow.json",
+                "max-vs-vs-max.json",
+                "max-vs-sd-example.json"
+              ],
+              "java": "java/R4.max-vs-example-outside-base.json"
+            },
+            {
+              "name": "max-vs-example-inside",
+              "file": "max-vs-example-inside.json",
+              "description": "As max-vs-example-outside, with a code that is in the maximum value set: no error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "max-vs-cs.json",
+                "max-vs-vs-narrow.json",
+                "max-vs-vs-max.json",
+                "max-vs-sd-example.json"
+              ],
+              "java": "java/R4.max-vs-example-inside-base.json"
+            },
+            {
+              "name": "cm-unmapped-code-bad",
+              "file": "cm-unmapped-code-bad.json",
+              "description": "No terminology server. A ConceptMap whose group.unmapped (mode fixed) gives a code that the target code system does not have: an error, as for the code of a target. It was reported that unmapped.code was not checked",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "cm-check-cs-source.json",
+                "cm-check-cs-target.json"
+              ],
+              "java": "java/R4.cm-unmapped-code-bad-base.json"
+            },
+            {
+              "name": "cm-unmapped-code-good",
+              "file": "cm-unmapped-code-good.json",
+              "description": "As cm-unmapped-code-bad, with a code that the target code system has: no error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "cm-check-cs-source.json",
+                "cm-check-cs-target.json"
+              ],
+              "java": "java/R4.cm-unmapped-code-good-base.json"
+            },
+            {
+              "name": "cm-source-code-case",
+              "file": "cm-source-code-case.json",
+              "description": "No terminology server. A ConceptMap with the source code A, where the source code system is not case sensitive and has the code a: the code is valid, with a note about its case. It was reported that codes were compared with case, whatever caseSensitive says",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "cm-check-cs-source.json",
+                "cm-check-cs-target.json"
+              ],
+              "java": "java/R4.cm-source-code-case-base.json"
+            },
+            {
+              "name": "cm-source-code-unknown",
+              "file": "cm-source-code-unknown.json",
+              "description": "As cm-source-code-case, with a code that the source code system does not have in any case: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "cm-check-cs-source.json",
+                "cm-check-cs-target.json"
+              ],
+              "java": "java/R4.cm-source-code-unknown-base.json"
+            },
+            {
+              "name": "vs-sct-long-tag",
+              "file": "vs-sct-long-tag.json",
+              "description": "A ValueSet that lists two SNOMED CT concepts with their fully specified names, one of which has a long semantic tag (morphologic abnormality): both displays have a semantic tag, so there is no hint that tagged and untagged displays are mixed. It was reported that a tag of more than 17 characters was not recognised",
+              "tags": [
+                "jv-findings"
+              ],
+              "java": "java/R4.vs-sct-long-tag-base.json"
+            },
+            {
+              "name": "vs-sct-mixed-tag",
+              "file": "vs-sct-mixed-tag.json",
+              "description": "As vs-sct-long-tag, with one display that has no semantic tag: the hint that the displays are mixed",
+              "tags": [
+                "jv-findings"
+              ],
+              "java": "java/R4.vs-sct-mixed-tag-base.json"
+            },
+            {
+              "name": "vs-loinc-filters",
+              "file": "vs-loinc-filters.json",
+              "description": "A ValueSet with every LOINC filter that the tx-ecosystem test cases use, one include for each: none of the properties is reported as not known for LOINC. It was reported that the filter copyright, which the FHIR page about LOINC defines, was reported as unknown; LIST (tx.fhir.org's own, kept for backwards compatibility) was not known either. Some of the filters are wrong on purpose in those tests (a code that does not exist, a display in place of a code), and those are reported",
+              "tags": [
+                "jv-findings"
+              ],
+              "java": "java/R4.vs-loinc-filters-base.json"
+            },
+            {
+              "name": "coding-version-unknown-code",
+              "file": "coding-version-unknown-code.json",
+              "description": "No terminology server. A Coding names a version of its code system that is not loaded (3.0.0; 2.0.0 is), in a value set that includes the code system with no version, and the code is not in the version that is loaded. As a terminology server does, the code is checked against the version that is loaded: the unknown version, the unknown code and that it is not in the value set are reported. It was reported that there was also an error 'Unexpected internal condition - unsupported code system could be supported?'",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "coding-version-unknown-sd-coding.json",
+                "coding-version-unknown-vs.json",
+                "coding-version-unknown-cs.json"
+              ],
+              "java": "java/R4.coding-version-unknown-code-base.json"
+            },
+            {
+              "name": "coding-version-unknown-code-cc",
+              "file": "coding-version-unknown-code-cc.json",
+              "description": "As coding-version-unknown-code, with a CodeableConcept: the same things are reported. It was reported that a CodeableConcept only got warnings where a Coding got errors",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "coding-version-unknown-sd-cc.json",
+                "coding-version-unknown-vs.json",
+                "coding-version-unknown-cs.json"
+              ],
+              "java": "java/R4.coding-version-unknown-code-cc-base.json"
+            },
+            {
+              "name": "coding-version-unknown-known-code",
+              "file": "coding-version-unknown-known-code.json",
+              "description": "As coding-version-unknown-code, with a code that the loaded version has: the code can't be validated, because the version is not known",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "coding-version-unknown-sd-coding.json",
+                "coding-version-unknown-vs.json",
+                "coding-version-unknown-cs.json"
+              ],
+              "java": "java/R4.coding-version-unknown-known-code-base.json"
+            },
+            {
+              "name": "alternate-code-not-a-code",
+              "file": "alternate-code-not-a-code.json",
+              "description": "No terminology server. A code that a code system only has as the value of the alternateCode property of another code is not a code of the code system: the property names another code, and does not define one. It was reported that such a code was accepted, with a note that it differs from the correct code by case",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "alternate-code-sd.json",
+                "alternate-code-vs.json",
+                "cs-alternate-code-undefined.json"
+              ],
+              "java": "java/R4.alternate-code-not-a-code-base.json"
+            },
+            {
+              "name": "cs-alternate-code-good",
+              "file": "cs-alternate-code-good.json",
+              "description": "A CodeSystem in which two codes name each other with the alternateCode property: nothing to report",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cs-alternate-code-good-base.json"
+            },
+            {
+              "name": "cs-alternate-code-undefined",
+              "file": "cs-alternate-code-undefined.json",
+              "description": "A CodeSystem in which a code has an alternateCode that is not a code of the code system: a warning",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cs-alternate-code-undefined-base.json"
+            },
+            {
+              "name": "cs-alternate-code-one-way",
+              "file": "cs-alternate-code-one-way.json",
+              "description": "A CodeSystem in which a code has an alternateCode, and that code does not name the first one as its alternateCode: a warning",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cs-alternate-code-one-way-base.json"
+            },
+            {
+              "name": "vs-exp-total-group",
+              "file": "vs-exp-total-group.json",
+              "description": "A ValueSet with an expansion whose total is 2, with an entry that has no code (a group) and two codes below it: the total is right, since the group is not a concept. It was reported that the group was counted, with a warning that there are more items than the stated total",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "vs-exp-total-cs.json"
+              ],
+              "java": "java/R4.vs-exp-total-group-base.json"
+            },
+            {
+              "name": "vs-exp-total-group-over",
+              "file": "vs-exp-total-group-over.json",
+              "description": "As vs-exp-total-group, with a total of 1: a warning, since there are two concepts",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "vs-exp-total-cs.json"
+              ],
+              "java": "java/R4.vs-exp-total-group-over-base.json"
+            },
+            {
+              "name": "display-lang-prefix-fil",
+              "file": "display-lang-prefix-fil.json",
+              "description": "No terminology server. A resource in the language fil (Filipino), with a coding whose display is the designation for fi (Finnish) of a code that has no fil designation: the display is wrong. It was reported that fil was treated as a form of fi, so that the display passed",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "display-lang-prefix-cs.json"
+              ],
+              "java": "java/R4.display-lang-prefix-fil-base.json"
+            },
+            {
+              "name": "display-lang-prefix-fi",
+              "file": "display-lang-prefix-fi.json",
+              "description": "As display-lang-prefix-fil, in the language fi: the display is right",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "display-lang-prefix-cs.json"
+              ],
+              "java": "java/R4.display-lang-prefix-fi-base.json"
+            },
+            {
+              "name": "ext-bind-version-old",
+              "file": "ext-bind-version-old.json",
+              "description": "The value of an extension is bound to a value set that takes its codes from version 1.0.0 of a code system, of which version 2.0.0 is also loaded, with another display for the code. The display of version 1.0.0 is right: the binding decides the version. It was reported that the display was an error, because the value is also checked against the base definition of Extension, which has no binding, and so against the latest version of the code system",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ext-bind-version-sd-coding.json",
+                "ext-bind-version-vs.json",
+                "ext-bind-version-cs1.json",
+                "ext-bind-version-cs2.json"
+              ],
+              "java": "java/R4.ext-bind-version-old-base.json"
+            },
+            {
+              "name": "ext-bind-version-new",
+              "file": "ext-bind-version-new.json",
+              "description": "As ext-bind-version-old, with the display of version 2.0.0: an error (one), since the value set takes the code from version 1.0.0",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ext-bind-version-sd-coding.json",
+                "ext-bind-version-vs.json",
+                "ext-bind-version-cs1.json",
+                "ext-bind-version-cs2.json"
+              ],
+              "java": "java/R4.ext-bind-version-new-base.json"
+            },
+            {
+              "name": "ext-bind-version-cc",
+              "file": "ext-bind-version-cc.json",
+              "description": "As ext-bind-version-old, with a CodeableConcept: no error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ext-bind-version-sd-cc.json",
+                "ext-bind-version-vs.json",
+                "ext-bind-version-cs1.json",
+                "ext-bind-version-cs2.json"
+              ],
+              "java": "java/R4.ext-bind-version-cc-base.json"
+            },
+            {
+              "name": "ext-bind-version-supplement",
+              "file": "ext-bind-version-supplement.json",
+              "description": "The value of an extension is bound to a value set that uses a code system supplement (the extension valueset-supplement), and the display is the one the supplement gives: no error. It was reported that the display was an error, because the check against the base definition of Extension does not know the supplement",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "ext-bind-version-sd-supp.json",
+                "ext-bind-version-vs-supp.json",
+                "ext-bind-version-cs2.json",
+                "ext-bind-version-cs-supp.json"
+              ],
+              "java": "java/R4.ext-bind-version-supplement-base.json"
+            },
+            {
+              "name": "cc-serverside-notx-other-bad",
+              "file": "cc-serverside-notx-other-bad.json",
+              "description": "No terminology server. A CodeableConcept with a code that its code system (loaded) does not have, beside a SNOMED CT coding: the unknown code is an error, as it is without the SNOMED CT coding. It was reported that a coding of a code system that is left to a terminology server stops the check of the whole CodeableConcept, also when there is no server",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cc-serverside-notx-other-bad-base.json"
+            },
+            {
+              "name": "cc-serverside-notx-required-bad",
+              "file": "cc-serverside-notx-required-bad.json",
+              "description": "No terminology server. Condition.clinicalStatus (a required binding) with a code that is not in the value set, beside a SNOMED CT coding: an error, that none of the codings are in the value set",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cc-serverside-notx-required-bad-base.json"
+            },
+            {
+              "name": "cc-serverside-notx-good",
+              "file": "cc-serverside-notx-good.json",
+              "description": "No terminology server. Condition.clinicalStatus (a required binding) with a code that is in the value set, beside a SNOMED CT coding: valid. The SNOMED CT coding cannot be checked",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cc-serverside-notx-good-base.json"
+            },
+            {
+              "name": "cc-serverside-notx-only",
+              "file": "cc-serverside-notx-only.json",
+              "description": "No terminology server. A CodeableConcept with only a SNOMED CT coding: it cannot be checked, and that is said. It was reported that there is no message at all",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R4.cc-serverside-notx-only-base.json"
             },
             {
               "name": "snomed-ca",
@@ -18801,6 +20637,318 @@
                 "version-needed"
               ],
               "java": "java/R5.version-needed-pinned-base.json"
+            },
+            {
+              "name": "lm-named-context-profile",
+              "file": "lm-named-context-profile.json",
+              "description": "A named element of a logical model whose definition has the context URL#path (Holder#Holder): valid. It was reported that the path was compared with the whole expression",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "lm-named-context-profile-holder.json",
+                "lm-named-context-profile-model.json",
+                "lm-named-context-profile-with.json"
+              ],
+              "java": "java/R5.lm-named-context-profile-base.json"
+            },
+            {
+              "name": "decimal-exponent-upper",
+              "file": "decimal-exponent-upper.json",
+              "description": "As decimal-exponent-forms, with 1E+02",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.decimal-exponent-upper-base.json"
+            },
+            {
+              "name": "decimal-exponent-forms",
+              "file": "decimal-exponent-forms.json",
+              "description": "An R5 decimal with a leading zero in its exponent (1e-05): valid. The published regex has a brace too many, and is used without it. It was reported that the replacement refused this",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.decimal-exponent-forms-base.json"
+            },
+            {
+              "name": "vs-1-year",
+              "file": "vs-1-year.json",
+              "description": "A heart rate with an effectiveDateTime that is only a year: still an error (vs-1)",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.vs-1-year-base.json"
+            },
+            {
+              "name": "vs-1-period",
+              "file": "vs-1-period.json",
+              "description": "A heart rate in R5 with an effectivePeriod: vs-1 is about a dateTime, and does not fail for a Period. The expression is replaced by its text, in any profile and version. It was reported that this was an error in R5, and in R4 for profiles two steps from vitalsigns",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.vs-1-period-base.json"
+            },
+            {
+              "name": "cref-binding",
+              "file": "cref-binding.json",
+              "description": "A profile with a required binding on MedicationRequest.medication, a CodeableReference, and a concept that is not in the value set: an error. It was reported that the binding of a CodeableReference was not checked",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "cref-binding-vs.json",
+                "cref-binding-cs.json"
+              ],
+              "profiles": [
+                "cref-binding-profile.json"
+              ],
+              "java": "java/R5.cref-binding-base.json",
+              "profile": {
+                "source": "http://example.org/jv/cref-binding/StructureDefinition/p",
+                "java": "java/R5.cref-binding-profile.json"
+              }
+            },
+            {
+              "name": "cref-target-profile",
+              "file": "cref-target-profile.json",
+              "description": "MedicationRequest.medication is a CodeableReference to a Medication, and its reference is to a Patient: an error. It was reported that the target profiles of a CodeableReference were not checked",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.cref-target-profile-base.json"
+            },
+            {
+              "name": "prov-entity-agent-under-profile5",
+              "file": "prov-entity-agent-under-profile5.json",
+              "description": "As prov-entity-agent-under-profile, in R5",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "prov-entity-agent-under-profile5-profile.json"
+              ],
+              "java": "java/R5.prov-entity-agent-under-profile5-base.json",
+              "profile": {
+                "source": "http://example.org/jv/prov-entity-agent-under-profile5/StructureDefinition/p",
+                "java": "java/R5.prov-entity-agent-under-profile5-profile.json"
+              }
+            },
+            {
+              "name": "q-nested-under-profile-expanded5",
+              "file": "q-nested-under-profile-expanded5.json",
+              "description": "As q-nested-under-profile-expanded, in R5",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "q-nested-under-profile-expanded5-profile.json"
+              ],
+              "java": "java/R5.q-nested-under-profile-expanded5-base.json",
+              "profile": {
+                "source": "http://example.org/jv/q-nested-under-profile-expanded5/StructureDefinition/p",
+                "java": "java/R5.q-nested-under-profile-expanded5-profile.json"
+              }
+            },
+            {
+              "name": "q-nested-under-profile5",
+              "file": "q-nested-under-profile5.json",
+              "description": "As q-nested-under-profile, in R5",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "profiles": [
+                "q-nested-under-profile5-profile.json"
+              ],
+              "java": "java/R5.q-nested-under-profile5-base.json",
+              "profile": {
+                "source": "http://example.org/jv/q-nested-under-profile5/StructureDefinition/p",
+                "java": "java/R5.q-nested-under-profile5-profile.json"
+              }
+            },
+            {
+              "name": "bundle-collection-next-link",
+              "file": "bundle-collection-next-link.json",
+              "description": "A collection with a next link: a warning that the relation has no defined meaning in a Bundle of this type. It was an error, though the specification only says the link relations are used for searches and histories",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.bundle-collection-next-link-base.json"
+            },
+            {
+              "name": "document-second-subject",
+              "file": "document-second-subject.json",
+              "description": "A document whose Composition has two subjects, the second not in the Bundle: an error, as for the first. It was reported that only the first subject was held to the rule",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.document-second-subject-base.json"
+            },
+            {
+              "name": "bundle-issues-no-id",
+              "file": "bundle-issues-no-id.json",
+              "description": "A Bundle whose issues is an OperationOutcome with no id: valid, as it is for the outcome of an entry. It was reported that the id was said to be required",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.bundle-issues-no-id-base.json"
+            },
+            {
+              "name": "element-id-space5",
+              "file": "element-id-space5.json",
+              "description": "As element-id-space, in R5",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "java": "java/R5.element-id-space5-base.json"
+            },
+            {
+              "name": "usage-ctx-alone",
+              "file": "usage-ctx-alone.json",
+              "description": "No terminology server. An additional binding that applies when Observation.category is laboratory (usage), a laboratory observation, and a code outside the value set: an error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "usage-ctx-cs.json",
+                "usage-ctx-vs.json",
+                "usage-ctx-sd.json"
+              ],
+              "java": "java/R5.usage-ctx-alone-base.json"
+            },
+            {
+              "name": "usage-ctx-bundle",
+              "file": "usage-ctx-bundle.json",
+              "description": "As usage-ctx-alone, with the Observation in a Bundle: the same error. The path of the usage context is a path in the resource, wherever the resource is. It was reported that the binding was not applied to a resource in a Bundle",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "usage-ctx-cs.json",
+                "usage-ctx-vs.json",
+                "usage-ctx-sd.json"
+              ],
+              "java": "java/R5.usage-ctx-bundle-base.json"
+            },
+            {
+              "name": "usage-ctx-bundle-out-of-scope",
+              "file": "usage-ctx-bundle-out-of-scope.json",
+              "description": "As usage-ctx-bundle, with an observation whose category is exam: the binding does not apply, so there is no error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "usage-ctx-cs.json",
+                "usage-ctx-vs.json",
+                "usage-ctx-sd.json"
+              ],
+              "java": "java/R5.usage-ctx-bundle-out-of-scope-base.json"
+            },
+            {
+              "name": "usage-ctx-bundle-in-value-set",
+              "file": "usage-ctx-bundle-in-value-set.json",
+              "description": "As usage-ctx-bundle, with a code from the value set: no error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "usage-ctx-cs.json",
+                "usage-ctx-vs.json",
+                "usage-ctx-sd.json"
+              ],
+              "java": "java/R5.usage-ctx-bundle-in-value-set-base.json"
+            },
+            {
+              "name": "usage-ctx-second-coding",
+              "file": "usage-ctx-second-coding.json",
+              "description": "A usage context with two codings (exam, laboratory), and a laboratory observation: the binding applies, since any of the codings can be the one. It was reported that only the first coding was compared",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "usage-ctx-cs.json",
+                "usage-ctx-vs.json",
+                "usage-ctx-sd-two.json"
+              ],
+              "java": "java/R5.usage-ctx-second-coding-base.json"
+            },
+            {
+              "name": "binding-any-one",
+              "file": "binding-any-one.json",
+              "description": "No terminology server. An additional binding with any = true (required), and two repeats of the element, one of which has a code from the value set: no error, since the binding applies to any one of the repeats. It was reported that the binding was applied to each repeat",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "binding-any-cs.json",
+                "binding-any-vs.json",
+                "binding-any-sd.json"
+              ],
+              "java": "java/R5.binding-any-one-base.json"
+            },
+            {
+              "name": "binding-any-second",
+              "file": "binding-any-second.json",
+              "description": "As binding-any-one, where it is the second repeat that has the code from the value set: no error",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "binding-any-cs.json",
+                "binding-any-vs.json",
+                "binding-any-sd.json"
+              ],
+              "java": "java/R5.binding-any-second-base.json"
+            },
+            {
+              "name": "binding-any-none",
+              "file": "binding-any-none.json",
+              "description": "As binding-any-one, where neither repeat has a code from the value set: one error, for the repeats together",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "binding-any-cs.json",
+                "binding-any-vs.json",
+                "binding-any-sd.json"
+              ],
+              "java": "java/R5.binding-any-none-base.json"
+            },
+            {
+              "name": "binding-any-single",
+              "file": "binding-any-single.json",
+              "description": "As binding-any-none, with only one repeat: an error, as for any required binding",
+              "tags": [
+                "jv-findings"
+              ],
+              "no-tx": "true",
+              "supporting": [
+                "binding-any-cs.json",
+                "binding-any-vs.json",
+                "binding-any-sd.json"
+              ],
+              "java": "java/R5.binding-any-single-base.json"
             },
             {
               "name": "vs-exclude-loinc-good",

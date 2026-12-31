@@ -1,0 +1,55 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "jv-obligation-inherited-slice-base",
+  "url": "http://example.org/jv/jv-obligation-inherited-slice/StructureDefinition/base",
+  "name": "BASE",
+  "status": "active",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient.identifier",
+        "path": "Patient.identifier",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.identifier:a",
+        "path": "Patient.identifier",
+        "sliceName": "a",
+        "max": "1"
+      },
+      {
+        "id": "Patient.identifier:a.system",
+        "path": "Patient.identifier.system",
+        "min": 1,
+        "fixedUri": "urn:a"
+      },
+      {
+        "id": "Patient.identifier:b",
+        "path": "Patient.identifier",
+        "sliceName": "b",
+        "max": "1"
+      },
+      {
+        "id": "Patient.identifier:b.system",
+        "path": "Patient.identifier.system",
+        "min": 1,
+        "fixedUri": "urn:b"
+      }
+    ]
+  }
+}
