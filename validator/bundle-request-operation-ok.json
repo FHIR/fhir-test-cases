@@ -1,0 +1,55 @@
+{
+  "resourceType": "Bundle",
+  "type": "batch",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Parameters",
+        "parameter": [
+          {
+            "name": "url",
+            "valueUri": "http://hl7.org/fhir/ValueSet/administrative-gender"
+          },
+          {
+            "name": "code",
+            "valueCode": "male"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "ValueSet/$validate-code"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Parameters",
+        "parameter": [
+          {
+            "name": "periodStart",
+            "valueDate": "2026-01-01"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Measure/m1/$evaluate-measure"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Parameters",
+        "parameter": [
+          {
+            "name": "count",
+            "valueInteger": 1
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "$process-message"
+      }
+    }
+  ]
+}

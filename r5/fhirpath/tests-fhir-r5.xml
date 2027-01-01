@@ -3085,6 +3085,58 @@ Any text enclosed within is ignored
 		<test name="testDateTimeArithmeticEmpty2" testing="+" inputfile="patient-example.xml"><expression>(@0001-01-01 - 1 day).empty()</expression><output type="boolean">true</output></test>
 	</group>
 
+	<group name="testIntegerPowerAndTimeKeys" description="Integer.power() for the bases that never get too big (-1, 0, 1) and for results that do, and times in collections: found in review of the engines">
+		<test name="testIntegerPowerAndTimeKeys1" inputfile="patient-example.xml" description="-1 to an odd power is -1, however big the power"><expression>(-1).power(65) = -1</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys2" inputfile="patient-example.xml" description="... and to an even power is 1"><expression>(-1).power(64) = 1</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys3" inputfile="patient-example.xml"><expression>(-1).power(1000001) = -1</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys4" inputfile="patient-example.xml" description="1 and 0 to any power"><expression>1.power(1000) = 1</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys5" inputfile="patient-example.xml"><expression>0.power(1000) = 0</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys6" inputfile="patient-example.xml"><expression>0.power(0) = 1</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys7" inputfile="patient-example.xml" description="the biggest Integer power of 2"><expression>2.power(30) = 1073741824</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys8" inputfile="patient-example.xml" description="a result that is too big for an Integer: empty"><expression>2.power(31).empty()</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys9" inputfile="patient-example.xml"><expression>(-2).power(1000).empty()</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys10" inputfile="patient-example.xml" description="the smallest Integer, squared: too big (its absolute value is not an Integer either)"><expression>(-2147483647 - 1).power(2).empty()</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys11" inputfile="patient-example.xml" description="times are compared by their parts, in a union as in ="><expression>(@T10:30:00 | @T10:30:00.0).count() = 1</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys12" inputfile="patient-example.xml"><expression>(@T10:30:00 | @T10:30:01).count() = 2</expression><output type="boolean">true</output></test>
+		<test name="testIntegerPowerAndTimeKeys13" inputfile="patient-example.xml"><expression>(@T10:30:00 | @T10:30:00.0 | @T10:30:00).distinct().count() = 1</expression><output type="boolean">true</output></test>
+	</group>
+
+	<group name="testConversionsAndEmpty" description="Conversions of strings and of empty collections, single(), matchesFull(), and two things that are empty and not errors: found in review of the engines">
+		<test name="testConversionsAndEmpty1" inputfile="patient-example.xml" description="the strings that convert to a Boolean"><expression>'yes'.toBoolean()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty2" inputfile="patient-example.xml"><expression>'t'.toBoolean()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty3" inputfile="patient-example.xml"><expression>'1.0'.toBoolean()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty4" inputfile="patient-example.xml"><expression>'Y'.toBoolean()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty5" inputfile="patient-example.xml"><expression>'no'.toBoolean() = false</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty6" inputfile="patient-example.xml"><expression>'f'.toBoolean() = false</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty7" inputfile="patient-example.xml"><expression>'0.0'.toBoolean() = false</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty8" inputfile="patient-example.xml" description="a string that is none of them: empty"><expression>'maybe'.toBoolean().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty9" inputfile="patient-example.xml" description="convertsToX() of an empty collection is empty"><expression>{}.convertsToBoolean().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty10" inputfile="patient-example.xml"><expression>{}.convertsToInteger().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty11" inputfile="patient-example.xml"><expression>{}.convertsToDecimal().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty12" inputfile="patient-example.xml"><expression>{}.convertsToString().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty13" inputfile="patient-example.xml"><expression>{}.convertsToDate().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty14" inputfile="patient-example.xml"><expression>{}.convertsToDateTime().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty15" inputfile="patient-example.xml"><expression>{}.convertsToTime().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty16" inputfile="patient-example.xml"><expression>{}.convertsToQuantity().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty17" inputfile="patient-example.xml" description="single() of an empty collection is empty"><expression>{}.single().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty18" inputfile="patient-example.xml" description="text with an exponent is not a Decimal or an Integer"><expression>'1e3'.toDecimal().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty19" inputfile="patient-example.xml"><expression>'1e3'.toInteger().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty20" inputfile="patient-example.xml"><expression>'1e3'.convertsToDecimal() = false</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty21" inputfile="patient-example.xml"><expression>'1e3'.convertsToInteger() = false</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty22" inputfile="patient-example.xml"><expression>'1.0'.toInteger().empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty23" inputfile="patient-example.xml" description="matches() and matchesFull() have nothing to say about an empty string, or with an empty regex"><expression>''.matches('x').empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty24" inputfile="patient-example.xml"><expression>'abc'.matches('').empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty25" inputfile="patient-example.xml"><expression>''.matchesFull('x').empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty26" inputfile="patient-example.xml"><expression>'abc'.matchesFull('').empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty27" inputfile="patient-example.xml"><expression>{}.matchesFull('x').empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty28" inputfile="patient-example.xml"><expression>'abc'.matchesFull({}).empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty29" inputfile="patient-example.xml"><expression>'abc'.matchesFull('abc')</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty30" inputfile="patient-example.xml"><expression>'abc'.matchesFull('b') = false</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty31" inputfile="patient-example.xml" description="$total outside aggregate() is empty, not an error"><expression>$total.empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty32" inputfile="patient-example.xml" description="a time that there is not is empty, not an error"><expression>@T25:00.empty()</expression><output type="boolean">true</output></test>
+		<test name="testConversionsAndEmpty33" inputfile="patient-example.xml"><expression>@T14:60.empty()</expression><output type="boolean">true</output></test>
+	</group>
+
 	<!-- the hacker group: FHIRPath written to break engines - to make them run for ever, exhaust memory, or overflow the stack.
 	     It is wrapped in <hacker>, not in <tests> directly, so that a runner that reads tests/group/test doesn't run it by mistake.
 	     Run it with an execution time limit (core uses one second here), on its own thread, with a hard timeout -->
