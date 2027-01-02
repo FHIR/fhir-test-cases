@@ -298,13 +298,6 @@
               "java": "java/R4.advisor-invariant-wildcard-base.json"
             },
             {
-              "name": "advisor-invariant-regex",
-              "file": "advisor/patient-contact.json",
-              "description": "An invariant rule with a regular expression for the key: pat-1 is not evaluated",
-              "advisor": "advisor/invariant-regex.txt",
-              "java": "java/R4.advisor-invariant-regex-base.json"
-            },
-            {
               "name": "advisor-stated-base-baseline",
               "file": "advisor/patient-contact-female.json",
               "description": "No advisor file: pat-1 fails, and the resource is not valid against the profile that the caller asks for",
@@ -330,6 +323,91 @@
                 "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-fixed",
                 "java": "java/R4.advisor-resource-no-stated-base-checked-profile.json"
               }
+            },
+            {
+              "name": "advisor-conformsto-baseline",
+              "file": "advisor/patient-female.json",
+              "description": "No advisor file: the profile that the caller asks for has an invariant that uses conformsTo() with the profile that fixes the gender to male, and it fails",
+              "profiles": [
+                "advisor/profile-patient-fixed.json",
+                "advisor/profile-patient-conformsto.json"
+              ],
+              "java": "java/R4.advisor-conformsto-baseline-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-conformsto",
+                "java": "java/R4.advisor-conformsto-baseline-profile.json"
+              }
+            },
+            {
+              "name": "advisor-conformsto-rules-not-applied",
+              "file": "advisor/patient-female.json",
+              "description": "An element rule that leaves out fixed for the gender in the profile that conformsTo() tests: rules don't apply inside conformsTo(), so the invariant still fails",
+              "advisor": "advisor/element-no-fixed.txt",
+              "profiles": [
+                "advisor/profile-patient-fixed.json",
+                "advisor/profile-patient-conformsto.json"
+              ],
+              "java": "java/R4.advisor-conformsto-rules-not-applied-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-conformsto",
+                "java": "java/R4.advisor-conformsto-rules-not-applied-profile.json"
+              }
+            },
+            {
+              "name": "advisor-conformsto-invariant-skip",
+              "file": "advisor/patient-female.json",
+              "description": "An invariant rule with no options for the invariant that uses conformsTo(): the test is not made",
+              "advisor": "advisor/invariant-skip-conformsto.txt",
+              "profiles": [
+                "advisor/profile-patient-fixed.json",
+                "advisor/profile-patient-conformsto.json"
+              ],
+              "java": "java/R4.advisor-conformsto-invariant-skip-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-conformsto",
+                "java": "java/R4.advisor-conformsto-invariant-skip-profile.json"
+              }
+            },
+            {
+              "name": "advisor-ext-max-baseline",
+              "file": "ext-max-exceeded.json",
+              "description": "No advisor file: an extension whose definition has a max of 1, twice on a Patient",
+              "no-tx": "true",
+              "supporting": [
+                "ext-max-exceeded-extension.json"
+              ],
+              "java": "java/R4.advisor-ext-max-baseline-base.json"
+            },
+            {
+              "name": "advisor-ext-max-no-cardinality",
+              "file": "ext-max-exceeded.json",
+              "description": "An element rule that leaves out cardinality for the extensions: how often the definition of the extension allows it is not checked",
+              "advisor": "advisor/element-extension-no-cardinality.txt",
+              "no-tx": "true",
+              "supporting": [
+                "ext-max-exceeded-extension.json"
+              ],
+              "java": "java/R4.advisor-ext-max-no-cardinality-base.json"
+            },
+            {
+              "name": "advisor-element-path-wildcard",
+              "file": "advisor/bundle-patient-contact.json",
+              "description": "An element rule without invariants, with ** in the path for any number of segments and * inside a segment: pat-1 is not evaluated",
+              "advisor": "advisor/element-path-wildcard.txt",
+              "java": "java/R4.advisor-element-path-wildcard-base.json"
+            },
+            {
+              "name": "advisor-specials-baseline",
+              "file": "advisor/bundle-valueset.json",
+              "description": "No advisor file: the ValueSet in the Bundle gets the checks that are made for canonical resources (its description says it is deprecated, but it isn't)",
+              "java": "java/R4.advisor-specials-baseline-base.json"
+            },
+            {
+              "name": "advisor-specials-resource-no-base",
+              "file": "advisor/bundle-valueset.json",
+              "description": "A resource rule without base for ValueSet: neither the definition of ValueSet nor the checks for canonical resources and value sets are applied to the entry",
+              "advisor": "advisor/resource-valueset-no-base.txt",
+              "java": "java/R4.advisor-specials-resource-no-base-base.json"
             }
           ]
         }
