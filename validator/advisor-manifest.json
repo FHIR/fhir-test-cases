@@ -1,0 +1,417 @@
+{
+  "documentation": [
+    "The test cases for the advisor framework of the java validator: files that tell the validator which messages to suppress, and which validation to run (see documentation/advisor-framework.md in org.hl7.fhir.core)",
+    "They are in a manifest of their own because the advisor framework is a feature of the java validator, not of FHIR: other validators are not expected to run these tests",
+    "The format is the same as manifest.json, and the properties of a test are documented there. File names are relative to this folder; the files for these tests are in the advisor folder, and the expected outcomes are in outcomes/java with the others",
+    "Most tests come in groups that validate the same resource: a baseline with no advisor file, then the same resource with advisor files that turn a check off (or that leave it on)",
+    "The java test runner is AdvisorValidationTests in org.hl7.fhir.core"
+  ],
+  "versions": {
+    "extensions": "5.3.0-ballot",
+    "terminology": "7.4.0"
+  },
+  "suites": [
+    {
+      "name": "advisor",
+      "description": "Advisor files: suppressing messages, and rules that control what validation runs",
+      "suites": [
+        {
+          "version": "4.0",
+          "tests": [
+            {
+              "name": "advisor-invariant-baseline",
+              "file": "advisor/patient-contact.json",
+              "description": "No advisor file: pat-1 fails on Patient.contact",
+              "java": "java/R4.advisor-invariant-baseline-base.json"
+            },
+            {
+              "name": "advisor-element-no-invariants",
+              "file": "advisor/patient-contact.json",
+              "description": "An element rule (text format) that leaves out invariants: pat-1 is not checked",
+              "advisor": "advisor/element-no-invariants.txt",
+              "java": "java/R4.advisor-element-no-invariants-base.json"
+            },
+            {
+              "name": "advisor-element-no-invariants-json",
+              "file": "advisor/patient-contact.json",
+              "description": "The same element rule in the json format",
+              "advisor": "advisor/element-no-invariants.json",
+              "java": "java/R4.advisor-element-no-invariants-json-base.json"
+            },
+            {
+              "name": "advisor-invariant-skip",
+              "file": "advisor/patient-contact.json",
+              "description": "An invariant rule with no options: pat-1 is not evaluated",
+              "advisor": "advisor/invariant-skip.txt",
+              "java": "java/R4.advisor-invariant-skip-base.json"
+            },
+            {
+              "name": "advisor-invariant-other",
+              "file": "advisor/patient-contact.json",
+              "description": "An invariant rule for another invariant: pat-1 still fails",
+              "advisor": "advisor/invariant-other.txt",
+              "java": "java/R4.advisor-invariant-other-base.json"
+            },
+            {
+              "name": "advisor-invariant-warning",
+              "file": "advisor/patient-contact.json",
+              "description": "An invariant rule (json format) that makes pat-1 a warning",
+              "advisor": "advisor/invariant-warning.json",
+              "java": "java/R4.advisor-invariant-warning-base.json"
+            },
+            {
+              "name": "advisor-suppress-invariant",
+              "file": "advisor/patient-contact.json",
+              "description": "A suppression for an invariant, with a comment after it: the message id contains a #",
+              "advisor": "advisor/suppress-invariant.txt",
+              "java": "java/R4.advisor-suppress-invariant-base.json"
+            },
+            {
+              "name": "advisor-resource-no-base",
+              "file": "advisor/patient-contact.json",
+              "description": "A resource rule without base: the resource is not validated against the Patient definition, so pat-1 is not reported",
+              "advisor": "advisor/resource-no-base.txt",
+              "java": "java/R4.advisor-resource-no-base-base.json"
+            },
+            {
+              "name": "advisor-root-baseline",
+              "file": "advisor/patient-contained-meta.json",
+              "description": "No advisor file: dom-4 fails on the root of the resource",
+              "java": "java/R4.advisor-root-baseline-base.json"
+            },
+            {
+              "name": "advisor-element-root-no-invariants",
+              "file": "advisor/patient-contained-meta.json",
+              "description": "An element rule for the root of the resource: dom-4 is not checked",
+              "advisor": "advisor/element-root-no-invariants.txt",
+              "java": "java/R4.advisor-element-root-no-invariants-base.json"
+            },
+            {
+              "name": "advisor-cardinality-baseline",
+              "file": "advisor/observation-empty.json",
+              "description": "No advisor file: Observation.status and Observation.code are missing",
+              "java": "java/R4.advisor-cardinality-baseline-base.json"
+            },
+            {
+              "name": "advisor-element-no-cardinality",
+              "file": "advisor/observation-empty.json",
+              "description": "An element rule that leaves out cardinality for Observation.status: only Observation.code is reported missing",
+              "advisor": "advisor/element-no-cardinality.txt",
+              "java": "java/R4.advisor-element-no-cardinality-base.json"
+            },
+            {
+              "name": "advisor-coded-baseline",
+              "file": "advisor/patient-gender.json",
+              "description": "No advisor file: the gender is not in the required value set",
+              "java": "java/R4.advisor-coded-baseline-base.json"
+            },
+            {
+              "name": "advisor-element-no-bindings",
+              "file": "advisor/patient-gender.json",
+              "description": "An element rule that leaves out bindings: the gender is not checked",
+              "advisor": "advisor/element-no-bindings.txt",
+              "java": "java/R4.advisor-element-no-bindings-base.json"
+            },
+            {
+              "name": "advisor-coded-none",
+              "file": "advisor/patient-gender.json",
+              "description": "A coded rule (json format) with no options for the value set: the gender is not checked",
+              "advisor": "advisor/coded-none.json",
+              "java": "java/R4.advisor-coded-none-base.json"
+            },
+            {
+              "name": "advisor-coded-other",
+              "file": "advisor/patient-gender.json",
+              "description": "A coded rule for another value set: the gender is still checked",
+              "advisor": "advisor/coded-other.txt",
+              "java": "java/R4.advisor-coded-other-base.json"
+            },
+            {
+              "name": "advisor-fixed-baseline",
+              "file": "advisor/patient-fixed.json",
+              "description": "No advisor file: the profile in meta fixes the gender to male",
+              "profiles": [
+                "advisor/profile-patient-fixed.json"
+              ],
+              "java": "java/R4.advisor-fixed-baseline-base.json"
+            },
+            {
+              "name": "advisor-element-no-fixed",
+              "file": "advisor/patient-fixed.json",
+              "description": "An element rule for the element in the profile that leaves out fixed: the fixed value is not checked",
+              "advisor": "advisor/element-no-fixed.txt",
+              "profiles": [
+                "advisor/profile-patient-fixed.json"
+              ],
+              "java": "java/R4.advisor-element-no-fixed-base.json"
+            },
+            {
+              "name": "advisor-resource-no-meta",
+              "file": "advisor/patient-fixed.json",
+              "description": "A resource rule without meta: the resource is not validated against the profile in meta",
+              "advisor": "advisor/resource-no-meta.txt",
+              "profiles": [
+                "advisor/profile-patient-fixed.json"
+              ],
+              "java": "java/R4.advisor-resource-no-meta-base.json"
+            },
+            {
+              "name": "advisor-reference-baseline",
+              "file": "advisor/patient-reference.json",
+              "description": "No advisor file: the reference is to a contained resource of the wrong type",
+              "java": "java/R4.advisor-reference-baseline-base.json"
+            },
+            {
+              "name": "advisor-reference-contained",
+              "file": "advisor/patient-reference.json",
+              "description": "A reference rule with no options for references to contained resources: the reference is not checked",
+              "advisor": "advisor/reference-contained.txt",
+              "java": "java/R4.advisor-reference-contained-base.json"
+            },
+            {
+              "name": "advisor-reference-external",
+              "file": "advisor/patient-reference.json",
+              "description": "A reference rule for external references: the reference to the contained resource is still checked",
+              "advisor": "advisor/reference-external.txt",
+              "java": "java/R4.advisor-reference-external-base.json"
+            },
+            {
+              "name": "advisor-contained-baseline",
+              "file": "advisor/bundle-organization.json",
+              "description": "No advisor file: org-1 fails on the Organization in the Bundle",
+              "java": "java/R4.advisor-contained-baseline-base.json"
+            },
+            {
+              "name": "advisor-contained-type",
+              "file": "advisor/bundle-organization.json",
+              "description": "A contained rule with no options for the type and id of the resource: the Organization is not validated",
+              "advisor": "advisor/contained-type.txt",
+              "java": "java/R4.advisor-contained-type-base.json"
+            },
+            {
+              "name": "advisor-contained-other-type",
+              "file": "advisor/bundle-organization.json",
+              "description": "A contained rule for another type of resource: the Organization is still validated",
+              "advisor": "advisor/contained-other-type.txt",
+              "java": "java/R4.advisor-contained-other-type-base.json"
+            },
+            {
+              "name": "advisor-contained-kind",
+              "file": "advisor/bundle-organization.json",
+              "description": "A contained rule (json format) for the entries of a Bundle that only checks the type: the Organization is not validated",
+              "advisor": "advisor/contained-kind.json",
+              "java": "java/R4.advisor-contained-kind-base.json"
+            },
+            {
+              "name": "advisor-stated-baseline",
+              "file": "advisor/patient-female.json",
+              "description": "No advisor file: the resource is valid, but not against the profile that the caller asks for, which fixes the gender to male",
+              "profiles": [
+                "advisor/profile-patient-fixed.json"
+              ],
+              "java": "java/R4.advisor-stated-baseline-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-fixed",
+                "java": "java/R4.advisor-stated-baseline-profile.json"
+              }
+            },
+            {
+              "name": "advisor-resource-no-stated",
+              "file": "advisor/patient-female.json",
+              "description": "A resource rule without stated: the resource is not validated against the profile that the caller asks for",
+              "advisor": "advisor/resource-no-stated.txt",
+              "profiles": [
+                "advisor/profile-patient-fixed.json"
+              ],
+              "java": "java/R4.advisor-resource-no-stated-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-fixed",
+                "java": "java/R4.advisor-resource-no-stated-profile.json"
+              }
+            },
+            {
+              "name": "advisor-coded-cc-baseline",
+              "file": "advisor/patient-marital-status.json",
+              "description": "No advisor file: the code in the CodeableConcept is not valid in its code system",
+              "java": "java/R4.advisor-coded-cc-baseline-base.json"
+            },
+            {
+              "name": "advisor-coded-cc-system",
+              "file": "advisor/patient-marital-status.json",
+              "description": "A coded rule with no options for the code system: the CodeableConcept is not checked",
+              "advisor": "advisor/coded-system.txt",
+              "java": "java/R4.advisor-coded-cc-system-base.json"
+            },
+            {
+              "name": "advisor-coded-cc-other-system",
+              "file": "advisor/patient-marital-status.json",
+              "description": "A coded rule (json format) for another code system: the CodeableConcept is still checked",
+              "advisor": "advisor/coded-other-system.json",
+              "java": "java/R4.advisor-coded-cc-other-system-base.json"
+            },
+            {
+              "name": "advisor-element-no-bindings-cc",
+              "file": "advisor/patient-marital-status.json",
+              "description": "An element rule that leaves out bindings for a CodeableConcept: neither the code nor the binding is checked",
+              "advisor": "advisor/element-no-bindings-cc.txt",
+              "java": "java/R4.advisor-element-no-bindings-cc-base.json"
+            },
+            {
+              "name": "advisor-coded-no-vs-check",
+              "file": "advisor/patient-gender.json",
+              "description": "A coded rule without vs-check: the code is checked, but it is not reported that it is not in the required value set",
+              "advisor": "advisor/coded-no-vs-check.txt",
+              "java": "java/R4.advisor-coded-no-vs-check-base.json"
+            },
+            {
+              "name": "advisor-bundle-baseline",
+              "file": "advisor/bundle-patient-contact.json",
+              "description": "No advisor file: pat-1 fails on the contact of the Patient in the Bundle",
+              "java": "java/R4.advisor-bundle-baseline-base.json"
+            },
+            {
+              "name": "advisor-bundle-element-no-invariants",
+              "file": "advisor/bundle-patient-contact.json",
+              "description": "An element rule without invariants, by the path of an element in a Bundle entry: pat-1 is not evaluated",
+              "advisor": "advisor/bundle-element-no-invariants.txt",
+              "java": "java/R4.advisor-bundle-element-no-invariants-base.json"
+            },
+            {
+              "name": "advisor-bundle-resource-no-base",
+              "file": "advisor/bundle-patient-contact.json",
+              "description": "A resource rule without base, by the path of the Bundle entries: the Patient is not validated, so pat-1 is not reported",
+              "advisor": "advisor/bundle-resource-no-base.txt",
+              "java": "java/R4.advisor-bundle-resource-no-base-base.json"
+            },
+            {
+              "name": "advisor-bundle-suppress-path",
+              "file": "advisor/bundle-patient-contact.json",
+              "description": "A message suppressed by id and a path in a Bundle entry: pat-1 is evaluated but not reported",
+              "advisor": "advisor/bundle-suppress-path.txt",
+              "java": "java/R4.advisor-bundle-suppress-path-base.json"
+            },
+            {
+              "name": "advisor-invariant-wildcard",
+              "file": "advisor/patient-contact.json",
+              "description": "An invariant rule with a wildcard for the key: pat-1 is not evaluated",
+              "advisor": "advisor/invariant-wildcard.txt",
+              "java": "java/R4.advisor-invariant-wildcard-base.json"
+            },
+            {
+              "name": "advisor-stated-base-baseline",
+              "file": "advisor/patient-contact-female.json",
+              "description": "No advisor file: pat-1 fails, and the resource is not valid against the profile that the caller asks for",
+              "profiles": [
+                "advisor/profile-patient-fixed.json"
+              ],
+              "java": "java/R4.advisor-stated-base-baseline-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-fixed",
+                "java": "java/R4.advisor-stated-base-baseline-profile.json"
+              }
+            },
+            {
+              "name": "advisor-resource-no-stated-base-checked",
+              "file": "advisor/patient-contact-female.json",
+              "description": "A resource rule without stated, with a profile that the caller asks for: the profile is not checked, but the resource is still validated against Patient, so pat-1 is reported",
+              "advisor": "advisor/resource-no-stated.txt",
+              "profiles": [
+                "advisor/profile-patient-fixed.json"
+              ],
+              "java": "java/R4.advisor-resource-no-stated-base-checked-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-fixed",
+                "java": "java/R4.advisor-resource-no-stated-base-checked-profile.json"
+              }
+            },
+            {
+              "name": "advisor-conformsto-baseline",
+              "file": "advisor/patient-female.json",
+              "description": "No advisor file: the profile that the caller asks for has an invariant that uses conformsTo() with the profile that fixes the gender to male, and it fails",
+              "profiles": [
+                "advisor/profile-patient-fixed.json",
+                "advisor/profile-patient-conformsto.json"
+              ],
+              "java": "java/R4.advisor-conformsto-baseline-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-conformsto",
+                "java": "java/R4.advisor-conformsto-baseline-profile.json"
+              }
+            },
+            {
+              "name": "advisor-conformsto-rules-not-applied",
+              "file": "advisor/patient-female.json",
+              "description": "An element rule that leaves out fixed for the gender in the profile that conformsTo() tests: rules don't apply inside conformsTo(), so the invariant still fails",
+              "advisor": "advisor/element-no-fixed.txt",
+              "profiles": [
+                "advisor/profile-patient-fixed.json",
+                "advisor/profile-patient-conformsto.json"
+              ],
+              "java": "java/R4.advisor-conformsto-rules-not-applied-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-conformsto",
+                "java": "java/R4.advisor-conformsto-rules-not-applied-profile.json"
+              }
+            },
+            {
+              "name": "advisor-conformsto-invariant-skip",
+              "file": "advisor/patient-female.json",
+              "description": "An invariant rule with no options for the invariant that uses conformsTo(): the test is not made",
+              "advisor": "advisor/invariant-skip-conformsto.txt",
+              "profiles": [
+                "advisor/profile-patient-fixed.json",
+                "advisor/profile-patient-conformsto.json"
+              ],
+              "java": "java/R4.advisor-conformsto-invariant-skip-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-conformsto",
+                "java": "java/R4.advisor-conformsto-invariant-skip-profile.json"
+              }
+            },
+            {
+              "name": "advisor-ext-max-baseline",
+              "file": "ext-max-exceeded.json",
+              "description": "No advisor file: an extension whose definition has a max of 1, twice on a Patient",
+              "no-tx": "true",
+              "supporting": [
+                "ext-max-exceeded-extension.json"
+              ],
+              "java": "java/R4.advisor-ext-max-baseline-base.json"
+            },
+            {
+              "name": "advisor-ext-max-no-cardinality",
+              "file": "ext-max-exceeded.json",
+              "description": "An element rule that leaves out cardinality for the extensions: how often the definition of the extension allows it is not checked",
+              "advisor": "advisor/element-extension-no-cardinality.txt",
+              "no-tx": "true",
+              "supporting": [
+                "ext-max-exceeded-extension.json"
+              ],
+              "java": "java/R4.advisor-ext-max-no-cardinality-base.json"
+            },
+            {
+              "name": "advisor-element-path-wildcard",
+              "file": "advisor/bundle-patient-contact.json",
+              "description": "An element rule without invariants, with ** in the path for any number of segments and * inside a segment: pat-1 is not evaluated",
+              "advisor": "advisor/element-path-wildcard.txt",
+              "java": "java/R4.advisor-element-path-wildcard-base.json"
+            },
+            {
+              "name": "advisor-specials-baseline",
+              "file": "advisor/bundle-valueset.json",
+              "description": "No advisor file: the ValueSet in the Bundle gets the checks that are made for canonical resources (its description says it is deprecated, but it isn't)",
+              "java": "java/R4.advisor-specials-baseline-base.json"
+            },
+            {
+              "name": "advisor-specials-resource-no-base",
+              "file": "advisor/bundle-valueset.json",
+              "description": "A resource rule without base for ValueSet: neither the definition of ValueSet nor the checks for canonical resources and value sets are applied to the entry",
+              "advisor": "advisor/resource-valueset-no-base.txt",
+              "java": "java/R4.advisor-specials-resource-no-base-base.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -43,6 +43,12 @@ The java entry is mandatory, and must be ```java/<id>-<step>.json```, where id i
 
 When the java tests run, they write what the validator actually produced to [tmp]/validator/validation-output, in the same format, and their copy of the manifest to [tmp]/validator-produced-manifest.json.
 
+# advisor-manifest.json
+
+The tests for the advisor framework of the java validator are listed in advisor-manifest.json, not in manifest.json. The advisor framework - files that tell the validator which messages to suppress, and which validation to run - is a feature of the java validator, not of FHIR, so other validators are not expected to run these tests.
+
+The format is the same as manifest.json. The files for these tests are in the ```advisor``` folder (file names in the manifest are relative to this directory), and the expected outcomes are in ```outcomes/java``` with the others; the names of the tests start with ```advisor-``` so that the outcome files of the two manifests can't clash. The java test runner is AdvisorValidationTests in core.
+
 # Tags
 
 A test can have ```tags``` - an array of strings that allow for the selective execution of tests. These follow the [syntax rules](https://docs.junit.org/6.0.3/running-tests/tags.html#syntax-rules) for the JUnit framework. The java tests use the system properties ```includedValidationTags``` and ```excludedValidationTags``` (comma separated) to choose which tests run. Most tags just group the tests for a feature, so they can be run together. These ones matter:
