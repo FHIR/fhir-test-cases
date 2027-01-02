@@ -255,6 +255,81 @@
               "description": "An element rule that leaves out bindings for a CodeableConcept: neither the code nor the binding is checked",
               "advisor": "advisor/element-no-bindings-cc.txt",
               "java": "java/R4.advisor-element-no-bindings-cc-base.json"
+            },
+            {
+              "name": "advisor-coded-no-vs-check",
+              "file": "advisor/patient-gender.json",
+              "description": "A coded rule without vs-check: the code is checked, but it is not reported that it is not in the required value set",
+              "advisor": "advisor/coded-no-vs-check.txt",
+              "java": "java/R4.advisor-coded-no-vs-check-base.json"
+            },
+            {
+              "name": "advisor-bundle-baseline",
+              "file": "advisor/bundle-patient-contact.json",
+              "description": "No advisor file: pat-1 fails on the contact of the Patient in the Bundle",
+              "java": "java/R4.advisor-bundle-baseline-base.json"
+            },
+            {
+              "name": "advisor-bundle-element-no-invariants",
+              "file": "advisor/bundle-patient-contact.json",
+              "description": "An element rule without invariants, by the path of an element in a Bundle entry: pat-1 is not evaluated",
+              "advisor": "advisor/bundle-element-no-invariants.txt",
+              "java": "java/R4.advisor-bundle-element-no-invariants-base.json"
+            },
+            {
+              "name": "advisor-bundle-resource-no-base",
+              "file": "advisor/bundle-patient-contact.json",
+              "description": "A resource rule without base, by the path of the Bundle entries: the Patient is not validated, so pat-1 is not reported",
+              "advisor": "advisor/bundle-resource-no-base.txt",
+              "java": "java/R4.advisor-bundle-resource-no-base-base.json"
+            },
+            {
+              "name": "advisor-bundle-suppress-path",
+              "file": "advisor/bundle-patient-contact.json",
+              "description": "A message suppressed by id and a path in a Bundle entry: pat-1 is evaluated but not reported",
+              "advisor": "advisor/bundle-suppress-path.txt",
+              "java": "java/R4.advisor-bundle-suppress-path-base.json"
+            },
+            {
+              "name": "advisor-invariant-wildcard",
+              "file": "advisor/patient-contact.json",
+              "description": "An invariant rule with a wildcard for the key: pat-1 is not evaluated",
+              "advisor": "advisor/invariant-wildcard.txt",
+              "java": "java/R4.advisor-invariant-wildcard-base.json"
+            },
+            {
+              "name": "advisor-invariant-regex",
+              "file": "advisor/patient-contact.json",
+              "description": "An invariant rule with a regular expression for the key: pat-1 is not evaluated",
+              "advisor": "advisor/invariant-regex.txt",
+              "java": "java/R4.advisor-invariant-regex-base.json"
+            },
+            {
+              "name": "advisor-stated-base-baseline",
+              "file": "advisor/patient-contact-female.json",
+              "description": "No advisor file: pat-1 fails, and the resource is not valid against the profile that the caller asks for",
+              "profiles": [
+                "advisor/profile-patient-fixed.json"
+              ],
+              "java": "java/R4.advisor-stated-base-baseline-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-fixed",
+                "java": "java/R4.advisor-stated-base-baseline-profile.json"
+              }
+            },
+            {
+              "name": "advisor-resource-no-stated-base-checked",
+              "file": "advisor/patient-contact-female.json",
+              "description": "A resource rule without stated, with a profile that the caller asks for: the profile is not checked, but the resource is still validated against Patient, so pat-1 is reported",
+              "advisor": "advisor/resource-no-stated.txt",
+              "profiles": [
+                "advisor/profile-patient-fixed.json"
+              ],
+              "java": "java/R4.advisor-resource-no-stated-base-checked-base.json",
+              "profile": {
+                "source": "http://hl7.org/fhir/test/StructureDefinition/advisor-patient-fixed",
+                "java": "java/R4.advisor-resource-no-stated-base-checked-profile.json"
+              }
             }
           ]
         }
